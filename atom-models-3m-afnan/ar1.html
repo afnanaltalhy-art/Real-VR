@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>الواقع المعزز ١ – رحلة البحث عن الذرة</title>
+<link rel="stylesheet" href="assets/common.css">
+<link rel="stylesheet" href="assets/ar.css">
+<script src="assets/common.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+
+</head>
+<body>
+<video id="cam" autoplay muted playsinline></video>
+<div id="nocam"><div>📷 اسمحي للمتصفح باستخدام الكاميرا لترَي الذرة في فصلك!<br><button class="btn g" style="margin-top:8px" onclick="retryCam()">تفعيل الكاميرا</button></div></div>
+<canvas id="gl"></canvas>
+<div id="flash" class="flash"></div>
+<div class="arbar"><img src="assets/img/logo.webp" alt=""><b>الواقع المعزز ١ ⚛ رحلة البحث عن الذرة<small>العلوم • ثالث متوسط • المعلمة: أ. أفنان الطلحي • المتوسطة الأولى بصخيبرة</small></b><a href="index.html">⌂</a></div>
+<div class="artabs" id="artabs"></div>
+<div class="chips" id="chips"></div>
+<div class="tools"><button onclick="zoomBy(1.15)">＋</button><button onclick="zoomBy(.87)">－</button><button onclick="toggleSpin()">⟳</button><button onclick="flipCam()">🔄</button><button onclick="snap()">📸</button></div>
+<div class="legend"><span><i style="background:#F2C230"></i>إلكترون −</span><span><i style="background:#9aa3ad"></i>المهبط</span><span><i style="background:#c9a35a"></i>المصعد</span></div>
+<div class="arcard" id="arcard"></div>
+<div class="splash" id="splash" onclick="this.style.opacity=0;setTimeout(()=>this.remove(),500);ac();SFX.win()"><div class="atom">⚛</div><h1>رحلة البحث عن الذرة</h1><p>من خرزة الفلاسفة القدماء… إلى أنبوب كروكس واكتشاف الإلكترون!<br>وجّهي الكاميرا إلى مكتبك أو سبّورة الفصل…<br>اسحبي بإصبعك للتدوير، وقرّبي بإصبعين للتكبير 🤏</p><button class="btn g" style="margin-top:14px;font-size:18px">ابدئي الرحلة ▶</button></div>
+<script type="module">
+import {THREE,root,makeNucleus,electronCloud,glow,label,MAT,SPH,setUpdater,clock} from './assets/arcore.js';
+import {arUI} from './assets/arui.js';
+const phys=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.3,clearcoat:1,clearcoatRoughness:.2},o));
+const sph=(r,m)=>{const g=new THREE.Mesh(new THREE.SphereGeometry(r,48,32),m);return g};
+const lab=(t,y,c='#fff',bg='rgba(14,22,48,.78)',s=.8)=>{const l=label(t,c,bg,s);l.position.set(0,y,0);root.add(l);return l};
+
+const SCENES=[
+{tab:'① الذرة عند القدماء',title:'📿 قسّمي المادة… إلى أين؟',text:'شريط من الخرز يمثّل قطعة من المادة. اضغطي «قسّمي» مرة بعد مرة حتى تبقى خرزة واحدة: هذه «الذرة» التي ظنّ الفلاسفة القدماء أنها لا تنقسم.',
+ quiz:{q:'كلمة «atoms» (الذرات) تعني:',o:['غير قابل للتقسيم','صغير جدًا','مشحون'],a:0},
+ build(){root.clear();let n=16;const cols=[0x8E44AD,0x2F6FD6,0x2E9E5B,0xD4A72C,0xE2463F];let beads=[];
+  function make(){beads.forEach(b=>root.remove(b));beads=[];for(let i=0;i<n;i++){const b=sph(.42,phys(cols[i%5]));b.position.set((i-(n-1)/2)*.95,0,0);root.add(b);beads.push(b)}}
+  make();let l=lab('عدد الخرزات: 16',2);
+  window._cut=()=>{if(n<=1){SFX.no();return}n/=2;SFX.pop();make();root.remove(l);l=lab(n===1?'⚛ ذرة: «غير قابلة للتقسيم»':'عدد الخرزات: '+n,2,n===1?'#ffe08a':'#fff')};
+  window._reset=()=>{n=16;make();root.remove(l);l=lab('عدد الخرزات: 16',2);SFX.click()};
+  setUpdater((dt,t)=>{beads.forEach((b,i)=>b.position.y=Math.sin(t*2+i*.6)*.15)})},
+ actions:[{l:'✂ قسّمي',c:'g',f(){window._cut&&_cut()}},{l:'↺ من جديد',f(){window._reset&&_reset()}}]},
+{tab:'② نموذج دالتون',title:'⚪ الذرة كرة مصمتة متجانسة',text:'تصوّر دالتون الذرة كرة صلبة متجانسة. اختاري عنصرًا: ذراته متشابهة تمامًا، وتختلف عن ذرات العناصر الأخرى.',
+ quiz:{q:'حسب دالتون، ذرات العنصر الواحد:',o:['متشابهة تمامًا','مختلفة','تنقسم'],a:0},
+ build(api){const E=[['الحديد',0x8a8f98],['الذهب',0xF2C230],['الفضة',0xe3e6ea],['الكربون',0x333333],['الأكسجين',0xE2463F]];
+  function show(i){root.clear();const m=phys(E[i][1],{metalness:i<3?.8:0,roughness:i<3?.25:.4});for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)for(let c=-1;c<=1;c++){const s=sph(.62,m);s.position.set(a*1.35,b*1.35,c*1.35);root.add(s)}lab('عنصر '+E[i][0]+': نوع واحد من الذرات',3.1);SFX.pop();
+   api.setText('<b>'+E[i][0]+'</b>: كل ذراته متشابهة تمامًا (فكرة دالتون الثالثة)، وتختلف عن ذرات العناصر الأخرى (الفكرة الرابعة).')}
+  api.chipSet(E.map(e=>e[0]),show,0);show(0);setUpdater((dt)=>{root.rotation.y+=dt*.2})}},
+{tab:'③ أنبوب كروكس',title:'💡 أنبوب كروكس والظل الغريب',text:'أنبوب زجاجي مفرّغ من الهواء، فيه المهبط (−) والمصعد (+) ونجمة فلزية. صِلي البطارية وراقبي الطرف المقابل.',
+ quiz:{q:'سُمّيت الأشعة المهبطية بهذا الاسم لأنها:',o:['تنتج عن المهبط','تنتج عن المصعد','تتجه إلى المهبط'],a:0},
+ build(){root.clear();const L=7;const tube=new THREE.Mesh(new THREE.CapsuleGeometry(1.3,L,8,32),new THREE.MeshPhysicalMaterial({color:0xcfe8ff,transmission:.9,transparent:true,opacity:.28,roughness:.05}));tube.rotation.z=Math.PI/2;root.add(tube);
+  const cat=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.12,32),phys(0x9aa3ad,{metalness:.9}));cat.rotation.z=Math.PI/2;cat.position.x=-L/2;root.add(cat);
+  const an=new THREE.Mesh(new THREE.BoxGeometry(.15,.9,.15),phys(0xc9a35a,{metalness:.9}));an.position.set(-1.5,.9,0);root.add(an);
+  const shp=new THREE.Shape();for(let i=0;i<10;i++){const a=Math.PI/2+i*Math.PI/5,r=i%2?.28:.7;i?shp.lineTo(Math.cos(a)*r,Math.sin(a)*r):shp.moveTo(Math.cos(a)*r,Math.sin(a)*r)}const star=new THREE.Mesh(new THREE.ExtrudeGeometry(shp,{depth:.12,bevelEnabled:false}),phys(0xe9eef5,{metalness:.8}));star.rotation.y=Math.PI/2;star.position.x=1;root.add(star);
+  const beam=new THREE.Mesh(new THREE.CylinderGeometry(.5,1.15,L-.6,32,1,true),new THREE.MeshBasicMaterial({color:0x7dff9a,transparent:true,opacity:0,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false}));beam.rotation.z=-Math.PI/2;beam.position.x=.2;root.add(beam);
+  const end=glow(0x7dff9a,3,0);end.position.x=L/2+.6;root.add(end);
+  const shadow=new THREE.Mesh(new THREE.ExtrudeGeometry(shp,{depth:.02,bevelEnabled:false}),new THREE.MeshBasicMaterial({color:0x0a2a12}));shadow.scale.setScalar(1.6);shadow.rotation.y=Math.PI/2;shadow.position.x=L/2+.75;shadow.visible=false;root.add(shadow);
+  lab('المهبط (−)',-2,'#9cc2ff').position.x=-L/2;lab('المصعد (+)',2,'#ff9a90').position.x=-1.5;
+  let on=false;window._bat=()=>{on=!on;on?(SFX.zap(),SFX.hum()):SFX.click();shadow.visible=on};
+  setUpdater((dt,t)=>{beam.material.opacity+=((on?.28:0)-beam.material.opacity)*dt*4;end.material.opacity=beam.material.opacity*2.5+(on?Math.sin(t*20)*.05:0)})},
+ actions:[{l:'🔋 صِلي/افصلي البطارية',c:'g',f(){window._bat&&_bat()}}]},
+{tab:'④ اكتشاف الإلكترون',title:'🧲 طومسون والمغناطيس',text:'الجسيمات الصفراء تخرج من المهبط. قرّبي المغناطيس: ينحني مسارها، فهي جسيمات مشحونة. وتنجذب نحو المصعد الموجب، فهي سالبة: الإلكترونات.',
+ quiz:{q:'الضوء لا يتأثر بالمغناطيس، والشعاع انحنى؛ إذن الشعاع:',o:['جسيمات مشحونة','ضوء عادي','هواء'],a:0},
+ build(){root.clear();const L=7;const tube=new THREE.Mesh(new THREE.CapsuleGeometry(1.3,L,8,32),new THREE.MeshPhysicalMaterial({color:0xcfe8ff,transmission:.9,transparent:true,opacity:.25,roughness:.05}));tube.rotation.z=Math.PI/2;root.add(tube);
+  const mag=new THREE.Group();const a=new THREE.Mesh(new THREE.BoxGeometry(1.2,.8,.8),phys(0xd33333));a.position.x=-.6;const b=new THREE.Mesh(new THREE.BoxGeometry(1.2,.8,.8),phys(0x2a5bd7));b.position.x=.6;mag.add(a,b);mag.position.set(1,-4,0);root.add(mag);
+  const es=[...Array(26)].map(()=>{const e=sph(.14,MAT.E||phys(0xF2C230,{emissive:0x664400}));root.add(e);return e});let near=0,tg=0;
+  window._mag=()=>{tg=tg?0:1;SFX.hum()};lab('إلكترونات −',2.4,'#ffe08a');
+  setUpdater((dt,t)=>{near+=(tg-near)*dt*2;mag.position.y=-4+near*2.2;es.forEach((e,i)=>{const u=((t*.35+i/26)%1);const x=-L/2+u*L;const bend=near*1.4*u*u;e.position.set(x,bend,Math.sin(i)*.25)})})},
+ actions:[{l:'🧲 قرّبي/أبعدي المغناطيس',c:'g',f(){window._mag&&_mag()}}]}
+];
+arUI(SCENES);
+</script>
+</body>
+</html>

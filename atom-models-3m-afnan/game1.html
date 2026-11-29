@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>لعبة «محقّقة الذرات» 🔍 – الجزء الأول</title>
+<link rel="stylesheet" href="assets/common.css">
+<script src="assets/common.js"></script>
+<style>
+.hud{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.hud .b{background:#fff;border:2px solid #E6DDC0;border-radius:16px;padding:6px 12px;font-weight:900;font-size:15px}
+.hearts{letter-spacing:2px}
+.tbar{height:10px;background:#EEE8D2;border-radius:10px;overflow:hidden;margin:6px 0 10px}
+.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--pr),var(--gd),var(--ol));transition:width .25s linear}
+.q{font-size:19px;font-weight:900;line-height:1.7;color:var(--old);margin:4px 0 10px}
+.stage{position:relative;background:radial-gradient(circle at 50% 45%,#2b3a63,#111a33 70%);border-radius:20px;overflow:hidden;border:3px solid var(--gd)}
+.stage canvas{display:block}
+.read{position:absolute;top:8px;right:10px;left:10px;display:flex;justify-content:space-between;color:#fff;font-weight:900;font-size:14px;text-shadow:0 2px 4px #000}
+.sym{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.95);border-radius:14px;padding:4px 14px;font-weight:900;font-size:18px;color:var(--old);white-space:nowrap}
+.ctrl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ctrl .btn{font-size:16px;padding:12px 6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{border:3px solid #E6DDC0;background:#fff;border-radius:18px;padding:14px 10px;font-weight:800;font-size:16px;color:var(--old);min-height:64px;line-height:1.5;transition:.15s}
+.opts button.ok{border-color:var(--ok);background:#e6f7ec}.opts button.bad{border-color:var(--no);background:#fdeceb}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.start{text-align:center}
+.start h1{font-size:30px;color:var(--old);margin:6px 0}
+.start .big{font-size:70px;animation:bounce 1.6s infinite}
+.lvcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.lvcards button{border:3px solid #E6DDC0;border-radius:20px;background:#fff;padding:14px 6px;font-weight:900;font-size:15px;color:var(--old);line-height:1.6}
+.lvcards button.on{border-color:var(--gd);background:#FFF5D6;transform:scale(1.04)}
+.lvcards span{display:block;font-size:34px}
+.name{font:inherit;font-size:17px;padding:10px;border-radius:14px;border:2px solid #E6DDC0;width:100%;max-width:320px;text-align:center}
+.badge{font-size:84px;animation:bounce 1.4s infinite}
+.hint{font-size:13.5px;color:#6b6f50;margin-top:6px}
+</style>
+<style>
+.ord{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.ord button{border:3px solid #E6DDC0;background:#fff;border-radius:16px;padding:12px 14px;font-weight:800;font-size:16px;color:var(--old)}
+.ord button.used{opacity:.35}
+.slots{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.slots div{border:2px dashed #D4A72C;border-radius:14px;padding:8px 12px;min-height:40px;background:rgba(255,255,255,.85);font-weight:800}
+.ms button.sel{border-color:var(--gd);background:#FFF5D6}
+</style>
+</head>
+<body>
+<div class="bgimg" style="background-image:url(assets/img/sc_build.webp)"></div>
+<body>
+<div class="bgimg" style="background-image:url(assets/img/sc_cathode.webp)"></div>
+<script>header('لعبة «محقّقة الذرات» 🔍 – الجزء الأول','الجزء الأول: الآراء القديمة • العنصر • دالتون • أنبوب كروكس • الإلكترون')</script>
+<div class="wrap">
+<div id="scrStart" class="card start">
+ <div class="big">🔍</div>
+ <h1>محقّقة الذرات</h1>
+ <p>أهلًا يا محقّقتي الصغيرة! تتبّعي أثر الذرة منذ الفلاسفة القدماء حتى اكتشاف الإلكترون… واجمعي النجوم ⭐</p>
+ <input id="nm" class="name" placeholder="اكتبي اسمك هنا ✎" style="margin-top:12px">
+ <div class="lvcards" id="lvc">
+  <button data-l="1" class="on"><span>🌱</span>بذرة<br><small>أبدأ بهدوء</small></button>
+  <button data-l="2"><span>🌿</span>غصن<br><small>أتحدّى نفسي</small></button>
+  <button data-l="3"><span>🌳</span>شجرة<br><small>أنا عالمة!</small></button>
+ </div>
+ <button class="btn g" style="font-size:19px;padding:14px 34px" onclick="startGame()">ابدئي اللعب ▶</button>
+ <p class="hint">10 جولات • 3 قلوب ❤ • كل إجابة صحيحة = 10 نقاط + مكافأة سرعة</p>
+</div>
+<div id="scrGame" class="card" style="display:none">
+ <div class="hud"><span class="b">الجولة <span id="rd">1</span>/10</span><span class="b">⭐ <span id="sc">0</span></span><span class="b hearts" id="hp">❤❤❤</span><span class="b">🔥 <span id="st">0</span></span></div>
+ <div class="tbar"><i id="tb"></i></div>
+ <div class="q" id="qt"></div>
+ <div id="area"></div>
+</div>
+<div id="scrEnd" class="card start" style="display:none">
+ <div class="badge" id="bdg">🏅</div>
+ <h1 id="endT"></h1>
+ <p id="endP"></p>
+ <div class="row" style="justify-content:center;margin-top:14px"><button class="btn g" onclick="location.reload()">↻ العبي مرة أخرى</button><a class="btn w" href="index.html" style="text-decoration:none">⌂ الحزمة</a></div>
+</div>
+</div>
+<script>girl();footer()</script>
+<script>
+let LV=1,round=0,score=0,lives=3,streak=0,timer=null,tLeft=0,T=30,locked=false;
+document.querySelectorAll('#lvc button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#lvc button').forEach(x=>x.classList.remove('on'));b.classList.add('on');LV=+b.dataset.l;SFX.click()});
+function rq(a){return a[Math.random()*a.length|0]}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+const MCQ=[{"q": "أطلق الفلاسفة القدماء على أصغر جسيمات المادة اسم «الذرات»، ومعناها:", "o": ["غير قابل للتقسيم", "صغير جدًا", "مشحون", "متحرك"], "a": 0}, {"q": "منذ كم سنة تقريبًا بدأ الناس يتساءلون عن ماهية المادة؟", "o": ["2500 سنة", "500 سنة", "100 سنة", "50 سنة"], "a": 0}, {"q": "لماذا ظلّت الذرات لغزًا محيّرًا قرونًا طويلة؟", "o": ["لعدم توافر الأجهزة اللازمة لدراستها", "لأنها كبيرة جدًا", "لأن العلماء لم يهتموا", "لأنها لا توجد"], "a": 0}, {"q": "المادة التي تتكوّن من نوع واحد من الذرات:", "o": ["العنصر", "المركّب", "المخلوط", "المحلول"], "a": 0}, {"q": "تصوّر دالتون الذرة على أنها:", "o": ["كرة مصمتة متجانسة", "كرة فيها إلكترونات", "نواة وإلكترونات", "سحابة"], "a": 0}, {"q": "اعتمد دالتون في نظريته على تجاربه حول:", "o": ["الوزن الذري", "الضوء", "المغناطيس", "الكهرباء الساكنة"], "a": 0}, {"q": "في أي عام أجرى وليام كروكس تجاربه بأنبوب مفرّغ من الهواء؟", "o": ["1870م", "1897م", "1920م", "1932م"], "a": 0}, {"q": "القطب الموجب في أنبوب كروكس يُسمّى:", "o": ["الأنود (المصعد)", "الكاثود (المهبط)", "الشاشة", "البطارية"], "a": 0}, {"q": "القطب السالب في أنبوب كروكس يُسمّى:", "o": ["الكاثود (المهبط)", "الأنود (المصعد)", "النجمة", "الزجاج"], "a": 0}, {"q": "ماذا ظهر على الطرف المقابل للمصعد عند توصيل البطارية؟", "o": ["توهّج أخضر وظل الجسم", "لون أحمر فقط", "لا شيء", "فقاعات"], "a": 0}, {"q": "سُمّيت الأشعة في أنبوب كروكس بالأشعة المهبطية لأنها:", "o": ["تنتج عن المهبط", "تنتج عن المصعد", "تتجه للأسفل", "تنتج عن الهواء"], "a": 0}, {"q": "الجهاز الذي استُخدم فيه أنبوب الأشعة المهبطية (CRT) لعدة سنوات:", "o": ["شاشات التلفاز والحاسوب", "الثلاجة", "الغسالة", "المكيّف"], "a": 0}, {"q": "في عام 1897م وضع طومسون مغناطيسًا قرب الأنبوب فلاحظ:", "o": ["انحناء الشعاع", "اختفاء الشعاع", "تغيّر لونه للأحمر", "لا شيء"], "a": 0}, {"q": "استنتج طومسون أن الشعاع جسيمات مشحونة لأن:", "o": ["الضوء لا يتأثر بالمغناطيس", "الضوء ينحني بالمغناطيس", "الشعاع ساخن", "الشعاع أخضر"], "a": 0}, {"q": "انجذبت الجسيمات المكتشفة نحو المصعد الموجب، إذن شحنتها:", "o": ["سالبة", "موجبة", "متعادلة", "متغيّرة"], "a": 0}, {"q": "الجسيمات سالبة الشحنة التي اكتشفها طومسون:", "o": ["الإلكترونات", "البروتونات", "النيوترونات", "جسيمات ألفا"], "a": 0}, {"q": "أعاد طومسون التجربة بفلزات وغازات مختلفة فوجد أن الجسيمات:", "o": ["هي نفسها في كل مرة", "تختلف حسب الفلز", "تختفي", "تصبح موجبة"], "a": 0}, {"q": "المفاجأة الكبرى في تجارب طومسون:", "o": ["وجود جسيمات أصغر من الذرة", "أن الذرة لا تنقسم", "أن الضوء جسيمات", "أن الهواء مشحون"], "a": 0}];
+const ORD=[{"q": "رتّبي تطوّر فكرة الذرة زمنيًا:", "i": ["الفلاسفة القدماء", "دالتون", "كروكس", "طومسون"]}, {"q": "رتّبي خطوات تجربة كروكس:", "i": ["تفريغ الأنبوب من الهواء", "توصيل البطارية بالقطبين", "انطلاق شيء من المهبط", "ظهور ظل الجسم والتوهّج الأخضر"]}, {"q": "رتّبي خطوات استنتاج طومسون:", "i": ["تقريب المغناطيس من الأنبوب", "انحناء الشعاع", "الشعاع جسيمات مشحونة", "الجسيمات سالبة: الإلكترونات"]}, {"q": "رتّبي تقسيم شريط الخرز:", "i": ["شريط كامل", "نصف الشريط", "ربع الشريط", "خرزة واحدة (ذرة)"]}];
+const PICK=[{"q": "اختاري أفكار نظرية دالتون:", "t": ["تتكوّن المادة من ذرات", "لا تنقسم الذرات", "ذرات العنصر الواحد متشابهة تمامًا"], "f": ["الذرة فيها إلكترونات"]}, {"q": "اختاري ما ينطبق على الأشعة المهبطية:", "t": ["تنتج عن المهبط", "تنحني بالمغناطيس", "تتكوّن من جسيمات سالبة"], "f": ["تنتج عن المصعد"]}, {"q": "اختاري الأمثلة على العناصر:", "t": ["الحديد", "الفضة", "الأكسجين"], "f": ["الماء"]}, {"q": "اختاري ما يصف الإلكترون:", "t": ["سالب الشحنة", "موجود في جميع الذرات", "أصغر من الذرة"], "f": ["موجب الشحنة"]}];
+function plan(){const X='x';return LV===1?['m','o','m','p','m',X,'m','o','m','p']:LV===2?['m','o',X,'p','m','o',X,'m','p','m']:['o',X,'p','m',X,'o','p',X,'m','o']}
+let PL=[],usedM=[];
+function startGame(){ac();SFX.win();scrStart.style.display='none';scrGame.style.display='block';PL=plan();usedM=shuffle([...Array(MCQ.length).keys()]);say('هيا نبدأ! ركّزي واستمتعي 💚');next()}
+function hud(){rd.textContent=round;sc.textContent=score;hp.textContent='❤'.repeat(lives)+'🤍'.repeat(3-lives);st.textContent=streak}
+function startTimer(){clearInterval(timer);T=LV===1?45:LV===2?35:25;tLeft=T;tb.style.width='100%';timer=setInterval(()=>{tLeft-=.25;tb.style.width=(tLeft/T*100)+'%';if(tLeft<=5&&Math.abs(tLeft-Math.round(tLeft))<.01)SFX.tick();if(tLeft<=0){clearInterval(timer);wrong('⏰ انتهى الوقت!')}},250)}
+function next(){if(lives<=0||round>=10)return end();round++;locked=false;hud();const t=PL[round-1];if(t==='o')order();else if(t==='p')pick();else if(t==='x')extra();else mcq();startTimer()}
+function right(){if(locked)return;locked=true;clearInterval(timer);streak++;const bonus=Math.round(tLeft/T*5);score+=10+bonus+(streak>=3?5:0);SFX.ok();confetti(60);toast(['أحسنتِ يا بطلة! 🌟','رائعة! ⚛','عبقرية! 💡','ممتاز! 🎉'][Math.random()*4|0]+(streak>=3?' 🔥 سلسلة!':''));hud();setTimeout(next,1500)}
+function wrong(msg){if(locked)return;locked=true;clearInterval(timer);streak=0;lives--;SFX.no();scrGame.classList.add('shake');setTimeout(()=>scrGame.classList.remove('shake'),500);toast(msg||'لا بأس… حاولي في الجولة القادمة 💪',2800);hud();setTimeout(next,2800)}
+function mcq(){if(!usedM.length)usedM=shuffle([...Array(MCQ.length).keys()]);const m=MCQ[usedM.pop()];qt.innerHTML=m.q;renderOpts(shuffle(m.o.slice()),m.o[m.a],'الإجابة الصحيحة: '+m.o[m.a])}
+function renderOpts(list,good,explain){area.innerHTML='<div class="opts">'+list.map(o=>`<button>${o}</button>`).join('')+'</div>';
+ area.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(locked)return;if(b.textContent===good){b.classList.add('ok');right()}else{b.classList.add('bad');area.querySelectorAll('button').forEach(x=>{if(x.textContent===good)x.classList.add('ok')});wrong('✗ '+explain)}})}
+/* ترتيب */
+function order(){const o=rq(ORD);const items=o.i.slice(0,LV===1?3:4);qt.innerHTML='🔢 '+o.q+' <small>(اضغطي بالترتيب)</small>';let got=[];
+ area.innerHTML='<div class="slots">'+items.map((_,k)=>`<div id="sl${k}">${k+1}.</div>`).join('')+'</div><div class="ord">'+shuffle(items.slice()).map(s=>`<button>${s}</button>`).join('')+'</div>';
+ area.querySelectorAll('.ord button').forEach(b=>b.onclick=()=>{if(locked||b.classList.contains('used'))return;const k=got.length;SFX.pop();if(b.textContent===items[k]){b.classList.add('used');got.push(b.textContent);document.getElementById('sl'+k).textContent=(k+1)+'. '+b.textContent;if(got.length===items.length)right()}else{wrong('✗ الترتيب الصحيح: '+items.join(' ← '))}})}
+/* اختيار متعدد */
+function pick(){const p=rq(PICK);qt.innerHTML='☑ '+p.q+' <small>(اختاري كل الصحيح ثم تحقّقي)</small>';const all=shuffle(p.t.map(s=>[s,1]).concat(p.f.map(s=>[s,0])));
+ area.innerHTML='<div class="opts ms">'+all.map(([s,v])=>`<button data-v="${v}">${s}</button>`).join('')+'</div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn g" id="chk">✔ تحقّقي</button></div>';
+ area.querySelectorAll('.ms button').forEach(b=>b.onclick=()=>{if(locked)return;b.classList.toggle('sel');SFX.click()});
+ chk.onclick=()=>{if(locked)return;let ok=true;area.querySelectorAll('.ms button').forEach(b=>{const s=b.classList.contains('sel'),v=b.dataset.v==='1';if(s!==v)ok=false;b.classList.add(v?'ok':(s?'bad':''))});ok?right():wrong('✗ راجعي العبارات المظلّلة بالأخضر')}}
+function extra(){const v=rq([['قرّبي المغناطيس من الشعاع… ماذا يحدث؟','ينحني الشعاع',['يبقى مستقيمًا','يختفي','يتحوّل إلى ضوء أحمر'],1],['افصلي البطارية… ماذا يحدث للتوهّج الأخضر؟','يختفي التوهّج',['يزداد','يتحوّل إلى أحمر','يبقى كما هو'],0],['ماذا يظهر خلف النجمة في الطرف المقابل؟','ظلّ النجمة',['نجمة مضيئة','لا شيء','فقاعات'],2]]);
+ qt.innerHTML='💡 أنبوب كروكس: '+v[0];renderOpts(shuffle([v[1],...v[2]]),v[1],'الإجابة الصحيحة: '+v[1]);
+ const c=document.createElement('canvas');c.width=600;c.height=200;c.style.cssText='width:100%;border-radius:16px;background:#111a33;margin-bottom:10px';const x=c.getContext('2d');
+ x.strokeStyle='#cde';x.lineWidth=2;x.strokeRect(40,50,520,100);x.fillStyle='#9aa3ad';x.fillRect(55,75,10,50);x.fillStyle='#c9a35a';x.fillRect(200,50,8,20);
+ if(v[3]!==0){x.strokeStyle='rgba(140,255,160,.9)';x.lineWidth=6;x.beginPath();x.moveTo(65,100);if(v[3]===1)x.quadraticCurveTo(330,100,545,70);else x.lineTo(545,100);x.stroke()}
+ if(v[3]===1){x.fillStyle='#d33';x.fillRect(300,165,30,22);x.fillStyle='#2a5bd7';x.fillRect(330,165,30,22)}
+ if(v[3]===2){x.font='34px sans-serif';x.fillText('⭐',300,114)}
+ x.fillStyle='#fff';x.font='bold 14px Almarai';x.fillText('المهبط −',30,178);area.prepend(c)}
+function end(){clearInterval(timer);scrGame.style.display='none';scrEnd.style.display='block';const n=(nm.value||'').trim()||'يا بطلة';
+ const B=[["🏆", "وسام مكتشفة الإلكترون"], ["🥇", "وسام صديقة كروكس"], ["🥈", "وسام المحقّقة"], ["🌱", "وسام البداية الواعدة"]];const b=score>=120?B[0]:score>=80?B[1]:score>=40?B[2]:B[3];
+ bdg.textContent=b[0];endT.textContent=`${b[1]} لكِ ${n}!`;endP.innerHTML=`مجموع نقاطك: <b>${score}</b> ⭐ • القلوب المتبقية: ${'❤'.repeat(Math.max(0,lives))||'—'}<br>صوّري الشاشة وأريها معلمتك 📸`;SFX.win();confetti(220)}
+</script>
+</body>
+</html>

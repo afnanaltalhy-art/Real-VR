@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>الواقع المعزز ٢ – من طومسون إلى السحابة الإلكترونية</title>
+<link rel="stylesheet" href="assets/common.css">
+<link rel="stylesheet" href="assets/ar.css">
+<script src="assets/common.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+
+</head>
+<body>
+<video id="cam" autoplay muted playsinline></video>
+<div id="nocam"><div>📷 اسمحي للمتصفح باستخدام الكاميرا لترَي الذرة في فصلك!<br><button class="btn g" style="margin-top:8px" onclick="retryCam()">تفعيل الكاميرا</button></div></div>
+<canvas id="gl"></canvas>
+<div id="flash" class="flash"></div>
+<div class="arbar"><img src="assets/img/logo.webp" alt=""><b>الواقع المعزز ٢ ⚛ نماذج الذرة<small>العلوم • ثالث متوسط • المعلمة: أ. أفنان الطلحي • المتوسطة الأولى بصخيبرة</small></b><a href="index.html">⌂</a></div>
+<div class="artabs" id="artabs"></div>
+<div class="chips" id="chips"></div>
+<div class="tools"><button onclick="zoomBy(1.15)">＋</button><button onclick="zoomBy(.87)">－</button><button onclick="toggleSpin()">⟳</button><button onclick="flipCam()">🔄</button><button onclick="snap()">📸</button></div>
+<div class="legend"><span><i style="background:#E2463F"></i>بروتون +</span><span><i style="background:#2F6FD6"></i>نيوترون</span><span><i style="background:#F2C230"></i>إلكترون −</span><span><i style="background:#8E44AD"></i>ألفا</span></div>
+<div class="arcard" id="arcard"></div>
+<div class="splash" id="splash" onclick="this.style.opacity=0;setTimeout(()=>this.remove(),500);ac();SFX.win()"><div class="atom">⚛</div><h1>نماذج الذرة</h1><p>من كرة الصلصال… إلى صفيحة الذهب والنواة والسحابة الإلكترونية!<br>وجّهي الكاميرا إلى مكتبك أو سبّورة الفصل…<br>اسحبي بإصبعك للتدوير، وقرّبي بإصبعين للتكبير 🤏</p><button class="btn g" style="margin-top:14px;font-size:18px">ابدئي الرحلة ▶</button></div>
+<script type="module">
+import {THREE,root,makeNucleus,electronCloud,glow,label,MAT,SPH,setUpdater,clock} from './assets/arcore.js';
+import {arUI} from './assets/arui.js';
+const phys=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.3,clearcoat:1,clearcoatRoughness:.2},o));
+const sph=(r,m)=>{const g=new THREE.Mesh(new THREE.SphereGeometry(r,48,32),m);return g};
+const lab=(t,y,c='#fff',bg='rgba(14,22,48,.78)',s=.8)=>{const l=label(t,c,bg,s);l.position.set(0,y,0);root.add(l);return l};
+
+const SCENES=[
+{tab:'① نموذج طومسون',title:'🍪 كرة الصلصال',text:'الذرة عند طومسون كرة شحنتها موجبة (اللون البرتقالي) تنتشر فيها الإلكترونات السالبة (الكرات الزرقاء)، فتكون متعادلة.',
+ quiz:{q:'ماذا تمثّل الكرات الصغيرة في نموذج طومسون؟',o:['الإلكترونات','البروتونات','النواة'],a:0},
+ build(){root.clear();const big=sph(2.6,phys(0xff8a5c,{transparent:true,opacity:.92}));root.add(big);const es=[];for(let i=0;i<16;i++){const y=1-(i+.5)/16*2,r=Math.sqrt(1-y*y),t=i*2.4;const e=sph(.26,phys(0x2F6FD6,{emissive:0x001040}));e.position.set(Math.cos(t)*r*2.55,y*2.55,Math.sin(t)*r*2.55);big.add(e)}
+  lab('كرة موجبة + إلكترونات سالبة منتشرة',3.6);setUpdater((dt)=>{big.rotation.y+=dt*.4})}},
+{tab:'② تجربة رذرفورد',title:'✨ جسيمات ألفا وصفيحة الذهب',text:'معظم جسيمات ألفا (البنفسجية) تخترق صفيحة الذهب، وقليل منها ينحرف بزاوية كبيرة، وبعضها يرتدّ! اضغطي «أطلقي» وراقبي.',
+ quiz:{q:'ارتداد بعض جسيمات ألفا دلّ على وجود:',o:['نواة صغيرة موجبة كثيفة','فراغ فقط','إلكترونات ثقيلة'],a:0},
+ build(){root.clear();const foil=new THREE.Mesh(new THREE.BoxGeometry(.06,4,3),phys(0xF2C230,{metalness:1,roughness:.2}));root.add(foil);const src=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),phys(0x9aa3ad,{metalness:.8}));src.position.x=-5.5;root.add(src);
+  const scr=new THREE.Mesh(new THREE.TorusGeometry(4.2,.08,8,80),new THREE.MeshBasicMaterial({color:0x7dff9a,transparent:true,opacity:.5}));scr.rotation.x=Math.PI/2;root.add(scr);
+  let P=[];window._fire=()=>{SFX.zap();for(let i=0;i<14;i++){const z=(Math.random()-.5)*2.4,y=(Math.random()-.5)*2.4;const r=Math.random();const kind=r<.08?'back':r<.25?'bend':'pass';const m=sph(.12,phys(0x8E44AD,{emissive:0x401060}));m.position.set(-5.5-i*.6,y,z);root.add(m);P.push({m,kind,hit:false,v:new THREE.Vector3(4,0,0)})}};
+  lab('صفيحة ذهب',2.6,'#ffe08a');
+  setUpdater((dt)=>{P.forEach(p=>{if(!p.hit&&p.m.position.x>=0){p.hit=true;if(p.kind==='back')p.v.set(-4,(Math.random()-.5)*2,(Math.random()-.5)*2);else if(p.kind==='bend')p.v.set(3,(Math.random()-.5)*5,(Math.random()-.5)*5)}p.m.position.addScaledVector(p.v,dt)});P=P.filter(p=>{if(p.m.position.length()>9){root.remove(p.m);return false}return true})})},
+ actions:[{l:'💥 أطلقي جسيمات ألفا',c:'r',f(){window._fire&&_fire()}}]},
+{tab:'③ النموذج النووي',title:'⚛ النواة والإلكترونات',text:'النواة الصغيرة في المركز فيها البروتونات (الحمراء) والنيوترونات (الزرقاء)، والإلكترونات (الصفراء) تتحرك في الفراغ حولها. اختاري ذرة:',
+ quiz:{q:'في الذرة المتعادلة، عدد الإلكترونات يساوي عدد:',o:['البروتونات','النيوترونات','الأنوية'],a:0},
+ build(api){const A=[['الهيدروجين',1,0],['الهيليوم',2,2],['الكربون',6,6],['الأكسجين',8,8]];
+  function show(i){root.clear();const [nm,Pn,Nn]=A[i];const n=makeNucleus(Pn,Nn,{seed:Pn*7+Nn});root.add(n);const es=[];for(let k=0;k<Pn;k++){const e=sph(.2,MAT.E||phys(0xF2C230));root.add(e);es.push(e)}
+   lab(nm+' • '+Pn+' بروتون • '+Nn+' نيوترون • '+Pn+' إلكترون',3.8,'#fff','rgba(59,74,23,.85)',.75);SFX.pop();
+   api.setText('<b>'+nm+'</b>: '+Pn+' بروتون موجب و'+Nn+' نيوترون متعادل في النواة، و'+Pn+' إلكترون سالب حولها؛ فالذرة متعادلة.');
+   setUpdater((dt,t)=>{n.rotation.y+=dt*.6;es.forEach((e,k)=>{const r=k<2?1.8:3.2,m=k<2?Math.min(2,Pn):Pn-2,j=k<2?k:k-2,a=t*(k<2?1.6:1)+j*Math.PI*2/m;e.position.set(Math.cos(a)*r,Math.sin(a*.7+k)*r*.35,Math.sin(a)*r)})})}
+  api.chipSet(A.map(a=>a[0]),show,3);show(3)}},
+{tab:'④ السحابة الإلكترونية',title:'☁ من مدارات بور إلى السحابة',text:'بور: الإلكترونات في مدارات (مستويات طاقة). النموذج الحديث: سحابة إلكترونية؛ الإلكترون غالبًا قريب من النواة لكنه قد يوجد في أي مكان. بدّلي بين النموذجين:',
+ quiz:{q:'لماذا يُرجَّح وجود الإلكترونات قرب النواة؟',o:['بسبب جذب البروتونات الموجبة','لأنها ثقيلة','لأن النواة سالبة'],a:0},
+ build(){root.clear();const n=makeNucleus(3,4,{seed:4});n.scale.setScalar(.5);root.add(n);const cloud=electronCloud(2600,3.8,0x7fc4ff);root.add(cloud);
+  const rings=[1.6,2.8,4].map(r=>{const m=new THREE.Mesh(new THREE.TorusGeometry(r,.03,8,90),new THREE.MeshBasicMaterial({color:0xffe08a}));m.rotation.x=Math.PI/2;m.visible=false;root.add(m);return m});
+  const e=sph(.2,MAT.E||phys(0xF2C230));e.visible=false;root.add(e);let b=false;let l=lab('السحابة الإلكترونية',4.4);
+  window._bohr=()=>{b=!b;SFX.click();cloud.visible=!b;rings.forEach(r=>r.visible=b);e.visible=b;root.remove(l);l=lab(b?'مدارات بور (مستويات الطاقة)':'السحابة الإلكترونية',4.4)};
+  setUpdater((dt,t)=>{cloud.rotation.y+=dt*.2;n.rotation.y+=dt;e.position.set(Math.cos(t*1.5)*1.6,0,Math.sin(t*1.5)*1.6)})},
+ actions:[{l:'⇄ بور / السحابة',c:'g',f(){window._bohr&&_bohr()}}]}
+];
+arUI(SCENES);
+</script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>المختبر الافتراضي ٢ – من طومسون إلى السحابة الإلكترونية</title>
+<link rel="stylesheet" href="assets/common.css">
+<script src="assets/common.js"></script>
+<style>
+.sim{position:relative;border-radius:20px;overflow:hidden;border:3px solid var(--gd);background:radial-gradient(circle at 50% 45%,#2b3a63,#0e1630 75%)}
+.sim canvas{display:block;touch-action:none}
+.hudl{position:absolute;top:8px;right:8px;left:8px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;pointer-events:none}
+.hudl span{background:rgba(255,255,255,.93);border-radius:12px;padding:4px 10px;font-weight:900;font-size:13.5px}
+.ctrl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.ctrl .btn{padding:11px 4px;font-size:14.5px}
+.reveal{margin-top:10px}
+.reveal button{width:100%}
+.reveal .ans{display:none;margin-top:8px}
+.reveal.on .ans{display:block;animation:pop .35s}
+.task{display:flex;gap:8px;align-items:flex-start;background:#F3F7E8;border-radius:14px;padding:9px 12px;margin:6px 0;font-size:14.5px;line-height:1.8}
+.task b.k{background:var(--ol);color:#fff;border-radius:50%;min-width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.task.done{background:#e3f5e8}
+.task.done b.k{background:var(--ok)}
+input[type=range]{width:100%;accent-color:var(--ol);height:30px}
+.meter{height:22px;border-radius:12px;background:#eee;overflow:hidden;border:2px solid #ddd}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),#8fd16b);transition:width .3s}
+.alarm{animation:flash .5s infinite}
+@keyframes flash{50%{box-shadow:0 0 0 8px rgba(226,70,63,.6)}}
+.lvltag{font-size:12.5px;font-weight:800;border-radius:10px;padding:2px 8px;margin-inline-start:6px}
+.l1{background:#e3f5e8;color:#2E9E5B}.l2{background:#fff3d6;color:#9C7712}.l3{background:#fde7e5;color:#b2342c}
+</style>
+</head>
+<body>
+<div class="bgimg" style="background-image:url(assets/img/bg_lab.webp)"></div>
+
+<body>
+<div class="bgimg" style="background-image:url(assets/img/sc_gold.webp)"></div>
+<script>header('المختبر الافتراضي ٢ 🔬 من طومسون إلى السحابة','الجزء الثاني • نموذج طومسون • تجربة رذرفورد • ابني الذرة • السحابة الإلكترونية')</script>
+<div class="wrap">
+<div class="tabs" id="tabs">
+ <button class="on" data-t="t1">① نموذج طومسون</button>
+ <button data-t="t2">② تجربة رذرفورد</button>
+ <button data-t="t3">③ ابني نموذج الذرة</button>
+ <button data-t="t4">④ السحابة الإلكترونية</button>
+</div>
+
+<section id="t1" class="card">
+ <h2>🍪 نموذج كرة الصلصال (طومسون)</h2>
+ <p>الذرة عند طومسون كرة شحنتها موجبة تنتشر فيها الإلكترونات السالبة. أضيفي الإلكترونات حتى تصبح الذرة <b>متعادلة</b>.</p>
+ <div class="sim"><canvas id="c1"></canvas><div class="hudl"><span>الشحنات الموجبة: +8</span><span id="h1a">الإلكترونات: 0</span><span id="h1b">شحنة الذرة: +8</span></div></div>
+ <div class="ctrl"><button class="btn g" onclick="e1(1)">+ إلكترون</button><button class="btn w" onclick="e1(-1)">− إلكترون</button><button class="btn w" onclick="e1(0)">↺ تفريغ</button></div>
+ <div class="task" id="k1"><b class="k">1</b><span>اجعلي الذرة متعادلة الشحنة.</span></div>
+ <div class="reveal"><button class="btn w">▶ لماذا أضاف طومسون الشحنات الموجبة إلى نموذجه؟</button><div class="ans note">لأنه عرف أن المواد ليست مكوّنة من شحنات سالبة فقط، وأن المادة متعادلة الشحنة؛ فلا بدّ من شحنات موجبة تعادل الإلكترونات السالبة.</div></div>
+</section>
+
+<section id="t2" class="card" style="display:none">
+ <h2>✨ تجربة رذرفورد: صفيحة الذهب</h2>
+ <p>أطلقي جسيمات ألفا الموجبة نحو صفيحة رقيقة من الذهب، وقارني بين <b>توقّع</b> نموذج طومسون و<b>النتيجة الفعلية</b>.</p>
+ <div class="sim"><canvas id="c2"></canvas><div class="hudl"><span id="h2m">النموذج: توقّع طومسون</span><span id="h2a">اخترقت: 0</span><span id="h2b">انحرفت: 0</span><span id="h2c">ارتدّت: 0</span></div></div>
+ <div class="ctrl"><button class="btn r" onclick="fire2(1)">💥 أطلقي جسيمًا</button><button class="btn r" onclick="fire2(25)">💥💥 أطلقي 25</button><button class="btn w" onclick="mode2()">⇄ بدّلي: التوقّع / النتيجة</button></div>
+ <div class="task" id="k2"><b class="k">1</b><span>أطلقي 25 جسيمًا في «توقّع طومسون»، ثم بدّلي إلى «النتيجة الفعلية» وأطلقي 25.</span></div>
+ <div class="reveal"><button class="btn w">▶ ماذا استنتج رذرفورد من ارتداد بعض الجسيمات؟</button><div class="ans note">أن معظم كتلة الذرة وشحنتها الموجبة تتركز في منطقة صغيرة جدًا في المركز سُمّيت <b>النواة</b>، وأن بقية الذرة <b>فراغ</b> تقريبًا تتحرك فيه الإلكترونات. وقال متعجبًا: كأنك أطلقت قذيفة على منديل ورقي فارتدّت إليك!</div></div>
+</section>
+
+<section id="t3" class="card" style="display:none">
+ <h2>⚛ تجربة الكتاب: نموذج الذرة النووية</h2>
+ <p>بدل الورق الملوّن والمادة اللاصقة: ابني النواة من البروتونات والنيوترونات، وأضيفي الإلكترونات في الفراغ حولها.</p>
+ <div class="sim"><canvas id="c3"></canvas><div class="hudl"><span id="h3a">العنصر: —</span><span id="h3b">الشحنة: 0</span></div></div>
+ <div class="ctrl">
+  <button class="btn r" onclick="b3('P',1)">+ بروتون</button><button class="btn b" onclick="b3('N',1)">+ نيوترون</button><button class="btn g" onclick="b3('E',1)">+ إلكترون</button>
+  <button class="btn w" onclick="b3('P',-1)">− بروتون</button><button class="btn w" onclick="b3('N',-1)">− نيوترون</button><button class="btn w" onclick="b3('E',-1)">− إلكترون</button>
+ </div>
+ <div class="row" style="margin-top:8px"><button class="btn w" onclick="pre3(8,8,8)">الأكسجين جاهز</button><button class="btn w" onclick="pre3(6,6,6)">الكربون جاهز</button><button class="btn w" onclick="pre3(0,0,0)">↺ تفريغ</button></div>
+ <div class="task" id="k3"><b class="k">1</b><span>ابني ذرة <b>الأكسجين</b>: 8 بروتونات و8 نيوترونات و8 إلكترونات.</span></div>
+ <div class="task" id="k4"><b class="k">2</b><span>ابني ذرة <b>الكربون</b> (العدد الذري 6) المتعادلة.</span></div>
+ <div class="reveal"><button class="btn w">▶ التحليل: ما الجسيمات المفقودة في نموذج الأكسجين؟</button><div class="ans note">نموذج النواة فيه بروتونات ونيوترونات فقط، والمفقود هو <b>الإلكترونات</b>؛ وعددها <b>8</b> وتوضع في <b>الفراغ حول النواة</b>.</div></div>
+</section>
+
+<section id="t4" class="card" style="display:none">
+ <h2>☁ من مدارات بور إلى السحابة الإلكترونية</h2>
+ <p>اضغطي «التقطي موقع الإلكترون» مرّات كثيرة، وشاهدي أين يُحتمل أن يوجد الإلكترون غالبًا.</p>
+ <div class="sim"><canvas id="c4"></canvas><div class="hudl"><span id="h4a">مرات الالتقاط: 0</span><span id="h4b">النموذج: السحابة الإلكترونية</span></div></div>
+ <div class="ctrl"><button class="btn g" onclick="snap4(1)">📸 التقطي موقع الإلكترون</button><button class="btn g" onclick="snap4(300)">📸×300</button><button class="btn w" onclick="bohr4()">⇄ مدارات بور</button></div>
+ <div class="task" id="k5"><b class="k">1</b><span>التقطي 300 موقع على الأقل، ثم قارني بنموذج بور.</span></div>
+ <div class="reveal"><button class="btn w">▶ أين يُحتمل أن يوجد الإلكترون أكثر؟</button><div class="ans note">في المنطقة <b>القريبة من النواة</b> (اللون الأغمق) بسبب جذب البروتونات الموجبة له، ولكنه قد يوجد في أي مكان حولها؛ فليس للسحابة الإلكترونية حدود واضحة.</div></div>
+ <div class="reveal"><button class="btn w">▶ ما الفرق بين نموذج بور ونموذج السحابة؟</button><div class="ans note">بور: الإلكترونات تتحرك في <b>مدارات</b> محددة (مستويات طاقة) كما في ذرة الهيدروجين. السحابة: لا يمكن تحديد موقع الإلكترون بدقة؛ نحدد فقط <b>المنطقة</b> التي يُحتمل أن يوجد فيها غالبًا.</div></div>
+</section>
+</div>
+<script>girl();footer()</script>
+<script>
+document.querySelectorAll('.reveal button').forEach(b=>b.onclick=()=>{b.parentElement.classList.toggle('on');SFX.pop()});
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('section').forEach(s=>s.style.display='none');document.getElementById(b.dataset.t).style.display='block';SFX.click();cur=b.dataset.t});
+let cur='t1';const done={};
+function mark(k,msg){if(!done[k]){done[k]=1;const e=document.getElementById(k);if(e)e.classList.add('done');SFX.ok();confetti(50);say(msg)}}
+function stars(x,w,h){for(let i=0;i<40;i++){x.fillStyle='rgba(255,255,255,'+(.15+((i*37)%10)/25)+')';x.fillRect((i*97)%w,(i*53)%h,2,2)}}
+function txt(x,s,X,Y,c='#fff',f='bold 14px Almarai',al='center'){x.font=f;x.fillStyle=c;x.textAlign=al;x.fillText(s,X,Y)}
+
+/* ① طومسون */
+let E1=0;const POS1=[...Array(12)].map((_,i)=>{const a=i*2.4,r=18+((i*37)%60);return [Math.cos(a)*r,Math.sin(a)*r]});
+function e1(d){ac();E1=d===0?0:Math.max(0,Math.min(12,E1+d));d>0?SFX.pop():SFX.click();h1a.textContent='الإلكترونات: '+E1;const q=8-E1;h1b.textContent='شحنة الذرة: '+(q>0?'+'+q:q<0?'−'+(-q):'0 (متعادلة) ✅');if(q===0)mark('k1','الذرة متعادلة: الموجب = السالب ⚖')}
+(function l1(){if(cur==='t1'){const c=document.getElementById('c1');const {x,w,h}=fitCanvas(c,250);x.clearRect(0,0,w,h);stars(x,w,h);const cx=w/2,cy=h/2+6,R=100;
+ const g=x.createRadialGradient(cx-30,cy-35,10,cx,cy,R);g.addColorStop(0,'#ffb08a');g.addColorStop(.6,'#e2643f');g.addColorStop(1,'#8a2b14');x.fillStyle=g;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
+ for(let i=0;i<8;i++){const a=i*.785+.4,r=i%2?40:72;txt(x,'+',cx+Math.cos(a)*r,cy+Math.sin(a)*r+6,'rgba(255,255,255,.85)','bold 18px Almarai')}
+ const t=Date.now()/1000;for(let i=0;i<E1;i++){const [px,py]=POS1[i];const X=cx+px+Math.sin(t+i)*2,Y=cy+py+Math.cos(t+i)*2;x.fillStyle='#cfd8e6';x.beginPath();x.arc(X,Y,8,0,7);x.fill();x.strokeStyle='#5b6a80';x.stroke();txt(x,'−',X,Y+5,'#1b2547','bold 14px Almarai')}
+ txt(x,'كرة موجبة + إلكترونات منتشرة',cx,h-8,'#ffe08a','bold 13px Almarai')}
+ requestAnimationFrame(l1)})();
+/* ② رذرفورد */
+let real=false,P2=[],cnt={a:0,b:0,c:0},shots={0:0,1:0};
+function mode2(){real=!real;P2=[];cnt={a:0,b:0,c:0};SFX.click();h2m.textContent='النموذج: '+(real?'النتيجة الفعلية':'توقّع طومسون');upd2()}
+function upd2(){h2a.textContent='اخترقت: '+cnt.a;h2b.textContent='انحرفت: '+cnt.b;h2c.textContent='ارتدّت: '+cnt.c}
+function fire2(n){ac();SFX.zap();for(let i=0;i<n;i++){const y=(Math.random()-.5)*120;let kind='a';if(real){const r=Math.random();if(Math.abs(y)<6&&r<.6)kind='c';else if(Math.abs(y)<22&&r<.5)kind='b'}else{if(Math.random()<.15)kind='s'}
+ P2.push({x:-i*18,y,kind,vy:0,vx:3.2,hit:false});shots[real?1:0]+=1}
+ if(shots[0]>=25&&shots[1]>=25)mark('k2','لاحظتِ الفرق؟ بعض الجسيمات ارتدّت! في الذرة نواة صغيرة موجبة ✨')}
+(function l2(){if(cur==='t2'){const c=document.getElementById('c2');const {x,w,h}=fitCanvas(c,260);x.clearRect(0,0,w,h);stars(x,w,h);const fx=w*.55,cy=h/2+8;
+ // source
+ x.fillStyle='#9aa3ad';x.fillRect(8,cy-20,40,40);txt(x,'مصدر ألفا',28,cy+36,'#e8b8ff','bold 11px Almarai');
+ // screen arc
+ x.strokeStyle='rgba(120,255,160,.6)';x.lineWidth=6;x.beginPath();x.arc(fx,cy,Math.min(w*.42,h*.46),0,Math.PI*2);x.stroke();
+ // foil
+ const fg=x.createLinearGradient(fx-4,0,fx+4,0);fg.addColorStop(0,'#a57d06');fg.addColorStop(.5,'#ffe08a');fg.addColorStop(1,'#a57d06');x.fillStyle=fg;x.fillRect(fx-4,cy-70,8,140);txt(x,'صفيحة ذهب',fx,cy-78,'#ffe08a','bold 12px Almarai');
+ if(real)for(let k=-3;k<=3;k++){x.fillStyle='#E2463F';x.beginPath();x.arc(fx,cy+k*22,2.4,0,7);x.fill()}
+ P2.forEach(p=>{if(p.x<0){p.x+=p.vx;return}const X=48+p.x,Y=cy+p.y;
+  if(!p.hit&&X>=fx-3){p.hit=true;if(p.kind==='c'){p.vx=-3;p.vy=(Math.random()-.5)*2;cnt.c++}else if(p.kind==='b'){p.vy=(p.y>0?1:-1)*(1.2+Math.random()*1.6);cnt.b++}else if(p.kind==='s'){p.vy=(Math.random()-.5)*.5;cnt.a++}else cnt.a++;upd2()}
+  p.x+=p.vx;p.y+=p.vy;x.fillStyle='#e8b8ff';x.shadowColor='#d08bff';x.shadowBlur=8;x.beginPath();x.arc(X,Y,4,0,7);x.fill();x.shadowBlur=0});
+ P2=P2.filter(p=>p.x<w&&p.x>-2000&&Math.abs(p.y)<h);
+ txt(x,real?'النتيجة الفعلية: نواة صغيرة موجبة (نقاط حمراء)':'توقّع طومسون: انحراف بسيط فقط',w/2,h-8,'#ffe08a','bold 13px Almarai')}
+ requestAnimationFrame(l2)})();
+/* ③ ابني الذرة */
+let P3=0,N3=0,E3=0;const NM=['','الهيدروجين','الهيليوم','الليثيوم','البيريليوم','البورون','الكربون','النيتروجين','الأكسجين','الفلور','النيون'];
+function b3(t,d){ac();if(t==='P')P3=Math.max(0,Math.min(10,P3+d));if(t==='N')N3=Math.max(0,Math.min(10,N3+d));if(t==='E')E3=Math.max(0,Math.min(10,E3+d));d>0?SFX.pop():SFX.click();c3()}
+function pre3(p,n,e){P3=p;N3=n;E3=e;SFX.pop();c3()}
+function c3(){h3a.textContent='العنصر: '+(P3?NM[P3]:'—');const q=P3-E3;h3b.textContent='الشحنة: '+(q===0?'0 متعادلة':q>0?'+'+q:'−'+(-q));
+ if(P3===8&&N3===8&&E3===8)mark('k3','هذه ذرة الأكسجين المتعادلة ✅');if(done.k3&&P3===6&&E3===6)mark('k4','أحسنتِ! الكربون: 6 بروتونات و6 إلكترونات 🌟')}
+(function l3(){if(cur==='t3'){const c=document.getElementById('c3');const {x,w,h}=fitCanvas(c,260);x.clearRect(0,0,w,h);stars(x,w,h);const cx=w/2,cy=h/2+8,t=Date.now()/1000;
+ x.strokeStyle='rgba(255,255,255,.18)';x.setLineDash([4,6]);x.beginPath();x.arc(cx,cy,62,0,7);x.stroke();x.beginPath();x.arc(cx,cy,105,0,7);x.stroke();x.setLineDash([]);
+ if(P3+N3)drawNucleus(x,cx,cy,P3,N3,11,P3*13+N3*7+3);
+ for(let i=0;i<E3;i++){const r=i<2?62:105,n=i<2?Math.min(2,E3):E3-2,k=i<2?i:i-2,a=t*(i<2?1.4:.8)+k*(Math.PI*2/n);ball(x,cx+Math.cos(a)*r,cy+Math.sin(a)*r,7,'E')}}
+ requestAnimationFrame(l3)})();
+/* ④ السحابة */
+let D4=[],bohr=false;
+function snap4(n){ac();for(let i=0;i<n;i++){const u=Math.random();const r=-Math.log(1-u*0.995)*28;const a=Math.random()*Math.PI*2;D4.push([Math.cos(a)*r,Math.sin(a)*r])}if(D4.length>1500)D4=D4.slice(-1500);n>1?SFX.zap():SFX.click();h4a.textContent='مرات الالتقاط: '+D4.length;if(D4.length>=300)mark('k5','تكوّنت السحابة! الإلكترون غالبًا قريب من النواة ☁')}
+function bohr4(){bohr=!bohr;SFX.click();h4b.textContent='النموذج: '+(bohr?'مدارات بور':'السحابة الإلكترونية')}
+(function l4(){if(cur==='t4'){const c=document.getElementById('c4');const {x,w,h}=fitCanvas(c,260);x.clearRect(0,0,w,h);stars(x,w,h);const cx=w/2,cy=h/2+6,t=Date.now()/1000;
+ if(!bohr){x.fillStyle='rgba(127,196,255,.55)';D4.forEach(([a,b])=>{x.fillRect(cx+a,cy+b,2,2)})}
+ else{[40,75,110].forEach((r,i)=>{x.strokeStyle='rgba(255,224,138,.7)';x.lineWidth=2;x.beginPath();x.arc(cx,cy,r,0,7);x.stroke();txt(x,'n='+(i+1),cx+r+14,cy-4,'#ffe08a','bold 11px Almarai')});const a=t*1.5;ball(x,cx+Math.cos(a)*40,cy+Math.sin(a)*40,7,'E')}
+ ball(x,cx,cy,8,'P');txt(x,'النواة',cx,cy+24,'#fff','bold 11px Almarai')}
+ requestAnimationFrame(l4)})();
+</script>
+</body></html>

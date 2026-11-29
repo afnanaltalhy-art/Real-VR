@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>المختبر الافتراضي ١ – رحلة البحث عن الذرة</title>
+<link rel="stylesheet" href="assets/common.css">
+<script src="assets/common.js"></script>
+<style>
+.sim{position:relative;border-radius:20px;overflow:hidden;border:3px solid var(--gd);background:radial-gradient(circle at 50% 45%,#2b3a63,#0e1630 75%)}
+.sim canvas{display:block;touch-action:none}
+.hudl{position:absolute;top:8px;right:8px;left:8px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;pointer-events:none}
+.hudl span{background:rgba(255,255,255,.93);border-radius:12px;padding:4px 10px;font-weight:900;font-size:13.5px}
+.ctrl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.ctrl .btn{padding:11px 4px;font-size:14.5px}
+.reveal{margin-top:10px}
+.reveal button{width:100%}
+.reveal .ans{display:none;margin-top:8px}
+.reveal.on .ans{display:block;animation:pop .35s}
+.task{display:flex;gap:8px;align-items:flex-start;background:#F3F7E8;border-radius:14px;padding:9px 12px;margin:6px 0;font-size:14.5px;line-height:1.8}
+.task b.k{background:var(--ol);color:#fff;border-radius:50%;min-width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.task.done{background:#e3f5e8}
+.task.done b.k{background:var(--ok)}
+input[type=range]{width:100%;accent-color:var(--ol);height:30px}
+.meter{height:22px;border-radius:12px;background:#eee;overflow:hidden;border:2px solid #ddd}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),#8fd16b);transition:width .3s}
+.alarm{animation:flash .5s infinite}
+@keyframes flash{50%{box-shadow:0 0 0 8px rgba(226,70,63,.6)}}
+.lvltag{font-size:12.5px;font-weight:800;border-radius:10px;padding:2px 8px;margin-inline-start:6px}
+.l1{background:#e3f5e8;color:#2E9E5B}.l2{background:#fff3d6;color:#9C7712}.l3{background:#fde7e5;color:#b2342c}
+</style>
+</head>
+<body>
+<div class="bgimg" style="background-image:url(assets/img/bg_lab.webp)"></div>
+
+<body>
+<div class="bgimg" style="background-image:url(assets/img/sc_cathode.webp)"></div>
+<script>header('المختبر الافتراضي ١ 🔬 رحلة البحث عن الذرة','الجزء الأول • شريط الخرز • العنصر ودالتون • أنبوب كروكس • اكتشاف الإلكترون')</script>
+<div class="wrap">
+<div class="tabs" id="tabs">
+ <button class="on" data-t="t1">① شريط الخرز</button>
+ <button data-t="t2">② العنصر ودالتون</button>
+ <button data-t="t3">③ أنبوب كروكس</button>
+ <button data-t="t4">④ تجربة طومسون</button>
+</div>
+
+<section id="t1" class="card">
+ <h2>📿 هل يمكن تقسيم المادة إلى ما لا نهاية؟</h2>
+ <p>تخيّلي كما تخيّل الفلاسفة القدماء: قسّمي شريط الخرز إلى نصفين، ثم النصف إلى نصفين… حتى تصلي إلى خرزة واحدة لا يمكن تقسيمها.</p>
+ <div class="sim"><canvas id="c1"></canvas><div class="hudl"><span id="h1a">عدد الخرزات: 32</span><span id="h1b">مرات التقسيم: 0</span></div></div>
+ <div class="row" style="margin-top:10px"><button class="btn g" onclick="cut1()">✂ قسّمي إلى نصفين</button><button class="btn w" onclick="reset1()">↺ من جديد</button></div>
+ <div class="task" id="k1"><b class="k">1</b><span>استمري في التقسيم حتى تبقى <b>خرزة واحدة</b>.</span></div>
+ <div class="reveal"><button class="btn w">▶ ماذا تمثّل الخرزة الأخيرة؟</button><div class="ans note">تمثّل <b>الذرة</b>؛ أصغر جزء لا يقبل التقسيم في نظر الفلاسفة القدماء، وكلمة <b>atoms</b> تعني «غير قابل للتقسيم».</div></div>
+ <div class="reveal"><button class="btn w">▶ لماذا لم يقبل العلماء اليوم رأي القدماء؟</button><div class="ans note">لأن الفلاسفة القدماء لم يُثبتوا آراءهم بالتجارب العملية؛ كانت نتيجة التفكير المجرد والجدل، والعلماء اليوم لا يقبلون نظرية غير مدعومة بالدليل التجريبي.</div></div>
+</section>
+
+<section id="t2" class="card" style="display:none">
+ <h2>⚗ العنصر ونظرية دالتون</h2>
+ <p>اختاري عنصرًا وكبّري عيّنة منه بالمجهر الخيالي… ثم كوّني مركّبًا من عنصرين.</p>
+ <div class="sim"><canvas id="c2"></canvas><div class="hudl"><span id="h2a">العيّنة: الحديد</span><span id="h2b">نوع الذرات: 1</span></div></div>
+ <div class="ctrl"><button class="btn w" onclick="el2(0)">الحديد</button><button class="btn w" onclick="el2(1)">الفضة</button><button class="btn w" onclick="el2(2)">الذهب</button><button class="btn w" onclick="el2(3)">الكربون</button><button class="btn w" onclick="el2(4)">الأكسجين</button><button class="btn g" onclick="el2(5)">مركّب (كربون + أكسجين)</button></div>
+ <div class="task" id="k2"><b class="k">1</b><span>شاهدي ثلاثة عناصر مختلفة، ثم شاهدي المركّب.</span></div>
+ <div class="note"><b>أفكار دالتون:</b> ① تتكوّن المادة من ذرات. ② لا تنقسم الذرات إلى أجزاء أصغر. ③ ذرات العنصر الواحد متشابهة تمامًا. ④ تختلف ذرات العناصر المختلفة بعضها عن بعض. وتصوّر الذرة <b>كرة مصمتة متجانسة</b>.</div>
+ <div class="reveal"><button class="btn w">▶ ما الفرق بين العنصر والمركّب في المحاكاة؟</button><div class="ans note">العنصر فيه <b>نوع واحد</b> من الذرات المتشابهة تمامًا، أما المركّب ففيه ذرات <b>عنصرين أو أكثر</b> مرتبطة معًا.</div></div>
+</section>
+
+<section id="t3" class="card" style="display:none">
+ <h2>💡 أنبوب كروكس والظل الغريب</h2>
+ <p>أنبوب زجاجي فيه قطعتان فلزيتان: <b>الأنود (المصعد)</b> موجب، و<b>الكاثود (المهبط)</b> سالب، وجسم على شكل نجمة في وسطه.</p>
+ <div class="sim"><canvas id="c3"></canvas><div class="hudl"><span id="h3a">البطارية: مفصولة</span><span id="h3b">الهواء: موجود</span></div></div>
+ <div class="ctrl"><button class="btn w" onclick="air3()">🌬 فرّغي الهواء</button><button class="btn g" onclick="bat3()">🔋 صِلي البطارية</button><button class="btn w" onclick="star3()">⭐ الجسم: موجود</button></div>
+ <div class="task" id="k3"><b class="k">1</b><span>فرّغي الهواء ثم صِلي البطارية، وراقبي الطرف المقابل للمهبط.</span></div>
+ <div class="reveal"><button class="btn w">▶ لماذا فُرّغ الأنبوب من الهواء؟</button><div class="ans note">حتى تتمكّن الأشعة المهبطية من الوصول إلى المصعد دون أن تعيقها جسيمات الهواء.</div></div>
+ <div class="reveal"><button class="btn w">▶ ماذا استنتج كروكس من ظهور ظلّ النجمة؟</button><div class="ans note">أن شيئًا يشبه الشعاع الضوئي انتقل في خط مستقيم من <b>المهبط إلى المصعد</b> فأدّى إلى تكوّن ظل للجسم؛ وسُمّي <b>الأشعة المهبطية</b> لأنها تنتج عن المهبط، واستُخدم الأنبوب في شاشات التلفاز والحاسوب (CRT).</div></div>
+</section>
+
+<section id="t4" class="card" style="display:none">
+ <h2>🧲 تجربة طومسون: ضوء أم جسيمات؟</h2>
+ <p>قرّبي المغناطيس من الأشعة المهبطية، وغيّري فلز المهبط… ماذا تلاحظين؟</p>
+ <div class="sim"><canvas id="c4"></canvas><div class="hudl"><span id="h4a">المغناطيس: بعيد</span><span id="h4b">فلز المهبط: الحديد</span></div></div>
+ <p style="margin-top:10px;font-weight:800">قرب المغناطيس من الأنبوب:</p>
+ <input type="range" id="r4" min="0" max="100" value="0">
+ <div class="ctrl"><button class="btn w" onclick="met4(0)">الحديد</button><button class="btn w" onclick="met4(1)">النحاس</button><button class="btn w" onclick="met4(2)">الألومنيوم</button></div>
+ <div class="task" id="k4"><b class="k">1</b><span>قرّبي المغناطيس حتى ينحني الشعاع.</span></div>
+ <div class="task" id="k5"><b class="k">2</b><span>غيّري فلز المهبط مرتين… هل تغيّرت الجسيمات؟</span></div>
+ <div class="reveal"><button class="btn w">▶ لماذا استنتج طومسون أنها جسيمات مشحونة؟</button><div class="ans note">لأن الشعاع <b>انحنى</b> عند تقريب المغناطيس، والضوء لا يتأثر بالمغناطيس، فلا بدّ أن يتكوّن الشعاع من جسيمات مشحونة تخرج من المهبط.</div></div>
+ <div class="reveal"><button class="btn w">▶ ما شحنة هذه الجسيمات؟ وماذا سُمّيت؟</button><div class="ans note">انجذبت نحو المصعد <b>الموجب</b> فشحنتها <b>سالبة</b>، وسُمّيت <b>الإلكترونات</b>، وهي موجودة في كل أنواع الذرات؛ فكانت أول دليل على وجود جسيمات أصغر من الذرة.</div></div>
+</section>
+</div>
+<script>girl();footer()</script>
+<script>
+document.querySelectorAll('.reveal button').forEach(b=>b.onclick=()=>{b.parentElement.classList.toggle('on');SFX.pop()});
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('section').forEach(s=>s.style.display='none');document.getElementById(b.dataset.t).style.display='block';SFX.click();cur=b.dataset.t});
+let cur='t1';const done={};
+function mark(k,msg){if(!done[k]){done[k]=1;const e=document.getElementById(k);if(e)e.classList.add('done');SFX.ok();confetti(50);say(msg)}}
+function stars(x,w,h){for(let i=0;i<40;i++){x.fillStyle='rgba(255,255,255,'+(.15+((i*37)%10)/25)+')';x.fillRect((i*97)%w,(i*53)%h,2,2)}}
+function txt(x,s,X,Y,c='#fff',f='bold 14px Almarai',al='center'){x.font=f;x.fillStyle=c;x.textAlign=al;x.fillText(s,X,Y)}
+
+/* ① الخرز */
+let beads=32,cuts=0;
+function reset1(){beads=32;cuts=0;SFX.click();h1()}
+function cut1(){ac();if(beads<=1){say('لا يمكن تقسيمها في نظر القدماء! هذه هي «الذرة» ⚛');SFX.no();return}beads=beads/2;cuts++;SFX.click();SFX.pop();h1();if(beads===1)mark('k1','وصلتِ إلى «الذرة»… غير قابلة للتقسيم 💡')}
+function h1(){h1a.textContent='عدد الخرزات: '+beads;h1b.textContent='مرات التقسيم: '+cuts}
+const BC=['#8E44AD','#2F6FD6','#2E9E5B','#D4A72C','#E2463F'];
+(function loop1(){if(cur==='t1'){const c=document.getElementById('c1');const {x,w,h}=fitCanvas(c,230);x.clearRect(0,0,w,h);stars(x,w,h);
+ const n=beads,r=Math.max(9,Math.min(22,(w-40)/(n*2.3)));const tot=n*r*2.2;let x0=w/2-tot/2+r;const t=Date.now()/600;
+ x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=2;x.beginPath();x.moveTo(x0-r,h/2);x.lineTo(x0+tot-r,h/2);x.stroke();
+ for(let i=0;i<n;i++){const X=x0+i*r*2.2,Y=h/2+Math.sin(t+i*.5)*6;const g=x.createRadialGradient(X-r*.35,Y-r*.4,r*.1,X,Y,r);g.addColorStop(0,'#fff');g.addColorStop(.45,BC[i%5]);g.addColorStop(1,'#111');x.fillStyle=g;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+ if(n===1)txt(x,'⚛ الذرة: «غير قابلة للتقسيم»',w/2,h/2+r+34,'#ffe08a','bold 17px Almarai')}
+ requestAnimationFrame(loop1)})();
+/* ② العنصر */
+const EL=[['الحديد','#8a8f98','Fe'],['الفضة','#e3e6ea','Ag'],['الذهب','#F2C230','Au'],['الكربون','#3b3b3b','C'],['الأكسجين','#E2463F','O']];let e2=0;const seen2={};
+function el2(i){e2=i;SFX.pop();h2a.textContent='العيّنة: '+(i<5?EL[i][0]:'ثاني أكسيد الكربون');h2b.textContent=i<5?'نوع الذرات: 1 (عنصر)':'أنواع الذرات: 2 (مركّب)';seen2[i]=1;const k=Object.keys(seen2).filter(z=>z<5).length;if(k>=3&&seen2[5])mark('k2','أحسنتِ! العنصر نوع واحد من الذرات، والمركّب أكثر من نوع ⚗')}
+function atom(x,X,Y,r,col,s){const g=x.createRadialGradient(X-r*.35,Y-r*.4,r*.1,X,Y,r);g.addColorStop(0,'#fff');g.addColorStop(.5,col);g.addColorStop(1,'#222');x.fillStyle=g;x.beginPath();x.arc(X,Y,r,0,7);x.fill();if(s)txt(x,s,X,Y+4,col==='#e3e6ea'||col==='#F2C230'?'#333':'#fff','bold 11px Almarai')}
+(function loop2(){if(cur==='t2'){const c=document.getElementById('c2');const {x,w,h}=fitCanvas(c,240);x.clearRect(0,0,w,h);stars(x,w,h);
+ x.strokeStyle='#D4A72C';x.lineWidth=4;x.beginPath();x.arc(w/2,h/2,105,0,7);x.stroke();x.save();x.beginPath();x.arc(w/2,h/2,102,0,7);x.clip();const t=Date.now()/900;
+ for(let i=0;i<7;i++)for(let j=0;j<6;j++){const X=w/2-96+i*32+(j%2)*16+Math.sin(t+i+j)*2,Y=h/2-90+j*34+Math.cos(t+i)*2;
+  if(e2<5){const [,col,s]=EL[e2];atom(x,X,Y,14,col,s)}else{if((i+j)%3===0){atom(x,X-9,Y,9,'#E2463F','O');atom(x,X+9,Y,9,'#E2463F','O');atom(x,X,Y,11,'#3b3b3b','C')}}}
+ x.restore();txt(x,'🔍 تكبير خيالي للعيّنة',w/2,h-10,'#ffe08a','bold 13px Almarai')}
+ requestAnimationFrame(loop2)})();
+/* ③ كروكس */
+let air=true,bat=false,starOn=true;
+function air3(){air=!air;SFX.click();if(!air)noise(.6,.12,300);h3b.textContent='الهواء: '+(air?'موجود':'مفرّغ تقريبًا');document.querySelector('#t3 .ctrl button').textContent=air?'🌬 فرّغي الهواء':'🌬 أعيدي الهواء';chk3()}
+function bat3(){ac();bat=!bat;bat?(SFX.zap(),SFX.hum()):SFX.click();h3a.textContent='البطارية: '+(bat?'موصولة ⚡':'مفصولة');document.querySelectorAll('#t3 .ctrl button')[1].textContent=bat?'🔋 افصلي البطارية':'🔋 صِلي البطارية';chk3()}
+function star3(){starOn=!starOn;SFX.click();document.querySelectorAll('#t3 .ctrl button')[2].textContent='⭐ الجسم: '+(starOn?'موجود':'مُزال')}
+function chk3(){if(bat&&!air)mark('k3','ظهر ظلّ النجمة! شيء ينتقل من المهبط إلى الطرف المقابل ✨')}
+function starPath(x,cx,cy,R,r){x.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r:R;x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}x.closePath()}
+function tube(x,w,h,beamOn,bend,metal){const L=w*.08,R=w*.92,cy=h*.48,rad=Math.min(70,h*.3);
+ const g=x.createLinearGradient(0,cy-rad,0,cy+rad);g.addColorStop(0,'rgba(200,230,255,.35)');g.addColorStop(.5,'rgba(200,230,255,.12)');g.addColorStop(1,'rgba(200,230,255,.3)');x.fillStyle=g;x.strokeStyle='rgba(220,240,255,.8)';x.lineWidth=2;
+ x.beginPath();x.moveTo(L+rad,cy-rad);x.lineTo(R-rad,cy-rad);x.arc(R-rad,cy,rad,-Math.PI/2,Math.PI/2);x.lineTo(L+rad,cy+rad);x.arc(L+rad,cy,rad,Math.PI/2,Math.PI*1.5);x.fill();x.stroke();
+ // cathode left
+ x.fillStyle=metal||'#9aa3ad';x.fillRect(L+18,cy-24,10,48);txt(x,'الكاثود (−)',L+24,cy+rad+20,'#9cc2ff','bold 12px Almarai');
+ // anode
+ x.fillStyle='#c9a35a';x.fillRect(w*.32,cy-rad,8,22);txt(x,'الأنود (+)',w*.32+4,cy-rad-8,'#ff9a90','bold 12px Almarai');
+ return {L,R,cy,rad}}
+(function loop3(){if(cur==='t3'){const c=document.getElementById('c3');const {x,w,h}=fitCanvas(c,250);x.clearRect(0,0,w,h);stars(x,w,h);const T=tube(x,w,h);const {L,R,cy,rad}=T;const sx=w*.55;
+ if(bat){const k=air?.25:1;const gr=x.createLinearGradient(L+28,0,R,0);gr.addColorStop(0,'rgba(150,255,170,'+(.55*k)+')');gr.addColorStop(1,'rgba(120,255,140,'+(.25*k)+')');x.fillStyle=gr;x.beginPath();x.moveTo(L+28,cy-20);x.lineTo(R-10,cy-rad*.85);x.lineTo(R-10,cy+rad*.85);x.lineTo(L+28,cy+20);x.fill();
+  // end glow
+  x.fillStyle='rgba(120,255,140,'+(.6*k)+')';x.beginPath();x.ellipse(R-12,cy,10,rad*.85,0,0,7);x.fill();
+  if(starOn&&!air){x.fillStyle='rgba(20,60,30,.95)';starPath(x,R-12,cy,rad*.45,rad*.2);x.save();x.translate(R-12,cy);x.scale(.25,1);x.translate(-(R-12),-cy);x.fill();x.restore()}}
+ if(starOn){x.fillStyle='#e9eef5';x.strokeStyle='#333';starPath(x,sx,cy,24,10);x.fill();x.stroke();x.fillStyle='#777';x.fillRect(sx-2,cy+20,4,rad-20)}
+ // wires & battery
+ x.strokeStyle=bat?'#ffd34d':'#888';x.lineWidth=3;x.beginPath();x.moveTo(L+23,cy+24);x.lineTo(L+23,h-14);x.lineTo(w*.45,h-14);x.moveTo(w*.55,h-14);x.lineTo(w*.32+4,h-14);x.stroke();
+ x.fillStyle='#333';x.fillRect(w*.45,h-26,w*.1,24);txt(x,'− 🔋 +',w*.5,h-9,'#fff','bold 12px Almarai');
+ if(air)for(let i=0;i<30;i++){x.fillStyle='rgba(255,255,255,.5)';x.fillRect(L+30+((i*71+Date.now()/30)%(R-L-40)),cy-rad+10+((i*37)%(rad*2-20)),2,2)}}
+ requestAnimationFrame(loop3)})();
+/* ④ طومسون */
+const MET=[['الحديد','#8a8f98'],['النحاس','#c8743a'],['الألومنيوم','#cfd6de']];let m4=0;const mseen={0:1};
+function met4(i){m4=i;mseen[i]=1;SFX.click();h4b.textContent='فلز المهبط: '+MET[i][0];if(Object.keys(mseen).length>=3)mark('k5','الجسيمات نفسها مهما تغيّر الفلز! موجودة في كل المواد 💡');else say('لاحظي الشعاع… هل تغيّر؟')}
+r4.oninput=()=>{const v=+r4.value;h4a.textContent='المغناطيس: '+(v<20?'بعيد':v<70?'يقترب':'قريب جدًا');if(v>60)mark('k4','انحنى الشعاع! الضوء لا ينحني بالمغناطيس… إذن جسيمات مشحونة 🧲');if(v>30&&Math.random()<.2)SFX.hum()};
+(function loop4(){if(cur==='t4'){const c=document.getElementById('c4');const {x,w,h}=fitCanvas(c,250);x.clearRect(0,0,w,h);stars(x,w,h);const T=tube(x,w,h,true,0,MET[m4][1]);const {L,R,cy,rad}=T;const v=+r4.value/100;const bend=v*rad*.8;
+ // beam curve
+ x.strokeStyle='rgba(140,255,160,.9)';x.lineWidth=6;x.shadowColor='#7f7';x.shadowBlur=14;x.beginPath();x.moveTo(L+28,cy);x.quadraticCurveTo(w*.6,cy,R-12,cy-bend);x.stroke();x.shadowBlur=0;
+ // particles
+ const t=Date.now()/400;for(let i=0;i<14;i++){const u=((t+i/14)%1);const X=(1-u)*(1-u)*(L+28)+2*u*(1-u)*(w*.6)+u*u*(R-12),Y=(1-u)*(1-u)*cy+2*u*(1-u)*cy+u*u*(cy-bend);x.fillStyle='#F2C230';x.beginPath();x.arc(X,Y,3.5,0,7);x.fill();txt(x,'−',X,Y-6,'#fff','bold 10px Almarai')}
+ // magnet
+ const my=cy+rad+60-v*40;x.save();x.translate(w*.62,my);x.fillStyle='#d33';x.fillRect(-36,-14,36,28);x.fillStyle='#2a5bd7';x.fillRect(0,-14,36,28);txt(x,'N',-18,6,'#fff','bold 14px Almarai');txt(x,'S',18,6,'#fff','bold 14px Almarai');x.restore();
+ x.fillStyle='rgba(255,255,255,.9)';txt(x,'🧲',w*.62,my-20,'#fff','16px sans-serif')}
+ requestAnimationFrame(loop4)})();
+</script>
+</body></html>
