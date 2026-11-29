@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>المختبر الافتراضي – العناصر الانتقالية 🔬</title>
+<link rel="stylesheet" href="assets/common.css">
+<script src="assets/common.js"></script>
+<style>
+.bench{background:linear-gradient(180deg,#e9f1f7,#cfdce8);border-radius:20px;border:3px solid var(--gd);padding:14px;position:relative;min-height:230px;overflow:hidden}
+.samples,.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:8px 0}
+.samples button,.tests button{border:3px solid #E6DDC0;background:#fff;border-radius:16px;padding:10px 6px;font-weight:900;font-size:15px;color:var(--old)}
+.samples button.on{border-color:var(--gd);background:#FFF5D6}
+.tests button{background:#5A6B2B;color:#fff;border-color:#3B4A17}
+.view{display:flex;align-items:center;justify-content:center;gap:24px;min-height:170px}
+.chunk{width:120px;height:90px;border-radius:30% 40% 35% 45%;box-shadow:inset -10px -12px 22px rgba(0,0,0,.35),0 8px 14px rgba(0,0,0,.25);transition:.4s;position:relative}
+.chunk.shine::after{content:'';position:absolute;top:14px;left:22px;width:46px;height:14px;border-radius:50%;background:rgba(255,255,255,.85);filter:blur(2px)}
+.chunk.flat{border-radius:10px;height:36px;width:170px}
+.chunk.broken{clip-path:polygon(0 30%,30% 0,55% 35%,80% 5%,100% 40%,85% 100%,40% 70%,10% 100%)}
+.tube{width:60px;height:150px;border:4px solid #7a8fa6;border-top:none;border-radius:0 0 30px 30px;position:relative;background:linear-gradient(transparent 35%,rgba(160,200,255,.45) 35%);overflow:hidden}
+.tube.cu{background:linear-gradient(transparent 35%,rgba(60,170,200,.55) 35%)}
+.bub{position:absolute;width:9px;height:9px;border-radius:50%;border:2px solid #fff;bottom:20px;animation:rise 1.6s infinite ease-in}
+@keyframes rise{to{transform:translateY(-90px);opacity:0}}
+.hammer{font-size:56px;transform-origin:80% 80%}
+.hit{animation:hit .5s}@keyframes hit{0%{transform:rotate(0)}40%{transform:rotate(-55deg)}100%{transform:rotate(0)}}
+table.data{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px;background:#fff}
+table.data th{background:#2E9E5B;color:#fff;padding:7px}table.data td{border:1px solid #E6DDC0;padding:7px;text-align:center;min-height:30px;font-weight:700}
+.obs{font-weight:900;font-size:17px;text-align:center;margin-top:8px;color:var(--old);min-height:28px}
+.metals{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;margin-top:10px}
+.metal{border-radius:16px;padding:12px 4px;text-align:center;color:#fff;font-weight:900;font-size:22px;cursor:pointer;border:3px solid var(--gd);transition:.4s;user-select:none}
+.metal small{display:block;font-size:12px}
+.metal.stuck{transform:translateY(-14px) scale(1.05);box-shadow:0 0 0 4px #2E9E5B}
+.metal.no{opacity:.6;box-shadow:0 0 0 4px #D9473B}
+.thermo{height:18px;border-radius:10px;background:linear-gradient(90deg,#2F6FD6,#F2C230,#E2463F);margin:10px 0}
+.mp{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.mp div{border-radius:14px;padding:10px;text-align:center;font-weight:900;background:#8f9aa8;color:#fff;transition:.5s;border:3px solid #E6DDC0}
+.mp div.melt{background:linear-gradient(180deg,#ffb36b,#e2463f);border-radius:40% 40% 14px 14px;transform:scaleY(.8)}
+.bulb{font-size:70px;filter:grayscale(1);transition:.4s}.bulb.on{filter:none;text-shadow:0 0 30px #ffd34d}
+.acc{background:radial-gradient(circle at 50% 50%,#2b3a63,#0e1630 70%);border-radius:20px;height:220px;position:relative;overflow:hidden;border:3px solid var(--gd)}
+.nuc{position:absolute;top:85px;width:50px;height:50px;border-radius:50%;transition:left 1.1s cubic-bezier(.6,0,.9,.6)}
+.flashx{position:absolute;inset:0;background:radial-gradient(circle,#fff,transparent 60%);opacity:0;transition:.2s}
+.newel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(0);background:#8CE99A;color:#1b2547;border-radius:50%;width:110px;height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;transition:.5s}
+</style>
+</head>
+<body>
+<div class="bgimg" style="background-image:url(assets/img/bg_lab.webp)"></div>
+<script>header('المختبر الافتراضي 🔬 العناصر الانتقالية')</script>
+<div class="wrap">
+<div class="tabs" id="tabs"><button class="on" data-t="0">① الفلزات واللافلزات</button><button data-t="1">② المغناطيس</button><button data-t="2">③ درجة الانصهار</button><button data-t="3">④ مسرّع الجسيمات</button></div>
+
+<!-- 1 -->
+<div class="card pane" id="p0">
+<h2>🧪 استقصاء: الفلزات واللافلزات (ص 133)</h2>
+<p><b>سؤال من واقع الحياة:</b> كيف يحدد العاملون في التعدين ما إذا كان العنصر فلزًّا أم لا فلزًّا؟ اختاري العينة ثم أجري الاختبارات الأربعة، وسجّلي ملاحظاتك في الجدول.</p>
+<div class="note">⚠ احتياطات السلامة: النظارة الواقية والقفازات، والتعامل مع الحمض بحذر.</div>
+<div class="samples" id="smp"></div>
+<div class="bench"><div class="view" id="view"></div><div class="obs" id="obs">اختاري عينة 👆</div></div>
+<div class="tests"><button onclick="test('look')">👁 المظهر</button><button onclick="test('ham')">🔨 الطرق</button><button onclick="test('hcl')">🧪 + HCl</button><button onclick="test('cu')">🧪 + CuCl₂</button></div>
+<table class="data"><tr><th>العنصر</th><th>المظهر</th><th>القابلية للطرق</th><th>التفاعل مع HCl</th><th>التفاعل مع CuCl₂</th><th>التصنيف</th></tr><tbody id="tb"></tbody></table>
+<div class="row" style="justify-content:center;margin-top:10px"><button class="btn g" onclick="checkClass()">✔ تحقّقي من التصنيف</button></div>
+<div class="note" id="an" style="display:none"></div>
+</div>
+
+<!-- 2 -->
+<div class="card pane" id="p1" style="display:none">
+<h2>🧲 قرّبي المغناطيس: من ينجذب؟</h2>
+<p>اضغطي على كل فلز لتقرّبي منه المغناطيس. لاحظي أي الفلزات تنجذب، ثم أجيبي عن السؤال.</p>
+<div style="text-align:center;font-size:60px" id="bigmag">🧲</div>
+<div class="metals" id="mt"></div>
+<div class="obs" id="mo"></div>
+<div class="note">❓ ما العناصر التي انجذبت؟ وماذا نسمّيها؟ <details><summary>💡 الإجابة</summary>الحديد والكوبالت والنيكل: <b>ثلاثية الحديد</b>، لها صفات مغناطيسية وخصائص متشابهة، وتقع في الدورة الرابعة.</details></div>
+</div>
+
+<!-- 3 -->
+<div class="card pane" id="p2" style="display:none">
+<h2>🌡 سخّني الفلزات: من ينصهر أولًا؟</h2>
+<p>حرّكي المؤشر لرفع درجة الحرارة، وراقبي الفلزات تنصهر… ولاحظي متى يتوهّج فتيل المصباح!</p>
+<div class="row" style="justify-content:space-between"><b>درجة الحرارة: <span id="tv">25</span> °C</b><span class="bulb" id="bulb">💡</span></div>
+<input type="range" id="temp" min="-60" max="3500" value="25" step="5" style="width:100%">
+<div class="thermo"></div>
+<div class="mp" id="mp"></div>
+<div class="note">📌 <b>التنجستن</b> له أعلى درجة انصهار بين الفلزات (3410 °C) لذلك يُصنع منه فتيل المصباح. <b>الزئبق</b> ينصهر عند −39 °C فهو سائل في درجة حرارة الغرفة.<br><small>درجات انصهار النحاس والحديد والتيتانيوم والقصدير تقريبية للمقارنة.</small></div>
+</div>
+
+<!-- 4 -->
+<div class="card pane" id="p3" style="display:none">
+<h2>⚛ مسرّع الجسيمات: اصنعي عنصرًا جديدًا</h2>
+<p>في المسرّع تُقذف الأنوية بسرعات هائلة لتلتحم وتكوّن عنصرًا أثقل. اختاري التجربة ثم اضغطي «أطلقي».</p>
+<div class="row" id="rx"></div>
+<div class="acc" id="acc"><div class="nuc" id="na" style="left:-60px;background:radial-gradient(circle at 35% 35%,#fff3b0,#f2c230)"></div><div class="nuc" id="nb" style="left:calc(100% + 10px);background:radial-gradient(circle at 35% 35%,#cfe6ff,#2f6fd6)"></div><div class="flashx" id="fx"></div><div class="newel" id="ne"></div></div>
+<div class="row" style="justify-content:center;margin-top:10px"><button class="btn r" onclick="fire()">💥 أطلقي</button><button class="btn w" onclick="resetAcc()">↺ إعادة</button></div>
+<div class="obs" id="ao"></div>
+<div class="note">❓ لماذا لا نجد العناصر التي أعدادها الذرية أكبر من 92 في الطبيعة؟ <details><summary>💡 الإجابة</summary>لأن تركيبها غير مستقر فتتحلل إلى جسيمات أقل تعقيدًا خلال زمن قصير جدًّا.</details></div>
+</div>
+</div>
+<script>girl();footer()</script>
+<script>
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.pane').forEach((p,i)=>p.style.display=i==b.dataset.t?'block':'none');SFX.click()});
+/* ① */
+const S=[{n:'كربون',c:'#3b3b3b',shine:0,look:'رمادي باهت',ham:'هش',hcl:'لا يتفاعل',cu:'لا يتفاعل',cls:'لافلز'},
+ {n:'سليكون',c:'#6f7c8a',shine:1,look:'رمادي لامع',ham:'هش',hcl:'لا يتفاعل',cu:'لا يتفاعل',cls:'شبه فلز'},
+ {n:'كبريت',c:'#e8d44d',shine:0,look:'أصفر باهت',ham:'هش',hcl:'لا يتفاعل',cu:'لا يتفاعل',cls:'لافلز'},
+ {n:'حديد',c:'#8a96a3',shine:1,look:'رمادي لامع',ham:'قابل',hcl:'يكوّن فقاعات',cu:'يصبح لونه غامقًا',cls:'فلز'},
+ {n:'قصدير',c:'#c9ced4',shine:1,look:'فضي لامع',ham:'قابل',hcl:'فقاعات ببطء',cu:'يصبح لونه غامقًا',cls:'فلز'}];
+let cur=null;const rec={};
+smp.innerHTML=S.map((s,i)=>`<button data-i="${i}">${s.n}</button>`).join('');
+smp.querySelectorAll('button').forEach(b=>b.onclick=()=>{smp.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cur=+b.dataset.i;SFX.pop();show();obs.textContent='أجري الاختبارات على '+S[cur].n})
+function chunk(s,cls=''){return `<div class="chunk ${s.shine?'shine':''} ${cls}" style="background:${s.c}"></div>`}
+function show(){view.innerHTML=chunk(S[cur])}
+function test(t){if(cur===null){toast('اختاري عينة أولًا 👆');return}const s=S[cur];rec[cur]=rec[cur]||{};
+ if(t==='look'){view.innerHTML=chunk(s);obs.textContent='المظهر: '+s.look+(s.shine?' ✨':'');SFX.click()}
+ if(t==='ham'){view.innerHTML='<span class="hammer hit">🔨</span>'+chunk(s,s.ham==='قابل'?'flat':'broken');SFX.boom();obs.textContent=s.ham==='قابل'?'تفلطحت العينة ولم تنكسر: قابلة للطرق':'تكسّرت العينة: هشّة'}
+ if(t==='hcl'||t==='cu'){const r=s[t];const bub=r.includes('فقاع')?[...Array(t==='hcl'&&r.includes('ببطء')?4:10)].map((_,i)=>`<span class="bub" style="left:${8+Math.random()*36}px;animation-delay:${i*.15}s"></span>`).join(''):'';
+  const dark=t==='cu'&&r.includes('غامق')?'<div style="position:absolute;bottom:6px;left:12px;width:30px;height:16px;border-radius:6px;background:#7a3b10"></div>':'<div style="position:absolute;bottom:6px;left:12px;width:30px;height:16px;border-radius:6px;background:'+s.c+'"></div>';
+  view.innerHTML=`<div class="tube ${t==='cu'?'cu':''}">${bub}${dark}</div>`;obs.textContent=(t==='hcl'?'مع حمض الهيدروكلوريك: ':'مع محلول كلوريد النحاس: ')+r;SFX.pop()}
+ rec[cur][t]=t==='look'?s.look:t==='ham'?(s.ham==='قابل'?'قابل':'هش/غ'):s[t];draw()}
+function draw(){tb.innerHTML=S.map((s,i)=>{const r=rec[i]||{};return `<tr><td>${s.n}</td><td>${r.look||''}</td><td>${r.ham||''}</td><td>${r.hcl||''}</td><td>${r.cu||''}</td><td><select id="cl${i}"><option value="">؟</option><option>فلز</option><option>لافلز</option><option>شبه فلز</option></select></td></tr>`}).join('')}
+draw();
+function checkClass(){let ok=0;S.forEach((s,i)=>{const e=document.getElementById('cl'+i);const g=e.value===s.cls;e.style.background=g?'#e6f7ec':'#fdeceb';if(g)ok++});
+ if(ok===S.length){SFX.win();confetti(150);an.style.display='block';an.innerHTML='🌟 أحسنتِ! الفلزات لامعة وقابلة للطرق وتتفاعل مع الحمض (الحديد والقصدير)، واللافلزات غير لامعة وهشة ولا تتفاعل (الكربون والكبريت)، والسليكون شبه فلز يشترك في صفات الفلزات واللافلزات.'}else{SFX.no();toast(`${ok}/${S.length} صحيحة… راجعي ملاحظاتك 💪`)}}
+/* ② */
+const M=[['Fe','الحديد',1,'#6c7a89'],['Co','الكوبالت',1,'#3d5a80'],['Ni','النيكل',1,'#8d99ae'],['Cu','النحاس',0,'#b87333'],['Ag','الفضة',0,'#a8b0b9'],['Au','الذهب',0,'#d4a72c'],['Zn','الخارصين',0,'#7f8c8d'],['Al','الألومنيوم',0,'#adb5bd']];
+mt.innerHTML=M.map((m,i)=>`<div class="metal" data-i="${i}" style="background:${m[3]}">${m[0]}<small>${m[1]}</small></div>`).join('');
+mt.querySelectorAll('.metal').forEach(d=>d.onclick=()=>{const m=M[+d.dataset.i];SFX.hum();if(m[2]){d.classList.add('stuck');SFX.coin();mo.innerHTML=`✔ ${m[1]} ينجذب للمغناطيس!`}else{d.classList.add('no');mo.innerHTML=`✘ ${m[1]} لا ينجذب`}})
+/* ③ */
+const MP=[['الزئبق Hg',-39],['القصدير Sn',232],['النحاس Cu',1085],['الحديد Fe',1538],['التيتانيوم Ti',1668],['التنجستن W',3410]];
+mp.innerHTML=MP.map(m=>`<div>${m[0]}<br><small>${m[1]} °C</small></div>`).join('');
+let melted=new Set();
+temp.oninput=()=>{const t=+temp.value;tv.textContent=t;mp.querySelectorAll('div').forEach((d,i)=>{const m=t>=MP[i][1];if(m&&!melted.has(i)){melted.add(i);SFX.pop()}if(!m)melted.delete(i);d.classList.toggle('melt',m)});
+ bulb.classList.toggle('on',t>=2500&&t<3410);if(t>=3410)bulb.style.filter='grayscale(1)';else bulb.style.filter='';
+ if(t>=2500&&t<3410)say('💡 فتيل التنجستن يتوهّج ولم ينصهر!');if(t>=3410)say('حتى التنجستن انصهر عند 3410 °C!')};
+temp.oninput();
+/* ④ */
+const RX=[{t:'رصاص + نيكل',a:'Pb (82)',b:'Ni (28)',r:'Ds',z:110,n:'دارمشتاتيوم'},{t:'يورانيوم + نيوترون (ثم تحلل بيتا)',a:'U (92)',b:'n',r:'Np',z:93,n:'نبتونيوم'},{t:'بلوتونيوم + ألفا',a:'Pu (94)',b:'α',r:'Cm',z:96,n:'كوريوم'}];let rx=0;
+document.getElementById('rx').innerHTML=RX.map((r,i)=>`<button class="btn ${i?'w':'g'}" data-i="${i}">${r.t}</button>`).join('');
+document.querySelectorAll('#rx button').forEach(b=>b.onclick=()=>{rx=+b.dataset.i;document.querySelectorAll('#rx button').forEach(x=>x.className='btn w');b.className='btn g';resetAcc();SFX.click()});
+function resetAcc(){na.style.transition='none';nb.style.transition='none';na.style.left='-60px';nb.style.left='calc(100% + 10px)';na.style.opacity=nb.style.opacity=1;ne.style.transform='translate(-50%,-50%) scale(0)';ao.textContent='';setTimeout(()=>{na.style.transition=nb.style.transition=''},50);na.textContent='';nb.textContent=''}
+function fire(){const r=RX[rx];na.innerHTML=`<small style="font-size:10px;display:block;text-align:center;padding-top:16px">${r.a}</small>`;nb.innerHTML=`<small style="font-size:10px;display:block;text-align:center;padding-top:16px;color:#fff">${r.b}</small>`;
+ SFX.zap();na.style.left='calc(50% - 50px)';nb.style.left='calc(50% + 0px)';
+ setTimeout(()=>{fx.style.opacity=1;SFX.boom();na.style.opacity=nb.style.opacity=0;setTimeout(()=>fx.style.opacity=0,200);ne.innerHTML=`<span style="font-size:30px">${r.r}</span><small>${r.z} • ${r.n}</small>`;ne.style.transform='translate(-50%,-50%) scale(1)';ao.innerHTML=`🎉 تكوّن عنصر جديد عدده الذري ${r.z}: <b>${r.n}</b>${r.z>100?' — غير مستقر ويتحلل خلال جزء من الثانية!':''}`;confetti(80)},1150)}
+</script>
+</body>
+</html>

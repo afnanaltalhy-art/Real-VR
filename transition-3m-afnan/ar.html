@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>الواقع المعزز – العناصر الانتقالية 🧲</title>
+<link rel="stylesheet" href="assets/common.css">
+<link rel="stylesheet" href="assets/ar.css">
+<script src="assets/common.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<video id="cam" autoplay muted playsinline></video>
+<div id="nocam"><div>📷 اسمحي للمتصفح باستخدام الكاميرا لترَي الفلزات في فصلك!<br><button class="btn g" style="margin-top:8px" onclick="retryCam()">تفعيل الكاميرا</button></div></div>
+<canvas id="gl"></canvas>
+<div id="flash" class="flash"></div>
+<div class="arbar"><img src="assets/img/logo.webp" alt=""><b>الواقع المعزز 🧲 العناصر الانتقالية<small>العلوم • ثالث متوسط • المعلمة: د. أفنان الطلحي • المتوسطة الأولى بصخيبرة</small></b><a href="index.html">⌂</a></div>
+<div class="artabs" id="artabs"></div>
+<div class="chips" id="chips"></div>
+<div class="tools"><button onclick="zoomBy(1.15)">＋</button><button onclick="zoomBy(.87)">－</button><button onclick="toggleSpin()">⟳</button><button onclick="flipCam()">🔄</button><button onclick="snap()">📸</button></div>
+<div class="arcard" id="arcard"></div>
+<div class="splash" id="splash" onclick="this.style.opacity=0;setTimeout(()=>this.remove(),500);ac();SFX.win()"><div class="atom">🧲</div><h1>جولة في عالم الفلزات الانتقالية</h1><p>وجّهي الكاميرا إلى مكتبك أو سبّورة الفصل…<br>اسحبي بإصبعك للتدوير، وقرّبي بإصبعين للتكبير 🤏</p><button class="btn g" style="margin-top:14px;font-size:18px">ابدئي الجولة ▶</button></div>
+<script type="module">
+import {THREE,root,makeNucleus,glow,label,setUpdater,clock} from './assets/arcore.js';
+import {arUI} from './assets/arui.js';
+const metal=(c,r=.25)=>new THREE.MeshPhysicalMaterial({color:c,metalness:1,roughness:r,clearcoat:.6});
+const BOX=new THREE.BoxGeometry(1.3,1.3,1.3);
+function block(sym,col,mag){const g=new THREE.Group();const m=new THREE.Mesh(BOX,metal(col));g.add(m);const l=label(sym,'#fff','rgba(14,22,48,.75)',.9);l.position.set(0,1.25,0);g.add(l);g.userData.mag=mag;return g}
+function magnetMesh(){const g=new THREE.Group();const tor=new THREE.Mesh(new THREE.TorusGeometry(1.1,.38,24,48,Math.PI),new THREE.MeshPhysicalMaterial({color:0xd9473b,roughness:.35,clearcoat:1}));tor.rotation.z=Math.PI/2;g.add(tor);
+ [-1,1].forEach((s,i)=>{const p=new THREE.Mesh(new THREE.BoxGeometry(.78,.55,.78),new THREE.MeshPhysicalMaterial({color:i?0xdddddd:0x9aa5b1,metalness:.8,roughness:.3}));p.position.set(-.15,s*1.1,0);g.add(p)});return g}
+const M=[['Fe الحديد',0x8a96a3,1],['Co الكوبالت',0x3d5a80,1],['Ni النيكل',0xa9b4c2,1],['Cu النحاس',0xb87333,0],['Au الذهب',0xd4a72c,0]];
+const SCENES=[
+{tab:'① ثلاثية الحديد',title:'🧲 قرّبي المغناطيس من الفلز',text:'اختاري فلزًّا من الأسفل ثم اضغطي «قرّبي المغناطيس». الحديد والكوبالت والنيكل (ثلاثية الحديد) لها صفات مغناطيسية، أما النحاس والذهب فلا تنجذب.',
+ quiz:{q:'أيّ الفلزات التالية من ثلاثية الحديد؟',o:['النيكل','النحاس','الذهب'],a:0,why:'ثلاثية الحديد: Fe، Co، Ni.'},
+ build(api){let blk=null,mg=null,pull=0,target=0;const pick=i=>{root.clear();const [nm,c,m]=M[i];blk=block(nm,c,m);blk.position.x=1.6;root.add(blk);mg=magnetMesh();mg.position.x=-3.2;root.add(mg);pull=0;target=0;api.setText(`<b>${nm}</b>: ${m?'من ثلاثية الحديد ✔ سينجذب للمغناطيس.':'ليس من ثلاثية الحديد ✘ فلا ينجذب.'}`)};
+  api.chipSet(M.map(x=>x[0]),pick,0);pick(0);window._pull=()=>{target=1;SFX.hum()};window._back=()=>{target=0;SFX.click()};
+  setUpdater((dt,t)=>{pull+=(target-pull)*dt*2.5;if(!blk)return;mg.position.x=-3.2+pull*1.6;blk.position.x=blk.userData.mag?1.6-pull*2.55:1.6;blk.rotation.y+=dt*.4;if(blk.userData.mag&&pull>.9&&!blk.userData.hit){blk.userData.hit=1;SFX.coin();api.flash()}if(pull<.5)blk.userData.hit=0})},
+ actions:[{l:'🧲 قرّبي المغناطيس',c:'g',f(){window._pull&&_pull()}},{l:'↔ أبعديه',f(){window._back&&_back()}}]},
+{tab:'② مصباح التنجستن',title:'💡 فتيل التنجستن يتوهّج ولا ينصهر',text:'فتيل المصباح من <b>التنجستن</b>، وهو الفلز صاحب أعلى درجة انصهار (3410 °C). اضغطي «شغّلي التيار» وراقبي الفتيل يسخن ويتوهّج.',
+ quiz:{q:'لماذا يُصنع فتيل المصباح من التنجستن؟',o:['لأن له أعلى درجة انصهار','لأنه سائل','لأنه مغناطيسي'],a:0},
+ build(api){root.clear();const glass=new THREE.Mesh(new THREE.SphereGeometry(2,48,32),new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:.95,transparent:true,opacity:.25,roughness:.05}));glass.position.y=.6;root.add(glass);
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(.75,.75,1.4,32),metal(0xb0b7bf,.4));base.position.y=-1.9;root.add(base);
+  const pts=[];for(let i=0;i<=160;i++){const a=i/160*Math.PI*14;pts.push(new THREE.Vector3(-1+i/160*2,.6+Math.sin(a)*.12,Math.cos(a)*.12))}
+  const fm=new THREE.MeshStandardMaterial({color:0x555555,emissive:0xffa53d,emissiveIntensity:0});const fil=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),300,.03,8),fm);root.add(fil);
+  [-1,1].forEach(s=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,2.2),metal(0x999999));w.position.set(s,-.5,0);root.add(w)});
+  const gl=glow(0xffc45c,1,0);gl.position.y=.6;root.add(gl);let on=0,lvl=0;let lab=label('W • 3410 °C','#fff','rgba(59,74,23,.85)',.8);lab.position.set(0,3.1,0);root.add(lab);
+  window._on=()=>{on=1;SFX.hum();api.flash()};window._off=()=>{on=0;SFX.click()};
+  setUpdater((dt,t)=>{lvl+=(on-lvl)*dt*2;fm.emissiveIntensity=lvl*3;gl.material.opacity=lvl*.9;gl.scale.setScalar(1+lvl*7+Math.sin(t*20)*.1*lvl)})},
+ actions:[{l:'⚡ شغّلي التيار',c:'g',f(){window._on&&_on()}},{l:'⏻ أطفئيه',f(){window._off&&_off()}}]},
+{tab:'③ الجدول الدوري',title:'📋 أين تقع العناصر الانتقالية؟',text:'هذا مجسّم للجدول الدوري. اختاري الفئة لترتفع عناصرها: <b>الممثلة</b> (1–2 و13–18)، و<b>الانتقالية</b> (3–12)، و<b>الداخلية</b> (اللانثانيدات والأكتينيدات).',
+ quiz:{q:'العناصر الانتقالية تقع في المجموعات:',o:['3–12','1–2','13–18'],a:0},
+ build(api){root.clear();const cells=[];const g=new THREE.Group();root.add(g);const geo=new THREE.BoxGeometry(.42,.42,.3);
+  const add=(x,y,k)=>{const m=new THREE.Mesh(geo,new THREE.MeshPhysicalMaterial({color:0xdee2e6,roughness:.4,clearcoat:.5}));m.position.set(x,y,0);m.userData.k=k;g.add(m);cells.push(m)};
+  for(let r=1;r<=7;r++)for(let c=1;c<=18;c++){if(r===1&&c!==1&&c!==18)continue;if((r===2||r===3)&&c>=3&&c<=12)continue;add((c-9.5)*.46,(4-r)*.46,c>=3&&c<=12?'tr':'rep')}
+  for(let i=0;i<14;i++)for(let j=0;j<2;j++)add((i-6.5)*.46,(-4.3-j)*.46,'in');g.scale.setScalar(.85);
+  const COL={rep:0x51cf66,tr:0x4dabf7,in:0xfcc419};let sel='tr';
+  const pick=i=>{sel=['rep','tr','in'][i];api.setText(['<b>العناصر الممثلة</b>: المجموعات 1–2 و13–18.','<b>العناصر الانتقالية</b>: المجموعات 3–12، وجميعها فلزات، ومنها ثلاثية الحديد في الدورة الرابعة.','<b>العناصر الانتقالية الداخلية</b>: اللانثانيدات (من السيريوم إلى اللوتيتيوم) والأكتينيدات (من الثوريوم إلى اللورينسيوم).'][i])};
+  api.chipSet(['الممثلة','الانتقالية','الداخلية'],pick,1);pick(1);
+  setUpdater((dt,t)=>{cells.forEach(m=>{const on=m.userData.k===sel;m.position.z+=((on?.5+Math.sin(t*3+m.position.x)*.08:0)-m.position.z)*dt*4;m.material.color.lerp(new THREE.Color(on?COL[m.userData.k]:0xdee2e6),dt*5)})})}},
+{tab:'④ عنصر مصنّع',title:'⚛ اصنعي عنصرًا في مسرّع الجسيمات',text:'تُقذف نواتان بسرعة هائلة فتلتحمان وتكوّنان عنصرًا جديدًا أثقل. العناصر المصنّعة غير مستقرة، وبعضها يبقى جزءًا من الثانية فقط ثم يتحلل. <small>(النموذج تقريبي: عدد الكرات أقل من الحقيقي)</small>',
+ quiz:{q:'كيف تُنتج العناصر المصنّعة؟',o:['بدمج نواتين في مسرّعات الجسيمات','بتبريد الفلزات','بخلط الخامات'],a:0},
+ build(api){root.clear();let a=makeNucleus(14,18,{seed:3,glowColor:0xffd34d}),b=makeNucleus(8,10,{seed:7,glowColor:0x74c0fc}),c=null,t0=-1,state=0;a.position.x=-4;b.position.x=4;root.add(a,b);
+  let lab=label('قبل التصادم','#fff','rgba(14,22,48,.75)',.85);lab.position.set(0,3,0);root.add(lab);
+  const setL=(s,bg)=>{root.remove(lab);lab=label(s,'#fff',bg,.85);lab.position.set(0,3,0);root.add(lab)};
+  window._fire=()=>{if(state)return;state=1;t0=clock.t;SFX.zap()};
+  window._reset=()=>{state=0;if(c)root.remove(c);c=null;a.visible=b.visible=true;a.position.x=-4;b.position.x=4;setL('قبل التصادم','rgba(14,22,48,.75)')};
+  setUpdater((dt,t)=>{a.rotation.y+=dt;b.rotation.y-=dt;if(state===1){const k=Math.min(1,(t-t0)/1.1);a.position.x=-4+k*3.3;b.position.x=4-k*3.3;if(k>=1){state=2;api.flash();SFX.boom();a.visible=b.visible=false;c=makeNucleus(22,28,{seed:9,glowColor:0x8ce99a});root.add(c);setL('✨ عنصر مصنّع جديد!','rgba(46,158,91,.9)');confetti(80);t0=t}}
+   if(state===2&&c){c.rotation.y+=dt*.8;const sh=.05;c.position.set((Math.random()-.5)*sh,(Math.random()-.5)*sh,0);if(t-t0>3){state=3;SFX.zap();setL('غير مستقر… يتحلل!','rgba(160,30,30,.85)');t0=t}}
+   if(state===3&&c){const k=Math.min(1,(t-t0)/1.2);c.userData.meshes.forEach(m=>m.position.copy(m.userData.home).multiplyScalar(1+k*2.5))}})},
+ actions:[{l:'💥 أطلقي',c:'r',f(){window._fire&&_fire()}},{l:'↺ إعادة',f(){window._reset&&_reset()}}]}
+];
+arUI(SCENES);
+</script>
+</body>
+</html>

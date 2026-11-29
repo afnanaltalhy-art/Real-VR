@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>آية الحديد – تلاوة وتأمّل</title>
+<link rel="stylesheet" href="assets/common.css">
+<script src="assets/common.js"></script>
+<style>
+.ayah{font-family:'Amiri','Traditional Arabic','Sakkal Majalla',serif;font-size:clamp(24px,4vw,40px);line-height:2.1;text-align:center;color:#3B4A17}
+.sura{text-align:center;color:#9C7712;font-weight:900;margin-top:6px}
+.play{display:block;margin:16px auto 0;font-size:22px;padding:14px 40px}
+.refl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.refl div{background:#fff;border:2px solid #E6DDC0;border-radius:18px;padding:12px;line-height:1.8}
+.refl b{color:#B8651B;display:block;font-size:18px}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="bgimg" style="background-image:url(assets/img/bg_arch.webp)"></div>
+<script>header('🕌 آية نتدبّرها: سورة الحديد','الربط بالدين • العناصر الانتقالية')</script>
+<div class="wrap">
+<div class="card">
+<p class="ayah">﴿ لَقَدْ أَرْسَلْنَا رُسُلَنَا بِالْبَيِّنَاتِ وَأَنْزَلْنَا مَعَهُمُ الْكِتَابَ وَالْمِيزَانَ لِيَقُومَ النَّاسُ بِالْقِسْطِ ۖ وَأَنْزَلْنَا الْحَدِيدَ فِيهِ بَأْسٌ شَدِيدٌ وَمَنَافِعُ لِلنَّاسِ وَلِيَعْلَمَ اللَّهُ مَنْ يَنْصُرُهُ وَرُسُلَهُ بِالْغَيْبِ ۚ إِنَّ اللَّهَ قَوِيٌّ عَزِيزٌ ﴾</p>
+<p class="sura">سورة الحديد: 25</p>
+<audio id="au" src="assets/audio/057025.mp3" preload="auto"></audio>
+<button class="btn g play" id="pb" onclick="const a=document.getElementById('au');if(a.paused){a.play();this.textContent='⏸ إيقاف التلاوة'}else{a.pause();this.textContent='▶ استمعي إلى التلاوة'}">▶ استمعي إلى التلاوة</button>
+</div>
+<div class="card"><h2>🤲 تأمّلي</h2><div class="refl">
+<div><b>﴿ بَأْسٌ شَدِيدٌ ﴾</b>قوة الحديد ومتانته؛ فمنه الفولاذ الذي تُبنى به الجسور والأبنية.</div>
+<div><b>﴿ وَمَنَافِعُ لِلنَّاسِ ﴾</b>في الصناعة والأدوات، وفي دمائنا: الحديد في الهيموجلوبين ينقل الأكسجين.</div>
+<div><b>الحديد والأرض</b>الحديد أكثر العناصر ثباتًا، والحديد في باطن الأرض يولّد مجالها المغناطيسي الذي يحمي غلافها الجوي.</div>
+</div></div>
+</div>
+<script>document.getElementById('au').onended=()=>document.getElementById('pb').textContent='▶ استمعي إلى التلاوة';footer()</script>
+</body>
+</html>

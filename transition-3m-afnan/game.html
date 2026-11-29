@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>لعبة مدينة الفلزات الانتقالية 🧲</title>
+<link rel="stylesheet" href="assets/common.css">
+<script src="assets/common.js"></script>
+<style>
+.hud{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.hud .b{background:#fff;border:2px solid #E6DDC0;border-radius:16px;padding:6px 12px;font-weight:900;font-size:15px}
+.tbar{height:10px;background:#EEE8D2;border-radius:10px;overflow:hidden;margin:6px 0 10px}
+.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#B87333,var(--gd),var(--ol));transition:width .25s linear}
+.q{font-size:19px;font-weight:900;line-height:1.7;color:var(--old);margin:4px 0 10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{border:3px solid #E6DDC0;background:#fff;border-radius:18px;padding:14px 10px;font-weight:800;font-size:16px;color:var(--old);min-height:64px;line-height:1.5;transition:.15s}
+.opts button.ok{border-color:var(--ok);background:#e6f7ec}.opts button.bad{border-color:var(--no);background:#fdeceb}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.start{text-align:center}.start h1{font-size:30px;color:var(--old);margin:6px 0}
+.start .big{font-size:70px;animation:bounce 1.6s infinite}
+.lvcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.lvcards button{border:3px solid #E6DDC0;border-radius:20px;background:#fff;padding:14px 6px;font-weight:900;font-size:15px;color:var(--old);line-height:1.6}
+.lvcards button.on{border-color:var(--gd);background:#FFF5D6;transform:scale(1.04)}
+.lvcards span{display:block;font-size:34px}
+.name{font:inherit;font-size:17px;padding:10px;border-radius:14px;border:2px solid #E6DDC0;width:100%;max-width:320px;text-align:center}
+.badge{font-size:84px;animation:bounce 1.4s infinite}
+.hint{font-size:13.5px;color:#6b6f50;margin-top:6px}
+.stage{display:flex;justify-content:center;align-items:center;gap:18px;background:radial-gradient(circle at 50% 40%,#3a4a6e,#1b2547 70%);border-radius:20px;border:3px solid var(--gd);padding:18px;margin-bottom:12px;min-height:150px;position:relative;overflow:hidden}
+.tile{width:110px;height:120px;border-radius:16px;background:linear-gradient(145deg,#6b84a6,#4B6584);color:#fff;text-align:center;border:3px solid var(--gd);box-shadow:0 6px 16px #0006;display:flex;flex-direction:column;justify-content:center}
+.tile .z{font-size:14px;opacity:.9}.tile .s{font-size:44px;font-weight:900;line-height:1.05}.tile .n{font-size:14px;font-weight:800}
+.mag{font-size:64px;transition:transform .5s}
+.mag.pull{transform:translateX(40px)}
+.tile.pull{animation:pullT .6s forwards}@keyframes pullT{to{transform:translateX(-60px) rotate(-6deg)}}
+.cert{border:6px double var(--gd);border-radius:24px;padding:20px;background:#FFFBEA}
+</style>
+</head>
+<body>
+<div class="bgimg" style="background-image:url(assets/img/bg_peach.webp)"></div>
+<script>header('لعبة «مدينة الفلزات الانتقالية» 🧲','العناصر الانتقالية • ثلاثية الحديد • الاستخدامات • اللانثانيدات والأكتينيدات')</script>
+<div class="wrap">
+<div id="scrStart" class="card start">
+ <div class="big">🧲</div>
+ <h1>مدينة الفلزات الانتقالية</h1>
+ <p>أهلًا يا عالمتي! تجوّلي في مدينة الفلزات: صنّفي العناصر، وجرّبي المغناطيس، واكتشفي استخدامات كل فلز… واجمعي النجوم ⭐</p>
+ <input id="nm" class="name" placeholder="اكتبي اسمك هنا ✎" style="margin-top:12px">
+ <div class="lvcards" id="lvc">
+  <button data-l="1" class="on"><span>🌱</span>بذرة<br><small>أبدأ بهدوء</small></button>
+  <button data-l="2"><span>🌿</span>غصن<br><small>أتحدّى نفسي</small></button>
+  <button data-l="3"><span>🌳</span>شجرة<br><small>أنا عالمة!</small></button>
+ </div>
+ <button class="btn g" style="font-size:19px;padding:14px 34px" onclick="startGame()">ابدئي اللعب ▶</button>
+ <p class="hint">10 جولات • 3 قلوب ❤ • كل إجابة صحيحة = 10 نقاط + مكافأة سرعة</p>
+</div>
+<div id="scrGame" class="card" style="display:none">
+ <div class="hud"><span class="b">الجولة <span id="rd">1</span>/10</span><span class="b">⭐ <span id="sc">0</span></span><span class="b" id="hp">❤❤❤</span><span class="b">🔥 <span id="st">0</span></span></div>
+ <div class="tbar"><i id="tb"></i></div>
+ <div class="q" id="qt"></div>
+ <div id="area"></div>
+</div>
+<div id="scrEnd" class="card start" style="display:none">
+ <div class="cert"><div class="badge" id="bdg">🏅</div><h1 id="endT"></h1><p id="endP"></p></div>
+ <div class="row" style="justify-content:center;margin-top:14px"><button class="btn g" onclick="location.reload()">↻ العبي مرة أخرى</button><a class="btn w" href="index.html" style="text-decoration:none">⌂ الحزمة</a></div>
+</div>
+</div>
+<script>girl();footer()</script>
+<script>
+let LV=1,round=0,score=0,lives=3,streak=0,timer=null,tLeft=0,T=30,locked=false;
+document.querySelectorAll('#lvc button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#lvc button').forEach(x=>x.classList.remove('on'));b.classList.add('on');LV=+b.dataset.l;SFX.click()});
+const rq=a=>a[Math.random()*a.length|0];
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+// [رمز، الاسم، العدد الذري، التصنيف]
+const EL=[['Fe','الحديد',26,'انتقالي'],['Co','الكوبالت',27,'انتقالي'],['Ni','النيكل',28,'انتقالي'],['Cu','النحاس',29,'انتقالي'],['Zn','الخارصين',30,'انتقالي'],['Ag','الفضة',47,'انتقالي'],['Au','الذهب',79,'انتقالي'],['W','التنجستن',74,'انتقالي'],['Hg','الزئبق',80,'انتقالي'],['Cr','الكروم',24,'انتقالي'],['Pt','البلاتين',78,'انتقالي'],['Ti','التيتانيوم',22,'انتقالي'],
+ ['Ce','السيريوم',58,'لانثانيد'],['Nd','النيوديميوم',60,'لانثانيد'],['Eu','اليوروبيوم',63,'لانثانيد'],['Lu','اللوتيتيوم',71,'لانثانيد'],
+ ['U','اليورانيوم',92,'أكتينيد'],['Pu','البلوتونيوم',94,'أكتينيد'],['Am','الأميريسيوم',95,'أكتينيد'],['Cf','الكاليفورنيوم',98,'أكتينيد'],['Th','الثوريوم',90,'أكتينيد'],
+ ['Na','الصوديوم',11,'ممثل'],['Ca','الكالسيوم',20,'ممثل'],['Al','الألومنيوم',13,'ممثل'],['C','الكربون',6,'ممثل'],['Cl','الكلور',17,'ممثل']];
+const MAGNET=[['Fe','الحديد',26,1],['Co','الكوبالت',27,1],['Ni','النيكل',28,1],['Cu','النحاس',29,0],['Ag','الفضة',47,0],['Au','الذهب',79,0],['Zn','الخارصين',30,0],['W','التنجستن',74,0]];
+const USES=[['W','التنجستن',74,'فتيل المصباح الكهربائي'],['Hg','الزئبق',80,'مقاييس الحرارة والضغط الجوي'],['Ni','النيكل',28,'بطاريات النيكل والكادميوم'],['Fe','الحديد',26,'الفولاذ والهيموجلوبين'],
+ ['Am','الأميريسيوم',95,'أجهزة الكشف عن الدخان'],['Pu','البلوتونيوم',94,'وقود المفاعلات النووية'],['Ce','السيريوم',58,'حجر الولاعة'],['Pt','البلاتين',78,'عامل محفّز'],['Cf','الكاليفورنيوم',98,'قتل الخلايا السرطانية'],['Eu','اليوروبيوم',63,'اللون الأحمر في الشاشات']];
+const MCQ=[
+ {q:'العناصر الانتقالية هي عناصر المجموعات…',o:['3–12','1–2','13–18','17–18'],a:0},
+ {q:'جميع العناصر الانتقالية…',o:['فلزات','لافلزات','أشباه فلزات','غازات'],a:0},
+ {q:'العناصر المكوّنة لثلاثية الحديد:',o:['الحديد والكوبالت والنيكل','الحديد والنحاس والذهب','الكروم والزئبق والفضة','اليورانيوم والثوريوم والبلوتونيوم'],a:0},
+ {q:'الفلز الذي له أعلى درجة انصهار (3410 °C):',o:['التنجستن','الزئبق','الحديد','النحاس'],a:0},
+ {q:'الفلز الوحيد السائل في درجة حرارة الغرفة:',o:['الزئبق','الكروم','الفضة','النيكل'],a:0},
+ {q:'مادة تزيد سرعة التفاعل دون أن تتغير:',o:['العامل المحفّز','الخام','الفولاذ','المسرّع'],a:0},
+ {q:'اشتُق اسم الكروم من الكلمة الإغريقية chroma وتعني…',o:['اللون','القوة','اللمعان','الحرارة'],a:0},
+ {q:'الاسم الآخر للّانثانيدات:',o:['العناصر الترابية النادرة','العناصر المصنّعة','ثلاثية الحديد','الغازات النبيلة'],a:0},
+ {q:'الصفة المشتركة بين جميع الأكتينيدات:',o:['مشعّة','غير فلزية','غازية','مغناطيسية'],a:0},
+ {q:'تُصنع العناصر المصنّعة عن طريق…',o:['دمج نواتين في مسرّعات الجسيمات','خلط الفلزات','تبريد الخامات','التحليل الكهربائي'],a:0},
+ {q:'الفولاذ مزيج من الحديد و…',o:['الكربون وفلزات أخرى','الزئبق','الهيليوم','اليورانيوم'],a:0},
+ {q:'عمر النصف لليورانيوم:',o:['4.5 مليارات سنة','5 سنوات','5730 سنة','ثانية واحدة'],a:0},
+ {q:'أيّ مما يلي لا يعد عنصرًا؟',o:['الفولاذ','الحديد','الكربون','الأكسجين'],a:0},
+ {q:'أيّ العناصر التالية يقع في المجموعة 6 والدورة 4؟',o:['الكروم','التنجستن','التيتانيوم','الهافنيوم'],a:0},
+ {q:'الإريديوم من مجموعة البلاتين؛ لذلك يُتوقع أن يكون…',o:['عاملًا محفّزًا','عنصرًا سامًّا','غازًا نبيلًا','لافلزًّا'],a:0},
+ {q:'أكبر نسبة في حجر الولاعة هي للسيريوم وتساوي…',o:['50%','25%','15%','10%'],a:0}
+];
+function plan(){return LV===1?['c','m','q','c','u','q','m','c','q','u']:LV===2?['c','u','q','m','q','c','u','q','c','q']:['q','u','c','q','u','q','c','u','q','q']}
+let PL=[],usedM=[];
+function startGame(){ac();SFX.win();scrStart.style.display='none';scrGame.style.display='block';PL=plan();usedM=shuffle([...MCQ.keys()]);say('هيا نتجوّل في مدينة الفلزات! 🧲');next()}
+function hud(){rd.textContent=round;sc.textContent=score;hp.textContent='❤'.repeat(lives)+'🤍'.repeat(3-lives);st.textContent=streak}
+function startTimer(){clearInterval(timer);T=LV===1?40:LV===2?30:22;tLeft=T;tb.style.width='100%';timer=setInterval(()=>{tLeft-=.25;tb.style.width=(tLeft/T*100)+'%';if(tLeft<=5&&Math.abs(tLeft-Math.round(tLeft))<.01)SFX.tick();if(tLeft<=0){clearInterval(timer);wrong('⏰ انتهى الوقت!')}},250)}
+function next(){if(lives<=0||round>=10)return end();round++;locked=false;hud();const t=PL[round-1];({c:classify,m:magnet,u:use,q:mcq})[t]();startTimer()}
+function right(){if(locked)return;locked=true;clearInterval(timer);streak++;score+=10+Math.round(tLeft/T*5)+(streak>=3?5:0);SFX.ok();confetti(60);toast(rq(['أحسنتِ يا بطلة! 🌟','رائعة! 🧲','عبقرية! 💡','ممتاز! 🎉'])+(streak>=3?' 🔥 سلسلة!':''));hud();setTimeout(next,1500)}
+function wrong(msg){if(locked)return;locked=true;clearInterval(timer);streak=0;lives--;SFX.no();scrGame.classList.add('shake');setTimeout(()=>scrGame.classList.remove('shake'),500);toast(msg||'لا بأس… حاولي في الجولة القادمة 💪',2800);hud();setTimeout(next,2800)}
+const tile=(s,n,z,cls='')=>`<div class="tile ${cls}" id="tl"><span class="z">${z}</span><span class="s">${s}</span><span class="n">${n}</span></div>`;
+function classify(){const pool=LV===1?EL.filter(e=>['Fe','Co','Ni','Cu','Au','Ag','U','Ce','Na','Ca'].includes(e[0])):EL;const [s,n,z,c]=rq(pool);
+ qt.innerHTML=`إلى أي فئة ينتمي عنصر <b>${n}</b>؟`;area.innerHTML=`<div class="stage">${tile(s,n,z)}</div>`;
+ renderOpts(['انتقالي','لانثانيد','أكتينيد','ممثل'],c,`${n} (${z}) عنصر ${c}`)}
+function magnet(){const [s,n,z,m]=rq(MAGNET);qt.innerHTML=`قرّبي المغناطيس من <b>${n}</b>… هل ينجذب إليه؟ 🧲`;
+ area.innerHTML=`<div class="stage"><span class="mag" id="mg">🧲</span>${tile(s,n,z)}</div><div class="opts"><button data-v="1">✔ نعم ينجذب</button><button data-v="0">✘ لا ينجذب</button></div>`;
+ area.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(locked)return;mg.classList.add('pull');if(m)document.getElementById('tl').classList.add('pull');SFX.hum();
+  setTimeout(()=>{if(+b.dataset.v===m){b.classList.add('ok');right()}else{b.classList.add('bad');wrong(m?`✗ ${n} من ثلاثية الحديد فهو مغناطيسي`:`✗ ${n} ليس من ثلاثية الحديد (Fe, Co, Ni)`)}},600)})}
+function use(){const u=rq(USES);const others=shuffle(USES.filter(x=>x!==u)).slice(0,3).map(x=>x[3]);
+ qt.innerHTML=LV===3?`ما الاستخدام المناسب لعنصر <b>${u[1]}</b>؟`:`اختاري استخدام <b>${u[1]}</b> 🏭`;area.innerHTML=`<div class="stage">${tile(u[0],u[1],u[2])}</div>`;
+ renderOpts(shuffle([u[3],...others]),u[3],`${u[1]}: ${u[3]}`)}
+function mcq(){const m=MCQ[usedM.pop()];qt.innerHTML=m.q;area.innerHTML='';renderOpts(shuffle(m.o.slice()),m.o[m.a],'الإجابة الصحيحة: '+m.o[m.a],true)}
+function renderOpts(list,good,explain,append){const box=document.createElement('div');box.className='opts';box.innerHTML=list.map(o=>`<button>${o}</button>`).join('');area.appendChild(box);
+ box.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(locked)return;if(b.textContent===good){b.classList.add('ok');right()}else{b.classList.add('bad');box.querySelectorAll('button').forEach(x=>{if(x.textContent===good)x.classList.add('ok')});wrong('✗ '+explain)}})}
+function end(){clearInterval(timer);scrGame.style.display='none';scrEnd.style.display='block';const n=(nm.value||'').trim()||'يا بطلة';
+ const b=score>=120?['🏆','وسام عالمة الفلزات']:score>=80?['🥇','وسام مهندسة الفولاذ']:score>=40?['🥈','وسام المستكشفة']:['🌱','وسام البداية الواعدة'];
+ bdg.textContent=b[0];endT.textContent=`شهادة شكر: ${b[1]}`;endP.innerHTML=`تُمنح للطالبة <b>${n}</b><br>مجموع نقاطها: <b>${score}</b> ⭐ • القلوب المتبقية: ${'❤'.repeat(Math.max(0,lives))||'—'}<br>المعلمة: د. أفنان الطلحي • المتوسطة الأولى بصخيبرة<br>صوّري الشاشة وأريها معلمتك 📸`;SFX.win();confetti(220)}
+</script>
+</body>
+</html>
