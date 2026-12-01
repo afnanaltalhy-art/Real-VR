@@ -107,37 +107,46 @@ const RD=()=>{const u=Math.random()*2-1,a=Math.random()*6.2832,s=Math.sqrt(1-u*u
 const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.35,metalness:.1},o));
 function glow(color,size){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.25,color);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);
 const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));s.scale.set(size,size,1);return s}
-function label(txt,bg='#1E3557',fg='#fff',w=1.1){const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d');const draw=()=>{g.clearRect(0,0,512,128);g.fillStyle=bg;g.globalAlpha=.88;g.beginPath();g.moveTo(30,10);g.lineTo(482,10);g.quadraticCurveTo(502,10,502,30);g.lineTo(502,98);g.quadraticCurveTo(502,118,482,118);g.lineTo(30,118);g.quadraticCurveTo(10,118,10,98);g.lineTo(10,30);g.quadraticCurveTo(10,10,30,10);g.fill();g.globalAlpha=1;g.fillStyle=fg;g.font='800 52px Almarai';g.textAlign='center';g.textBaseline='middle';g.direction='rtl';g.fillText(s.userData.t,256,66);tex.needsUpdate=true};
+function label(txt,bg='#1E3557',fg='#fff',w=1.1){const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d');const draw=()=>{g.clearRect(0,0,512,128);g.fillStyle=bg;g.globalAlpha=.88;g.beginPath();g.moveTo(30,10);g.lineTo(482,10);g.quadraticCurveTo(502,10,502,30);g.lineTo(502,98);g.quadraticCurveTo(502,118,482,118);g.lineTo(30,118);g.quadraticCurveTo(10,118,10,98);g.lineTo(10,30);g.quadraticCurveTo(10,10,30,10);g.fill();g.globalAlpha=1;g.fillStyle=fg;g.font='800 52px Almarai';g.textAlign='center';g.textBaseline='middle';g.direction=/[\u0600-\u06FF]/.test(s.userData.t)?'rtl':'ltr';g.fillText(s.userData.t,256,66);tex.needsUpdate=true};
 const tex=new THREE.CanvasTexture(c);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));s.scale.set(w,w/4,1);s.userData.t=txt;s.userData.set=t=>{s.userData.t=t;draw()};draw();s.renderOrder=10;return s}
 const tcol=(T)=>{const c=Math.max(0,Math.min(1,(T+10)/110));return new THREE.Color().setRGB(.17+c*.8,.48-c*.1+(c>.5?-.2*(c-.5):0),.73-c*.62)};
 let slider=null,sval=60,rodK=1;
+function setSv(v){sval=v;const r=document.getElementById('sr');if(r){r.value=v;document.getElementById('sv').textContent=v}}
 function setCtrl(html){document.getElementById('ctrl').innerHTML=html;document.getElementById('ctrl').style.display=html?'flex':'none'}
 
 // ---------- scenes ----------
 const SC=[
-{n:'🔴🔵 الجسيمات',t:'نموذج الجسيمات: ساخن أم بارد؟',p:'جسيمات الجسم الساخن (يمين) تتحرك أسرع من جسيمات الجسم البارد (يسار). درجة الحرارة مقياس لمتوسط الطاقة الحركية للجسيمات، أما الطاقة الحرارية فمجموع طاقاتها كلها. حرّكي المؤشر لتغيّري حرارة الجسم الساخن.',
- amb:null,ctrl:'<label>🌡 حرارة المكعب الساخن: <b id="sv">80</b> °C</label><input type="range" min="-10" max="100" value="80" oninput="sval=+this.value;document.getElementById(\'sv\').textContent=this.value">',
- q:['عند رفع درجة حرارة المكعب، ماذا يحدث لمتوسط الطاقة الحركية لجسيماته؟',['يقل','يزداد','لا يتغير'],1],
- build(g){sval=80;this.box=[];[-1,1].forEach((sd,j)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(1.3,1.3,1.3),M(j?0xE0622B:0x2B7BB9,{transparent:true,opacity:.14,roughness:.05}));b.position.x=sd*.85;g.add(b);
- const e=new THREE.LineSegments(new THREE.EdgesGeometry(b.geometry),new THREE.LineBasicMaterial({color:j?0xffb38a:0x9fd3f2}));e.position.copy(b.position);g.add(e);
- const ps=[];for(let i=0;i<34;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.055,16,12),M(j?0xff5a2a:0x3a8ee6,{emissive:j?0x661800:0x0a2a55}));m.position.set(b.position.x+(Math.random()-.5)*1.1,(Math.random()-.5)*1.1,(Math.random()-.5)*1.1);m.userData.v=RD();g.add(m);ps.push(m)}
- const l=label(j?'ساخن':'بارد',j?'#E0622B':'#2B7BB9');l.position.set(b.position.x,1.0,0);g.add(l);this.box.push({ps,cx:b.position.x,cube:b,l})});setCtrl(this.ctrl)},
- update(dt){this.box.forEach((B,j)=>{const T=j?sval:5;const sp=(.25+Math.sqrt(T+273)/17*((T+273)/293)*.9)*dt*1.6;B.cube.material.color.copy(tcol(T));B.ps.forEach(p=>{p.material.color.copy(tcol(T));p.position.addScaledVector(p.userData.v,sp);['x','y','z'].forEach(a=>{const c=a==='x'?B.cx:0;if(Math.abs(p.position[a]-c)>.6){p.userData.v[a]*=-1;p.position[a]=c+Math.sign(p.position[a]-c)*.6}});p.userData.v.applyAxisAngle(new THREE.Vector3(0,1,0),(Math.random()-.5)*.2)})});if(this.box[1])this.box[1].l.userData.t!==('ساخن '+sval+'°C')&&this.box[1].l.userData.set('ساخن '+sval+'°C')}},
-{n:'🎈 البالون والشمس',t:'البالون والشمس',p:'تكسب ذرات الغاز طاقة من أشعة الشمس فتتحرك أسرع وتصطدم بجدار البالون بمعدل وقوة أكبر، فيتمدد. وعند التبريد ينكمش رغم أن عدد الذرات لم يتغير.',
- amb:null,ctrl:'<label>☀ درجة حرارة الغاز: <b id="sv">25</b> °C</label><input type="range" min="-10" max="70" value="25" oninput="sval=+this.value;document.getElementById(\'sv\').textContent=this.value">',
- q:['لماذا يتمدد البالون تحت أشعة الشمس؟',['يزداد عدد ذرات الغاز','تتحرك الذرات أسرع فتزداد قوة تصادمها بالجدار','يتحول الغاز إلى سائل'],1],
- build(g){sval=25;this.bal=new THREE.Mesh(new THREE.SphereGeometry(.7,48,32),M(0x58c43a,{transparent:true,opacity:.42,roughness:.08,metalness:.0}));this.bal.scale.y=1.12;this.bal.position.set(-.2,.15,0);g.add(this.bal);
- const knot=new THREE.Mesh(new THREE.ConeGeometry(.08,.14,16),M(0x3e9a2a));knot.position.set(-.2,-.68,0);knot.rotation.x=Math.PI;g.add(knot);this.knot=knot;
- const str=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,.9),M(0xeeeeee));str.position.set(-.2,-1.15,0);g.add(str);this.str=str;
- this.at=[];for(let i=0;i<30;i++){const a=new THREE.Mesh(new THREE.SphereGeometry(.045,12,10),M(0xffffff,{emissive:0x333333}));a.position.set(-.2,.15,0).add(RD().multiplyScalar(Math.random()*.5));a.userData.v=RD();g.add(a);this.at.push(a)}
- this.sun=new THREE.Mesh(new THREE.SphereGeometry(.28,32,24),new THREE.MeshBasicMaterial({color:0xffd23f}));this.sun.position.set(1.25,.95,-.3);g.add(this.sun);this.sg=glow('rgba(255,190,40,.8)',1.6);this.sg.position.copy(this.sun.position);g.add(this.sg);
- this.rays=[];for(let i=0;i<6;i++){const r=glow('rgba(255,210,80,.9)',.18);g.add(r);this.rays.push({r,o:i/6})}
- this.tl=label('25 °C','#1F7A80');this.tl.position.set(-.2,1.25,0);g.add(this.tl);setCtrl(this.ctrl)},
- update(dt,t){const T=sval;const s=Math.cbrt((T+273)/298)*(1+(T-25)/160);this.bal.scale.set(s,s*1.12,s);this.knot.position.y=.15-.78*s*1.12;this.str.position.y=this.knot.position.y-.48;
- const sun=T>30;this.sun.visible=this.sg.visible=sun;this.sg.material.opacity=.7+.3*Math.sin(t*3);
- this.rays.forEach(R_=>{R_.r.visible=sun;const k=(t*.5+R_.o)%1;R_.r.position.lerpVectors(this.sun.position,this.bal.position,k)});
- const sp=(.3+(T+273)/298*.9)*dt*1.4,rad=.62*s;this.at.forEach(a=>{a.position.addScaledVector(a.userData.v,sp);const d=a.position.clone().sub(this.bal.position);if(d.length()>rad){a.userData.v.reflect(d.normalize());a.position.copy(this.bal.position).add(d.multiplyScalar(rad*.98))}a.material.color.copy(tcol(T))});
- if(this.tl.userData.t!==T+' °C')this.tl.userData.set(T+' °C')}},
+{n:'⚖ الاتزان',t:'الاتزان الحراري',p:'قالبان متلامسان: تنتقل الحرارة من الأسخن إلى الأبرد حتى تتساوى درجتا حرارتهما (الاتزان الحراري). ما يفقده الساخن يكتسبه البارد في النظام المعزول.',
+ amb:null,ctrl:'<button class="ib h" onclick="eqReset()">↺ أعيدي التجربة</button>',q:['متى يتوقف صافي انتقال الحرارة بين القالبين؟',['عندما تتساوى كتلتاهما','عندما تتساوى درجتا حرارتهما','بعد دقيقة دائمًا'],1],
+ build(g){this.A=new THREE.Mesh(new THREE.BoxGeometry(.9,.9,.9),M(0xE0622B,{metalness:.5,roughness:.3}));this.A.position.x=.47;g.add(this.A);this.B=new THREE.Mesh(new THREE.BoxGeometry(.9,.9,.9),M(0x2B7BB9,{metalness:.5,roughness:.3}));this.B.position.x=-.47;g.add(this.B);
+ this.la=label('A','#E0622B');this.la.position.set(.47,.75,0);g.add(this.la);this.lb=label('B','#2B7BB9');this.lb.position.set(-.47,.75,0);g.add(this.lb);
+ this.f=[];for(let i=0;i<24;i++){const p=glow('rgba(255,140,40,.95)',.16);p.userData.o=i/24;g.add(p);this.f.push(p)}this.st=new THREE.Group();g.add(this.st);
+ this.ta=90;this.tb=10;window.eqReset=()=>{this.ta=90;this.tb=10;sfx('drop',.5)};setCtrl(this.ctrl)},
+ update(dt,t){const d=this.ta-this.tb,q=d*dt*.25;this.ta-=q;this.tb+=q;this.A.material.color.copy(tcol(this.ta));this.B.material.color.copy(tcol(this.tb));
+ const sa='A: '+this.ta.toFixed(0)+'°C',sb='B: '+this.tb.toFixed(0)+'°C';if(this.la.userData.t!==sa)this.la.userData.set(sa);if(this.lb.userData.t!==sb)this.lb.userData.set(sb);
+ this.f.forEach(p=>{const k=(t*.7+p.userData.o)%1;p.visible=d>1;p.position.set(.8-k*1.6,(p.userData.o-.5)*.7,.48);p.material.opacity=Math.min(1,d/30)})}},
+{n:'🌡 المقاييس الثلاثة',t:'مقاييس الحرارة الثلاثة: سلسيوس • كلفن • فهرنهايت',p:'ثلاثة مقاييس تقيس درجة الحرارة نفسها بأرقام مختلفة، لذا يبقى ارتفاع السائل واحدًا فيها. ⁦T_K = T_C + 273⁩ و ⁦T_F = 1.8 T_C + 32⁩. حرّكي المؤشر أو اختاري موقفًا من حياتك.',
+ amb:null,ctrl:'<label>🌡 درجة الحرارة: <b id="sv">25</b> °C</label><input type="range" id="sr" min="-273" max="150" value="25" oninput="sval=+this.value;document.getElementById(\'sv\').textContent=this.value"><button class="ib g" onclick="setSv(-273)">❄ 0 K</button><button class="ib" onclick="setSv(0)">🧊 تجمّد</button><button class="ib" onclick="setSv(37)">🧍‍♀️ الجسم</button><button class="ib h" onclick="setSv(100)">♨ غليان</button>',
+ q:['إذا كانت قراءة مقياس كلفن 373 K فإن قراءة سلسيوس:',['0 °C','100 °C','646 °C'],1],
+ build(g){sval=25;this.th=[];const H=1.55,y0=-.75;this.y0=y0;this.H=H;
+ [['سلسيوس',v=>Math.round(v-273)+' °C',.95],['كلفن',v=>Math.round(v)+' K',0],['فهرنهايت',v=>Math.round(1.8*(v-273)+32)+' °F',-.95]].forEach(([n,f,x])=>{
+ const tube=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,H+.1,32,1,true),M(0xdff1ff,{transparent:true,opacity:.28,roughness:.05,side:2}));tube.position.set(x,y0+H/2,0);g.add(tube);
+ const bulb=new THREE.Mesh(new THREE.SphereGeometry(.2,32,24),M(0xE0622B,{emissive:0x441000}));bulb.position.set(x,y0-.12,0);g.add(bulb);
+ const liq=new THREE.Mesh(new THREE.CylinderGeometry(.065,.065,1,24),M(0xE0622B,{emissive:0x441000}));liq.position.x=x;g.add(liq);
+ const nl=label(n,'#1E3557','#fff',.75);nl.position.set(x,y0-.5,0);g.add(nl);
+ const vl=label('','#A8741A','#fff',.75);vl.position.set(x,0,.15);g.add(vl);this.th.push({liq,bulb,vl,f,x})});
+ [[0,'0 K',0x5b6b80],[273,'تجمّد الماء',0x2B7BB9],[373,'غليان الماء',0xE0622B]].forEach(([k,n,c])=>{const y=y0+k/473*H;const bar=new THREE.Mesh(new THREE.BoxGeometry(2.4,.012,.012),new THREE.MeshBasicMaterial({color:c}));bar.position.set(0,y,0);g.add(bar);const l=label(n,'#'+c.toString(16).padStart(6,'0'),'#fff',.6);l.position.set(1.55,y,0);g.add(l)});
+ setCtrl(this.ctrl)},
+ update(dt,t){const K=Math.max(0,sval+273),h=Math.max(.005,K/473*this.H),cl=tcol(sval);this.th.forEach(T=>{T.liq.scale.y=h;T.liq.position.y=this.y0+h/2;T.liq.material.color.copy(cl);T.bulb.material.color.copy(cl);T.vl.position.y=this.y0+h+.22;const s=T.f(K).replace('-','−');if(T.vl.userData.t!==s)T.vl.userData.set(s)})}},
+{n:'❄ الصفر المطلق',t:'الصفر المطلق: ⁦0 K = −273 °C⁩',p:'كلما انخفضت درجة الحرارة تباطأت حركة الجسيمات. عند الصفر المطلق ⁦(0 K)⁩ تصل طاقتها الحركية إلى أقل قيمة ممكنة ولا يمكن التبريد أكثر؛ لذا لا توجد قيم سالبة في مقياس كلفن. حرّكي المؤشر نحو الصفر.',
+ amb:null,ctrl:'<label>❄ درجة الحرارة: <b id="sv">300</b> K</label><input type="range" min="0" max="500" value="300" oninput="sval=+this.value;document.getElementById(\'sv\').textContent=this.value">',
+ q:['لماذا لا توجد قيم سالبة في مقياس كلفن؟',['لأن صفره هو أقل درجة حرارة ممكنة','لأنه يقيس الكتلة لا الحرارة','لأن الماء يتجمد عند صفره'],0],
+ build(g){sval=300;this.cube=new THREE.Mesh(new THREE.BoxGeometry(1.6,1.6,1.6),M(0x2B7BB9,{transparent:true,opacity:.12,roughness:.05}));g.add(this.cube);
+ const e=new THREE.LineSegments(new THREE.EdgesGeometry(this.cube.geometry),new THREE.LineBasicMaterial({color:0x9fd3f2}));g.add(e);this.ps=[];
+ for(let i=0;i<45;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.06,16,12),M(0x3a8ee6,{emissive:0x0a2a55}));m.position.set((Math.random()-.5)*1.4,(Math.random()-.5)*1.4,(Math.random()-.5)*1.4);m.userData.v=RD();g.add(m);this.ps.push(m)}
+ this.l=label('','#1E3557','#fff',1.3);this.l.position.set(0,1.2,0);g.add(this.l);setCtrl(this.ctrl)},
+ update(dt){const K=sval,T=K-273,sp=Math.sqrt(K/300)*dt*1.5;this.cube.material.color.copy(tcol(T));this.ps.forEach(p=>{p.material.color.copy(K<5?new THREE.Color(0xdff6ff):tcol(T));p.position.addScaledVector(p.userData.v,sp);['x','y','z'].forEach(a=>{if(Math.abs(p.position[a])>.72){p.userData.v[a]*=-1;p.position[a]=Math.sign(p.position[a])*.72}});if(sp>0)p.userData.v.applyAxisAngle(new THREE.Vector3(0,1,0),(Math.random()-.5)*.2)});
+ const s=K===0?'⛔ \u20660 K = −273 °C\u2069':K+' K = '+String(T).replace('-','−')+' °C';if(this.l.userData.t!==s)this.l.userData.set(s)}},
 {n:'🥄 التوصيل',t:'التوصيل الحراري',p:'تنتقل الطاقة الحركية بتصادم الجزيئات المتلامسة من الطرف الساخن إلى البعيد. الفلزات موصلات جيدة، والخشب عازل. جرّبي تغيير المادة وراقبي سرعة انتقال اللون الأحمر.',
  amb:'fire',ctrl:'<button class="ib h" onclick="rodK=1;resetRod()">قضيب فلزي</button><button class="ib g" onclick="rodK=.12;resetRod()">قضيب خشبي</button><button class="ib" onclick="resetRod()">↺ إعادة</button>',
  q:['لماذا يسخن طرف الملعقة المعدنية البعيد عن الماء الساخن؟',['الحمل الحراري','التوصيل الحراري عبر تصادم الجزيئات','الإشعاع فقط'],1],
@@ -175,15 +184,6 @@ const SC=[
  update(dt,t){this.sun.rotation.y+=dt*.3;this.earth.rotation.y+=dt*.6;this.sg.scale.setScalar(2.1+.15*Math.sin(t*2.5));
  this.waves.forEach((w,k)=>{const p=w.geometry.attributes.position;for(let i=0;i<120;i++){const x=.65-i/119*1.6;p.setXYZ(i,x,(k-1)*.18+.07*Math.sin(x*14+t*8),0)}p.needsUpdate=true});
  this.ph.forEach(p=>{const k=(t*.4+p.userData.o)%1;p.position.set(.65-k*1.6,Math.sin(p.userData.o*20)*.25,0)})}},
-{n:'⚖ الاتزان',t:'الاتزان الحراري',p:'قالبان متلامسان: تنتقل الحرارة من الأسخن إلى الأبرد حتى تتساوى درجتا حرارتهما (الاتزان الحراري). ما يفقده الساخن يكتسبه البارد في النظام المعزول.',
- amb:null,ctrl:'<button class="ib h" onclick="eqReset()">↺ أعيدي التجربة</button>',q:['متى يتوقف صافي انتقال الحرارة بين القالبين؟',['عندما تتساوى كتلتاهما','عندما تتساوى درجتا حرارتهما','بعد دقيقة دائمًا'],1],
- build(g){this.A=new THREE.Mesh(new THREE.BoxGeometry(.9,.9,.9),M(0xE0622B,{metalness:.5,roughness:.3}));this.A.position.x=.47;g.add(this.A);this.B=new THREE.Mesh(new THREE.BoxGeometry(.9,.9,.9),M(0x2B7BB9,{metalness:.5,roughness:.3}));this.B.position.x=-.47;g.add(this.B);
- this.la=label('A','#E0622B');this.la.position.set(.47,.75,0);g.add(this.la);this.lb=label('B','#2B7BB9');this.lb.position.set(-.47,.75,0);g.add(this.lb);
- this.f=[];for(let i=0;i<24;i++){const p=glow('rgba(255,140,40,.95)',.16);p.userData.o=i/24;g.add(p);this.f.push(p)}this.st=new THREE.Group();g.add(this.st);
- this.ta=90;this.tb=10;window.eqReset=()=>{this.ta=90;this.tb=10;sfx('drop',.5)};setCtrl(this.ctrl)},
- update(dt,t){const d=this.ta-this.tb,q=d*dt*.25;this.ta-=q;this.tb+=q;this.A.material.color.copy(tcol(this.ta));this.B.material.color.copy(tcol(this.tb));
- const sa='A: '+this.ta.toFixed(0)+'°C',sb='B: '+this.tb.toFixed(0)+'°C';if(this.la.userData.t!==sa)this.la.userData.set(sa);if(this.lb.userData.t!==sb)this.lb.userData.set(sb);
- this.f.forEach(p=>{const k=(t*.7+p.userData.o)%1;p.visible=d>1;p.position.set(.8-k*1.6,(p.userData.o-.5)*.7,.48);p.material.opacity=Math.min(1,d/30)})}},
 {n:'🏖 الحرارة النوعية',t:'الرمل أم الماء؟ الحرارة النوعية',p:'تكتسب الكتلتان المتساويتان الطاقة نفسها من الشمس، لكن الرمل (حرارته النوعية نحو 830 J/kg·K) يسخن أسرع بكثير من الماء (4180 J/kg·K). وهذا سبب اعتدال مناخ المدن الساحلية.',
  amb:null,ctrl:'<button class="ib h" onclick="spReset()">☀ ابدئي التسخين من جديد</button>',q:['لماذا يسخن الرمل أسرع من الماء عند تساوي الكتلة والطاقة؟',['حرارته النوعية أقل','حرارته النوعية أكبر','كتلته أكبر'],0],
  build(g){const mk=(x,col,lab)=>{const b=new THREE.Mesh(new THREE.CylinderGeometry(.42,.38,.9,40,1,true),M(0xdff1ff,{transparent:true,opacity:.22,side:2}));b.position.set(x,-.45,0);g.add(b);
@@ -206,10 +206,10 @@ const SC=[
  this.ar.forEach(c=>{const p=(t*.8+c.userData.o)%1;const r=.43+(p<.5?p:1-p)*.35;c.position.set(this.inner.position.x+Math.cos(c.userData.a)*r,-.2+Math.sin(c.userData.a*3)*.3,Math.sin(c.userData.a)*r);c.lookAt(this.inner.position.x,c.position.y,0);c.rotateX(p<.5?-Math.PI/2:Math.PI/2)});
  this.steam.forEach(s=>{const p=(t*.4+s.userData.o)%1;s.visible=k>.5;s.position.set(this.tea.position.x+Math.sin(s.userData.o*20)*.15,.6+p*.7,0);s.material.opacity=(1-p)*.7})}}
 ];
-{const H=new URLSearchParams(location.search).get('h');if(H==='1')SC.splice(6);else if(H==='2')SC.splice(0,6);}
+
 let cur=0,built=null;
 function load(i){cur=i;while(holder.children.length)holder.remove(holder.children[0]);const s=SC[i];built=Object.create(s);built.build(holder);
-document.getElementById('iT').textContent=s.t;document.getElementById('iP').textContent=s.p;document.getElementById('info').classList.remove('min');
+const bd=x=>x.replace(/\u2066(.*?)\u2069/g,'<bdi dir="ltr" style="unicode-bidi:isolate;direction:ltr">$1</bdi>');document.getElementById('iT').innerHTML=bd(s.t);document.getElementById('iP').innerHTML=bd(s.p);document.getElementById('info').classList.remove('min');
 document.querySelectorAll('#chips button').forEach((b,j)=>b.classList.toggle('on',j===i));holder.scale.setScalar(.01);pop=0;sfx('whoosh',.55);ambient(s.amb);try{history.replaceState(null,'','#s'+i)}catch(e){}}
 let pop=1;
 document.getElementById('chips').innerHTML=SC.map((s,i)=>`<button onclick="load(${i})">${s.n}</button>`).join('');
