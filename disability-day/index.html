@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>يوم ذوي الإعاقة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Amiri+Quran&display=swap" rel="stylesheet">
+<style>
+/* VOICE: طفولي مرح، ملوّن ودافئ
+   IDEA: كتاب قصص أطفال: سماء وغيوم ونجوم وبطاقات حلوى
+   PICTURE: الشعار وسط غيوم ونجوم ملونة
+   COLOUR and TYPE: ألوان الشعار: أزرق #2f5f9e، فيروزي #1e9a9e، ذهبي #c9a24f — Baloo Bhaijaan 2
+   LAYOUT: شريط علوي مموج + تبويبان */
+:root{color-scheme:light dark;--bg:light-dark(#eef8f8,#0c2a33);--card:light-dark(#fff,#123b47);--ink:light-dark(#1d3f5e,#eaf6f6);--mut:light-dark(#4f7385,#a9cdd3);--teal:#1e9a9e;--deep:#2f5f9e;--gold:#c9a24f;--pink:#c9a24f;--ok:#1e9a9e;--no:#d26a4f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.6 'Baloo Bhaijaan 2',Tahoma,sans-serif;overflow-x:clip;background-image:radial-gradient(circle at 8% 20%,#c9a24f55 0 10px,transparent 11px),radial-gradient(circle at 92% 30%,#1e9a9e44 0 14px,transparent 15px),radial-gradient(circle at 15% 85%,#2f5f9e33 0 12px,transparent 13px),radial-gradient(circle at 85% 80%,#c9a24f44 0 9px,transparent 10px),radial-gradient(circle at 50% 60%,#1e9a9e33 0 7px,transparent 8px);background-attachment:fixed}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:linear-gradient(120deg,#2f5f9e,#2878a0 50%,#1e9a9e);color:#fff;padding:14px max(4vw,14px) 34px;clip-path:polygon(0 0,100% 0,100% 82%,95% 92%,90% 84%,85% 92%,80% 84%,75% 92%,70% 84%,65% 92%,60% 84%,55% 92%,50% 84%,45% 92%,40% 84%,35% 92%,30% 84%,25% 92%,20% 84%,15% 92%,10% 84%,5% 92%,0 84%);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.top h1{margin:0;font-size:clamp(18px,2.6vw,24px);font-weight:800}
+.top small{display:block;color:#f1dca6;font-size:16px}
+.tabs{display:flex;gap:8px}
+.tabs a{color:#fff;text-decoration:none;padding:10px 20px;border-radius:999px;border:3px solid #fff;font-weight:800;box-shadow:0 4px 0 #0002;min-height:44px;display:flex;align-items:center}
+.tabs a.on{background:var(--gold);color:#fff}
+</style>
+<div style="background:#fff;color:#1d3f5e;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:8px max(4vw,14px);font-size:15px;font-weight:700;border-bottom:3px dashed #c9a24f;align-items:center;line-height:1.4">
+  <span style="display:flex;align-items:center;gap:10px"><img src="st/moe.webp" alt="وزارة التعليم" style="height:46px"><span>الإدارة العامة للتعليم بمنطقة المدينة المنورة<br><span style="color:#1e9a9e">الابتدائية الأولى بصخيبرة — قسم النشاط الطلابي</span></span></span>
+  <img src="st/idlogo.webp" alt="شعار اليوم العالمي للأشخاص ذوي الإعاقة 2026 — التقدم نحو المستقبل" style="height:58px">
+</div>
+<header class="top">
+  <h1 style="display:flex;align-items:center;gap:10px"><img src="st/heartgirl.webp" alt="" style="height:64px;filter:drop-shadow(0 3px 4px #0003)"><span>اليوم العالمي للأشخاص ذوي الإعاقة<small>«التقدّم نحو المستقبل» — ٣ ديسمبر</small></span></h1>
+  <nav class="tabs"><a href="#taboor" id="t1">الطابور</a><a href="#game" id="t2">اللعبة</a></nav>
+</header>
+
+<style>
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;min-height:calc(100vh - 150px);display:grid;place-items:center;padding:clamp(20px,4vw,56px) max(5vw,16px)}
+.in{max-width:1100px;width:100%;display:grid;gap:clamp(18px,3vw,40px);grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center}
+.stk{width:100%;max-width:440px;justify-self:center;filter:drop-shadow(0 10px 14px #2f5f9e33);animation:flt 4s ease-in-out infinite}
+@keyframes flt{50%{transform:translateY(-10px) rotate(-1.5deg)}}
+@media(max-width:700px){.stk{max-width:300px}}
+.role{display:inline-block;background:var(--deep);color:#fff;font-weight:800;padding:6px 18px;border-radius:999px;margin-bottom:12px;font-size:clamp(16px,2vw,20px)}
+.in.one{grid-template-columns:1fr;text-align:center;max-width:900px}
+.slide p.quran{font-family:'Amiri Quran','Amiri',serif;font-size:clamp(26px,3.6vw,40px)!important;line-height:2.1;color:var(--deep)}
+.src{color:var(--mut)}
+.slide p{font-size:clamp(17px,2vw,23px)!important}
+.slide h2{font-size:clamp(30px,5vw,54px);line-height:1.15;margin:0 0 12px;font-weight:800;color:var(--deep);text-wrap:balance;text-shadow:3px 3px 0 #c9a24f55}
+:root[data-theme=dark] .slide h2{color:#e6c77d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .slide h2{color:#e6c77d}}
+.slide p,.slide li{font-size:clamp(18px,2.4vw,26px);margin:0 0 10px}
+.slide ul{padding-inline-start:1.1em;margin:0}
+.gold{color:var(--pink);font-weight:800}
+.ans{background:var(--card);border:4px dashed var(--pink);padding:14px 18px;border-radius:24px;box-shadow:0 6px 20px #0001}
+.big{font-size:clamp(20px,2.6vw,28px);padding:14px 30px;border-radius:999px;border:0;background:var(--pink);color:#fff;font-weight:800;min-height:56px;box-shadow:0 6px 0 #a5822f;transition:transform .1s}.big:active{transform:translateY(4px);box-shadow:0 2px 0 #a5822f}
+.nav{display:flex;justify-content:center;align-items:center;gap:14px;padding:6px 0 18px}
+.nav button{width:58px;height:58px;border-radius:50%;border:0;background:var(--gold);color:#fff;font-size:30px;font-weight:800;box-shadow:0 5px 0 #a5822f}
+.dots{display:flex;gap:8px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--mut);opacity:.4}.dots i.on{opacity:1;background:var(--pink);transform:scale(1.4)}
+@media(max-width:700px){.in{grid-template-columns:1fr}.in svg{max-height:240px}}
+</style>
+<main id="taboor">
+<div class="deck" id="deck">
+  <section class="slide"><div class="in">
+    <div>
+      <img src="st/idlogo.webp" alt="شعار اليوم" style="height:110px;margin-bottom:6px">
+      <p class="gold">البرنامج الإذاعي — اليوم العالمي للأشخاص ذوي الإعاقة</p>
+      <h2>إرادة تتجاوز الحدود</h2>
+      <p><b>النشيد الوطني:</b> يُفتتح اليوم الدراسي بترديد النشيد الوطني جماعيًا.</p>
+      <p><b>رياضة الصباح:</b> تمارين صباحية لتنشيط الجسم وبدء اليوم بنشاط وحيوية.</p>
+    </div>
+    <img class="stk" src="st/title.webp" alt="اليوم العالمي لذوي الإعاقة">
+  </div></section>
+  <section class="slide"><div class="in">
+    <div><span class="role">الطالبة المقدّمة</span>
+      <p>بسم الله الرحمن الرحيم، الحمد لله الذي خلق الإنسان وكرّمه، ومنحه عقلًا وقلبًا وإرادةً لا تعرف المستحيل، والصلاة والسلام على سيدنا محمد بن عبد الله، الذي علّمنا أن الفوز لا يُقاس بالجسد، بل بالعزيمة والعمل.</p>
+      <p>زميلاتي، في هذا اليوم المميز نحتفل باليوم العالمي للأشخاص ذوي الإعاقة في إذاعةٍ بعنوان: <span class="gold">«إرادة تتجاوز الحدود»</span>، لنتأمل معًا قصص الإلهام التي يكتبها أبطال تجاوزوا التحديات، فصاروا نموذجًا للنجاح والعطاء، ولنتذكر أن مجتمعنا لا يكتمل إلا بمشاركتهم الفاعلة ودعمهم المتواصل. وخير بداية لهذا اليوم هو الإنصات إلى تلاوة عطرة من القرآن الكريم تتلوها الطالبة الأولى.</p>
+    </div>
+    <img class="stk" src="st/heartgirl.webp" alt="">
+  </div></section>
+  <section class="slide"><div class="in one">
+    <div><span class="role">الطالبة الأولى — القرآن الكريم</span>
+      <p class="quran">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br>أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ ﴿١﴾ وَوَضَعْنَا عَنكَ وِزْرَكَ ﴿٢﴾ الَّذِي أَنقَضَ ظَهْرَكَ ﴿٣﴾ وَرَفَعْنَا لَكَ ذِكْرَكَ ﴿٤﴾ فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ﴿٥﴾ إِنَّ مَعَ الْعُسْرِ يُسْرًا ﴿٦﴾ فَإِذَا فَرَغْتَ فَانصَبْ ﴿٧﴾ وَإِلَىٰ رَبِّكَ فَارْغَب ﴿٨﴾</p>
+      <p class="src">سورة الشرح</p>
+    </div>
+    
+  </div></section>
+  <section class="slide"><div class="in">
+    <div><span class="role">الطالبة المقدّمة</span>
+      <p>آيات عظيمة تُفيض بالسكينة والأمل، حيث تذكّرنا أن بعد كل تعبٍ راحة، وبعد كل ضيقٍ فرج، وأن طريق العسر لا بد أن يُفضي إلى يُسرٍ كتبه الله لعباده الصابرين.</p>
+      <p>والآن لنستمع للطالبة الثانية وكلمات صباحية جميلة.</p>
+    </div>
+    <img class="stk" src="st/think.webp" alt="">
+  </div></section>
+  <section class="slide"><div class="in">
+    <div><span class="role">الطالبة الثانية</span>
+      <p>زميلاتي العزيزات، إن صديقاتنا من ذوي الإعاقة أصحاب قدرات متميزة، برعوا في مجالات متعددة، منها العلم، والفن، والرياضة، والتقنية. لقد أثبتوا أن الإعاقة لا تعني العجز، بل بداية طريق جديد نحو الإبداع.</p>
+      <p>وفي المملكة العربية السعودية، يحظى ذوو الإعاقة بعناية خاصة من قيادتنا الرشيدة – حفظها الله – حيث أُنشئت هيئة رعاية الأشخاص ذوي الإعاقة، وأُطلقت مبادرات رؤية السعودية 2030 لتمكينهم في التعليم والعمل وتقدم المجتمع، منها:</p>
+      <ul><li>برنامج الوصول الشامل الذي يسهّل تنقّلهم في المرافق العامة.</li><li>مبادرة تيسير التعليم الجامعي لذوي الإعاقة البصرية والسمعية.</li><li>مشروع تمكين الذي يفتح أمامهم أبواب التوظيف وريادة الأعمال.</li></ul>
+      <p>هذه الجهود تجعل وطننا أنموذجًا عالميًا في الشمول والعدالة والتمكين.</p>
+    </div>
+    <img class="stk" src="st/cheer.webp" alt="">
+  </div></section>
+  <section class="slide"><div class="in">
+    <div><span class="role">الطالبة المقدّمة</span>
+      <p>صديقاتي، نصل الآن إلى فقرتنا التالية بعنوان: <span class="gold">«اليوم العالمي لذوي الإعاقة»</span>، تقدّمها لنا الطالبتان الثالثة والرابعة، لتحدثانا عن هذا اليوم وأهدافه، وعن تقدير المجتمع لذوي الإعاقة ودورهم الإيجابي في بناء وطنٍ يتسع للجميع.</p>
+    </div>
+    <img class="stk" src="st/friends.webp" alt="">
+  </div></section>
+  <section class="slide"><div class="in">
+    <div><span class="role">الطالبة الثالثة</span>
+      <p>يُوافق الثالث من ديسمبر من كل عام اليوم العالمي للأشخاص ذوي الإعاقة، وهو يوم خُصّص لتذكير المجتمعات بحقوقهم، وإبراز دورهم الفاعل في المجتمع، وللتأكيد أن الاحترام والتقدير لا يُمنحان بالقوة الجسدية، بل بالأخلاق، والعمل، والإخلاص في العطاء.</p>
+    </div>
+    <img class="stk" src="st/sign.webp" alt="">
+  </div></section>
+  <section class="slide"><div class="in">
+    <div><span class="role">الطالبة الرابعة</span>
+      <p>يهدف هذا اليوم إلى تعزيز الوعي بدور ذوي الإعاقة الإيجابي في المجتمع، فهم صنّاع الأمل، ومشاركون في تقدم الوطن وازدهاره. أثبتوا أن الإعاقة حافزٌ للإبداع والتميّز، فمنهم العلماء والمبدعون والرياضيون الذين رفعوا اسم الوطن عاليًا، لذلك يجب على المجتمع تقدير جهودهم واحترامهم والتعاون معهم وتقديم كل الدعم لهم.</p>
+    </div>
+    <img class="stk" src="st/plant.webp" alt="">
+  </div></section>
+  <section class="slide"><div class="in">
+    <div><span class="role">الطالبة المقدّمة — الختام</span>
+      <p>زميلاتي، في ختام إذاعتنا عن اليوم العالمي للأشخاص ذوي الإعاقة، لنتذكر أن الإعاقة لا تُعيق الإبداع، وأن بالعزيمة والتعاون تُصنع الإنجازات. وفي وطننا الغالي، تحظى هذه الفئة بالدعم والتمكين، ليكونوا شركاء فاعلين في مسيرة العطاء. فلنجعل شعارنا دائمًا:</p>
+      <p class="gold" style="font-size:clamp(22px,3vw,32px)">«بالعزيمة نرتقي، وبالإرادة نتجاوز الحدود»</p>
+      <p>والسلام عليكم ورحمة الله وبركاته.</p>
+    </div>
+    <img class="stk" src="st/puzzle.webp" alt="">
+  </div></section>
+</div>
+<div class="nav"><button id="next" aria-label="التالي">‹</button><div class="dots" id="dots"></div><button id="prev" aria-label="السابق">›</button></div>
+</main>
+
+<style>
+.game{max-width:1100px;margin:0 auto;padding:20px max(4vw,14px) 40px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.lv{display:flex;gap:8px}
+.lv button{padding:10px 18px;border-radius:999px;border:3px solid var(--deep);background:transparent;color:var(--ink);font-weight:700;min-height:44px}
+.lv button.on{background:var(--deep);color:#fff;box-shadow:0 4px 0 #1f4373}
+.score{font-weight:800;color:#fff;font-size:20px;background:var(--gold);padding:6px 18px;border-radius:999px;box-shadow:0 4px 0 #a5822f}
+.hint{color:var(--mut);margin:0 0 14px;font-size:18px}
+.rows{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tile{background:var(--card);border:4px solid #fff;border-radius:28px;color:var(--ink);padding:10px;display:grid;place-items:center;gap:4px;box-shadow:0 8px 0 #1e9a9e44,0 10px 20px #0001;min-height:150px;transition:transform .15s}
+#kids .tile:nth-child(4n+1){background:#ffe9f1}#kids .tile:nth-child(4n+2){background:#fff4cc}#kids .tile:nth-child(4n+3){background:#dcf7ec}#kids .tile:nth-child(4n+4){background:#e7e3ff}
+:root[data-theme=dark] #kids .tile{background:var(--card)}
+.tile:hover{transform:translateY(-3px) rotate(-1deg)}
+.tile svg{width:100%;max-width:130px;height:110px}
+.tile b{font-size:17px}
+.tile.sel{border-color:var(--pink);transform:translateY(-6px) scale(1.04)}
+.tile.done{border-color:var(--ok);opacity:.55}
+.tile.bad{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.lbl{margin:20px 0 10px;font-weight:800;color:var(--deep);font-size:22px}
+@media(max-width:640px){.rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:820px;margin:0 auto}
+.card{aspect-ratio:1/1;border:0;border-radius:26px;padding:8px;background:linear-gradient(135deg,#2f5f9e,#1e9a9e);box-shadow:0 7px 0 #1f4373;display:grid;place-items:center;transition:transform .25s}
+.card .bk{width:70%;height:70%;border-radius:50%;background:#ffffff33;border:3px solid #c9a24f;display:grid;place-items:center;font-size:clamp(30px,6vw,58px);color:#fff;font-weight:800}
+.card img{width:100%;height:100%;object-fit:contain;display:none}
+.card.open,.card.done{background:#fff;box-shadow:0 7px 0 #c9a24f66;transform:rotateY(0) scale(1.02)}
+.card.open img,.card.done img{display:block}.card.open .bk,.card.done .bk{display:none}
+.card.done{outline:4px solid var(--ok)}
+.card:not(.open):not(.done):hover{transform:translateY(-4px) rotate(-2deg)}
+.cap{text-align:center;font-size:24px;font-weight:800;color:var(--deep);min-height:1.6em;margin:16px 0 0}
+@media(max-width:560px){.mem{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tf{display:grid;gap:16px;max-width:760px;margin:0 auto}
+.q{background:var(--card);border-radius:30px;border:4px dashed var(--teal);padding:22px;font-size:clamp(20px,2.6vw,26px);font-weight:700;box-shadow:0 6px 16px #0000000f}
+.tfb{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tfb button{min-height:70px;border:0;border-radius:999px;box-shadow:0 6px 0 #0002;font-size:24px;font-weight:800;color:#fff}
+.fb{min-height:1.6em;font-weight:700;text-align:center}
+.win{text-align:center;padding:30px;background:var(--card);border-radius:36px;border:5px dashed var(--gold);animation:pop .5s}
+@keyframes pop{0%{transform:scale(.7)}70%{transform:scale(1.06)}100%{transform:scale(1)}}
+.friends{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}.friends img{height:120px;filter:drop-shadow(0 6px 8px #2f5f9e2a);transition:transform .2s}.friends img:hover{transform:translateY(-8px) rotate(-3deg)}
+.win h3{font-size:clamp(28px,4vw,44px);margin:8px 0;color:var(--pink)}
+</style>
+<main id="game" class="hide">
+<div class="game">
+  <div class="bar">
+    <div class="lv"><button id="lv1" class="on">الصفوف الدنيا: ذاكرة الصديقات</button><button id="lv2">الصفوف العليا: صح أم خطأ</button></div>
+    <div class="score" id="score">النقاط: ٠</div>
+  </div>
+  <div id="g1">
+    <p class="hint" style="display:flex;align-items:center;gap:12px"><img src="st/cloud.webp" alt="قدرات مختلفة وإمكانات متميزة" style="height:90px">اقلبي بطاقتين، وابحثي عن الصديقتين المتشابهتين.</p>
+    <div class="mem" id="mem"></div>
+    <p class="cap" id="cap"></p>
+  </div>
+  <div id="g2" class="hide"><div class="tf">
+    <div class="q"><img id="qimg" src="st/think.webp" alt="" style="height:110px;float:left;margin:-6px 0 0 6px"><span id="qt"></span></div>
+    <div class="tfb"><button id="bt" style="background:var(--ok)">صح</button><button id="bf" style="background:var(--no)">خطأ</button></div>
+    <div class="fb" id="fb"></div>
+  </div></div>
+  <div id="win" class="win hide"><img src="st/cheer.webp" alt="" style="height:170px"><h3>أحسنتِ يا سفيرة الدمج!</h3><p id="wtxt"></p><button class="big" id="again">العبي مرة أخرى</button></div>
+<div class="friends"><img src="st/wheel.webp" alt=""><img src="st/braille.webp" alt=""><img src="st/signlang.webp" alt=""><img src="st/dog.webp" alt=""><img src="st/plant.webp" alt=""></div>
+</div>
+</main>
+
+<footer style="text-align:center;padding:18px 14px 26px;font-weight:700;color:var(--mut);font-size:15px">
+  إعداد رائدة نشاط المرحلة الابتدائية: <span style="color:var(--pink)">أ. أفنان الطلحي</span> • الابتدائية الأولى بصخيبرة • ١٤٤٨هـ
+</footer>
+
+<script>
+{
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+let ac;
+function tone(ok){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;(ok?[660,880,1320]:[300,220]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ok?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.09);g.gain.exponentialRampToValueAtTime(.25,t+i*.09+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.09+.25);o.connect(g).connect(ac.destination);o.start(t+i*.09);o.stop(t+i*.09+.3)})}catch(e){}}
+
+/* tabs */
+const views={taboor:document.getElementById('taboor'),game:document.getElementById('game')};
+function route(){const h=location.hash.slice(1)==='game'?'game':'taboor';for(const k in views)views[k].classList.toggle('hide',k!==h);document.getElementById('t1').classList.toggle('on',h==='taboor');document.getElementById('t2').classList.toggle('on',h==='game')}
+addEventListener('hashchange',route);route();
+
+/* deck */
+const deck=document.getElementById('deck'),slides=[...deck.children],dots=document.getElementById('dots');
+dots.innerHTML=slides.map(()=>'<i></i>').join('');
+let cur=0;
+function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides[cur].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});mark()}
+function mark(){[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur))}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){cur=slides.indexOf(e.target);mark()}}),{root:deck,threshold:[.6]});
+slides.forEach(s=>io.observe(s));mark();
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('prev').onclick=()=>go(cur-1);
+addEventListener('keydown',e=>{if(views.taboor.classList.contains('hide'))return;if(e.key==='ArrowLeft')go(cur+1);if(e.key==='ArrowRight')go(cur-1)});
+
+
+/* memory game with stickers */
+const PAIRS=[['wheel','تتنقّل بالكرسي المتحرك وتشارك في كل شيء'],['braille','تقرأ بلمس أصابعها بطريقة برايل'],['signlang','تتحدث مع صديقاتها بلغة الإشارة'],['dog','يرشدها الكلب المرشد في طريقها'],['plant','تزرع الأمل وتصنع المستقبل'],['heartgirl','قلبها يتّسع للجميع']];
+let score=0,first=null,lock=false,found=0;
+const $=id=>document.getElementById(id);
+function setScore(){$('score').textContent='النقاط: '+AR(score)}
+function shuffle(a){return a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1])}
+function draw1(){first=null;lock=false;found=0;$('cap').textContent='';
+ $('mem').innerHTML=shuffle(PAIRS.concat(PAIRS)).map(p=>`<button class="card" data-k="${p[0]}" aria-label="بطاقة"><span class="bk">♥</span><img src="st/${p[0]}.webp" alt=""></button>`).join('')}
+$('mem').onclick=e=>{const c=e.target.closest('.card');if(!c||lock||c.classList.contains('open')||c.classList.contains('done'))return;
+ c.classList.add('open');
+ if(!first){first=c;return}
+ const a=first;first=null;
+ if(a.dataset.k===c.dataset.k){a.classList.replace('open','done');c.classList.replace('open','done');score+=10;found++;setScore();tone(true);
+  $('cap').textContent='صديقتي '+PAIRS.find(p=>p[0]===c.dataset.k)[1]+' 🌷'.replace(' 🌷','');
+  if(found===PAIRS.length)setTimeout(()=>win('وجدتِ كل الصديقات! كلنا مختلفات، وكلنا مميزات.'),900)}
+ else{lock=true;tone(false);setTimeout(()=>{a.classList.remove('open');c.classList.remove('open');lock=false},900)}};
+
+const QS=[
+ ['التسمية الصحيحة هي: الأشخاص ذوو الإعاقة.',1,'نعم، هذه التسمية التي تحفظ كرامتهم.'],
+ ['يُحتفل باليوم العالمي للأشخاص ذوي الإعاقة في ٣ ديسمبر.',1,'صحيح، منذ عام ١٩٩٢م.'],
+ ['نساعد زميلتنا مباشرة دون أن نسألها.',0,'الأفضل أن نسألها أولًا ونحترم اختيارها.'],
+ ['الإعاقة تمنع الإنسان من الإبداع والتميّز.',0,'كثير منهم أبدعوا في العلم والرياضة والفن.'],
+ ['المنحدر في مدخل المدرسة يحقق الوصول الشامل.',1,'صحيح، يسهّل الدخول على الجميع.'],
+ ['لغة الإشارة وسيلة تواصل مع الأشخاص الصمّ.',1,'صحيح، ويمكننا تعلّم كلمات منها.'],
+ ['لا نُشرك زميلتنا ذات الإعاقة في اللعب حتى لا تتعب.',0,'نُشركها ونكيّف اللعبة لتناسبها.'],
+ ['أنشأت المملكة هيئة رعاية الأشخاص ذوي الإعاقة.',1,'صحيح، لتمكينهم في التعليم والعمل.']
+];
+let qi=0,order=[],busy=false,right=0;
+function draw2(){order=shuffle(QS);qi=0;right=0;showQ()}
+function showQ(){busy=false;$('fb').textContent='';$('qt').textContent=AR(qi+1)+' / '+AR(order.length)+' — '+order[qi][0];const m={"التسمية الصحيحة": "sign", "يُحتفل باليوم": "heartgirl", "نساعد زميلتنا": "think", "الإعاقة تمنع": "cheer", "المنحدر": "wheel", "لغة الإشارة": "signlang", "لا نُشرك": "friends", "أنشأت المملكة": "plant"};const k=Object.keys(m).find(x=>order[qi][0].startsWith(x));$('qimg').src='st/'+(k?m[k]:'think')+'.webp'}
+function answer(v){if(busy)return;busy=true;const q=order[qi],ok=v===q[1];
+ if(ok){score+=10;right++;setScore()}tone(ok);
+ $('fb').style.color=ok?'var(--ok)':'var(--no)';$('fb').textContent=(ok?'أحسنتِ! ':'انتبهي: ')+q[2];
+ setTimeout(()=>{qi++;qi<order.length?showQ():win('أجبتِ إجابة صحيحة عن '+AR(right)+' من '+AR(order.length)+' عبارات.')},1800)}
+$('bt').onclick=()=>answer(1);$('bf').onclick=()=>answer(0);
+
+let lvl=1;
+function setLvl(n){lvl=n;$('lv1').classList.toggle('on',n===1);$('lv2').classList.toggle('on',n===2);$('g1').classList.toggle('hide',n!==1);$('g2').classList.toggle('hide',n!==2);$('win').classList.add('hide');n===1?draw1():draw2()}
+function win(t){$('g1').classList.add('hide');$('g2').classList.add('hide');$('wtxt').textContent=t+' مجموع نقاطك: '+AR(score);$('win').classList.remove('hide');tone(true)}
+$('lv1').onclick=()=>setLvl(1);$('lv2').onclick=()=>setLvl(2);
+$('again').onclick=()=>{score=0;setScore();setLvl(lvl)};
+setLvl(1);
+}
+</script>
+</body>
+</html>
