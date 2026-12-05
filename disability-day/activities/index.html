@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تفعيل يوم ذوي الإعاقة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Amiri+Quran&display=swap" rel="stylesheet">
+<style>
+/* VOICE: طفولي مرح، ملوّن ودافئ
+   IDEA: كتاب قصص أطفال: سماء وغيوم ونجوم وبطاقات حلوى
+   PICTURE: الشعار وسط غيوم ونجوم ملونة
+   COLOUR and TYPE: ألوان الشعار: أزرق #2f5f9e، فيروزي #1e9a9e، ذهبي #c9a24f — Baloo Bhaijaan 2
+   LAYOUT: شريط علوي مموج + تبويبان */
+:root{color-scheme:light dark;--bg:light-dark(#eef8f8,#0c2a33);--card:light-dark(#fff,#123b47);--ink:light-dark(#1d3f5e,#eaf6f6);--mut:light-dark(#4f7385,#a9cdd3);--teal:#1e9a9e;--deep:#2f5f9e;--gold:#c9a24f;--pink:#c9a24f;--ok:#1e9a9e;--no:#d26a4f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.6 'Baloo Bhaijaan 2',Tahoma,sans-serif;overflow-x:clip;background-image:radial-gradient(circle at 8% 20%,#c9a24f55 0 10px,transparent 11px),radial-gradient(circle at 92% 30%,#1e9a9e44 0 14px,transparent 15px),radial-gradient(circle at 15% 85%,#2f5f9e33 0 12px,transparent 13px),radial-gradient(circle at 85% 80%,#c9a24f44 0 9px,transparent 10px),radial-gradient(circle at 50% 60%,#1e9a9e33 0 7px,transparent 8px);background-attachment:fixed}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:linear-gradient(120deg,#2f5f9e,#2878a0 50%,#1e9a9e);color:#fff;padding:14px max(4vw,14px) 34px;clip-path:polygon(0 0,100% 0,100% 82%,95% 92%,90% 84%,85% 92%,80% 84%,75% 92%,70% 84%,65% 92%,60% 84%,55% 92%,50% 84%,45% 92%,40% 84%,35% 92%,30% 84%,25% 92%,20% 84%,15% 92%,10% 84%,5% 92%,0 84%);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.top h1{margin:0;font-size:clamp(18px,2.6vw,24px);font-weight:800}
+.top small{display:block;color:#f1dca6;font-size:16px}
+.tabs{display:flex;gap:8px}
+.tabs a{color:#fff;text-decoration:none;padding:10px 20px;border-radius:999px;border:3px solid #fff;font-weight:800;box-shadow:0 4px 0 #0002;min-height:44px;display:flex;align-items:center}
+.tabs a.on{background:var(--gold);color:#fff}
+</style>
+<div style="background:#fff;color:#1d3f5e;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:8px max(4vw,14px);font-size:15px;font-weight:700;border-bottom:3px dashed #c9a24f;align-items:center;line-height:1.4">
+  <span style="display:flex;align-items:center;gap:10px"><img src="../st/moe.webp" alt="وزارة التعليم" style="height:46px"><span>الإدارة العامة للتعليم بمنطقة المدينة المنورة<br><span style="color:#1e9a9e">الابتدائية الأولى بصخيبرة — قسم النشاط الطلابي</span></span></span>
+  <img src="../st/idlogo.webp" alt="شعار اليوم العالمي للأشخاص ذوي الإعاقة 2026 — التقدم نحو المستقبل" style="height:58px">
+</div>
+<header class="top">
+  <h1 style="display:flex;align-items:center;gap:10px"><img src="../st/heartgirl.webp" alt="" style="height:64px;filter:drop-shadow(0 3px 4px #0003)"><span>اليوم العالمي للأشخاص ذوي الإعاقة<small>«التقدّم نحو المستقبل» — ٣ ديسمبر</small></span></h1>
+  
+</header>
+
+<style>
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;min-height:calc(100vh - 150px);display:grid;place-items:center;padding:clamp(20px,4vw,56px) max(5vw,16px)}
+.in{max-width:1100px;width:100%;display:grid;gap:clamp(18px,3vw,40px);grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center}
+.stk{width:100%;max-width:440px;justify-self:center;filter:drop-shadow(0 10px 14px #2f5f9e33);animation:flt 4s ease-in-out infinite}
+@keyframes flt{50%{transform:translateY(-10px) rotate(-1.5deg)}}
+@media(max-width:700px){.stk{max-width:300px}}
+.role{display:inline-block;background:var(--deep);color:#fff;font-weight:800;padding:6px 18px;border-radius:999px;margin-bottom:12px;font-size:clamp(16px,2vw,20px)}
+.in.one{grid-template-columns:1fr;text-align:center;max-width:900px}
+.slide p.quran{font-family:'Amiri Quran','Amiri',serif;font-size:clamp(26px,3.6vw,40px)!important;line-height:2.1;color:var(--deep)}
+.src{color:var(--mut)}
+.slide p{font-size:clamp(17px,2vw,23px)!important}
+.slide h2{font-size:clamp(30px,5vw,54px);line-height:1.15;margin:0 0 12px;font-weight:800;color:var(--deep);text-wrap:balance;text-shadow:3px 3px 0 #c9a24f55}
+:root[data-theme=dark] .slide h2{color:#e6c77d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .slide h2{color:#e6c77d}}
+.slide p,.slide li{font-size:clamp(18px,2.4vw,26px);margin:0 0 10px}
+.slide ul{padding-inline-start:1.1em;margin:0}
+.gold{color:var(--pink);font-weight:800}
+.ans{background:var(--card);border:4px dashed var(--pink);padding:14px 18px;border-radius:24px;box-shadow:0 6px 20px #0001}
+.big{font-size:clamp(20px,2.6vw,28px);padding:14px 30px;border-radius:999px;border:0;background:var(--pink);color:#fff;font-weight:800;min-height:56px;box-shadow:0 6px 0 #a5822f;transition:transform .1s}.big:active{transform:translateY(4px);box-shadow:0 2px 0 #a5822f}
+.nav{display:flex;justify-content:center;align-items:center;gap:14px;padding:6px 0 18px}
+.nav button{width:58px;height:58px;border-radius:50%;border:0;background:var(--gold);color:#fff;font-size:30px;font-weight:800;box-shadow:0 5px 0 #a5822f}
+.dots{display:flex;gap:8px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--mut);opacity:.4}.dots i.on{opacity:1;background:var(--pink);transform:scale(1.4)}
+@media(max-width:700px){.in{grid-template-columns:1fr}.in svg{max-height:240px}}
+</style>
+<style>
+.pick{display:flex;justify-content:center;gap:12px;padding:18px 14px 0;flex-wrap:wrap}
+.pick button{padding:12px 26px;border-radius:999px;border:3px solid var(--deep);background:transparent;color:var(--ink);font:inherit;font-weight:800;font-size:20px;min-height:48px}
+.pick button.on{background:var(--deep);color:#fff}
+.qs li,.steps li{font-size:clamp(17px,2vw,23px);margin-bottom:6px}
+.ans{background:var(--card);border:4px dashed var(--gold);border-radius:24px;padding:14px 18px 14px 14px;padding-inline-start:2.2em;margin-top:12px}
+.ans li{font-size:clamp(16px,1.9vw,21px);margin-bottom:6px;color:var(--ink)}
+.rv,.rvl{margin-top:8px;font-size:20px!important;padding:10px 24px!important;min-height:48px!important}
+.letter{background:var(--card);border-radius:20px;padding:16px 20px;border:3px solid var(--teal)}
+.letter p{font-size:clamp(16px,1.8vw,20px)!important;margin-bottom:6px}
+.blank{color:transparent;border-bottom:2px dotted var(--mut);transition:color .3s}
+.letter.show .blank{color:var(--deep);font-weight:800}
+.lnk{color:#fff;background:#d26a4f;padding:4px 14px;border-radius:999px;text-decoration:none;font-weight:800;white-space:nowrap}
+.bank{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 12px}
+.bank button{font:inherit;font-weight:800;font-size:22px;padding:8px 22px;border-radius:999px;border:0;background:var(--gold);color:#fff;box-shadow:0 4px 0 #a5822f;min-height:48px}
+.bank button.sel{outline:4px solid var(--deep)}.bank button.used{opacity:.35}
+.fill li{font-size:clamp(18px,2.2vw,24px);margin-bottom:10px}
+.fill .slot{display:inline-block;min-width:110px;border-bottom:3px dashed var(--teal);text-align:center;color:var(--deep);font-weight:800;cursor:pointer;padding:0 6px}
+.fill .slot.ok{border-color:var(--ok);color:var(--ok)}
+.note{color:var(--mut);font-size:17px!important}
+.obs{width:100%;border-collapse:collapse;background:var(--card);border-radius:18px;overflow:hidden;font-size:clamp(16px,1.9vw,21px)}
+.obs th{background:var(--deep);color:#fff;padding:10px}.obs td{padding:10px;border-bottom:1px solid #1e9a9e33}
+.obs td:not(:first-child){text-align:center;width:110px}.obs input{width:28px;height:28px;accent-color:var(--teal)}
+</style>
+<div class="pick"><button id="pL" class="on">الصفوف الدنيا</button><button id="pU">الصفوف العليا</button></div>
+<main>
+<div class="deck" id="dL"><section class="slide"><div class="in"><div><span class="role">النشاط الأول • التمهيد (٥ دقائق)</span><h2>معًا أجمل</h2><p>تعرض المعلمة صورة أطفال، منهم طفل على كرسي متحرك، وطفل كفيف، وطفل أصم (الصورة في باركود الدليل)، ثم تسأل:</p><ol class="qs"><li>ماذا ترين في الصورة؟</li><li>هل هم متشابهون؟</li><li>أنتِ تحبين اللعب والتنزه في الحديقة، هل تعتقدين أنهم يحبون هذه الأشياء مثلك؟</li><li>يظهر من الصورة أن الأطفال سعداء، فهل تعرفين لماذا؟</li><li>اقترحي عنوانًا لهذه الصورة.</li></ol><button class="big rv">الإجابات المتوقعة</button><ol class="ans hide"><li>أرى مجموعة من الطلاب (أولاد وبنات) في ساحة المدرسة.</li><li>لا، هم مختلفون في الشكل؛ فيهم كفيف يمسك العصا، ومن يجلس على الكرسي، وطالبان يتحدثان بالإشارة.</li><li>نعم، هم أطفال مثلنا، يحبون ما نحب.</li><li>لأنهم لطفاء ويحب بعضهم بعضًا، ووصلوا جميعًا إلى المكان دون عوائق.</li><li>معًا أجمل (جميع الإجابات مقبولة).</li></ol></div><img class="stk" src="../st/friends.webp" alt=""></div></section><section class="slide"><div class="in"><div><span class="role">النشاط الأول • خلاصة المعلمة</span><h2>من هم الأشخاص ذوو الإعاقة؟</h2><p>كثيرًا ما نشاهد في أسرتنا أو مدرستنا أو حيّنا أشخاصًا عندهم ما يمنعهم من ممارسة نشاطات حياتهم اليومية مثلنا، بسبب مرض أو حادث، أو كانت معهم منذ ولادتهم؛ وهؤلاء نسميهم <span class="gold">الأشخاص ذوي الإعاقة</span>.</p><p>والإعاقات قد تكون عقلية أو جسدية أو تجتمعان معًا، وهم يحبون أن يمارسوا حياتهم كما تحبين، ويشعرون بمحبتكن عندما تلعبن معهم، وتزيد سعادتهم كلما أظهرتن اللطف معهم وحرصتن على مساعدتهم لنيل حقوقهم.</p></div><img class="stk" src="../st/heartgirl.webp" alt=""></div></section><section class="slide"><div class="in"><div><span class="role">النشاط الأول • عمل المجموعات</span><h2>نحو مجتمع شامل</h2><ul class="steps"><li>تُوزَّع الطالبات في <b>٤ مجموعات</b>، لكل مجموعة ورقة صور خاصة بإعاقة واحدة.</li><li>تقرأ الطالبات الجمل المكتوبة بالأسود، وتشرح المعلمة ما صعب منها.</li><li>تلوّن الطالبات الجمل المفرغة بالألوان المناسبة.</li><li>تُثبَّت الأعمال على لوحة فلين بعنوان <span class="gold">«نحو مجتمع شامل»</span> في ركن الفعالية.</li></ul></div><img class="stk" src="../st/plant.webp" alt=""></div></section><section class="slide"><div class="in"><div><span class="role">النشاط الثاني • التمهيد (٥ دقائق)</span><h2>الوصول الشامل: حكاية الصقر شاهين</h2><p>تعرض المعلمة مجسم صقر أو صورته، وتقرأ القصة بصوت معبّر (القصة في باركود الدليل)، ثم تسأل:</p><ol class="qs"><li>كيف كانت حياة الطيور في بداية القصة؟</li><li>ما الذي حدث وأزعج النعامة ريم؟</li><li>ما الحل الذي قدمته الطبيبة حمامة؟</li><li>هل قبلت ريم هذا الحل، ولماذا؟</li><li>ما الحل الذي اقترحه شاهين، وعلامَ يدل؟</li><li>ما الرمز الذي يدل على الشمولية في القصة؟</li></ol><button class="big rv">الإجابات المتوقعة</button><ol class="ans hide"><li>كانت مستقرة؛ ريم تحب اللعب والمشاركة، وصديقها الصقر يحب أن يستمتع الجميع في كل مكان بالواحة.</li><li>انزعجت لأن محطة الحبوب الجديدة تصلها كل الطيور إلا هي، لأنها لا تستطيع الطيران.</li><li>اقترحت أن تُركَّب لها جناحان صناعيان لتطير وتأكل معهم.</li><li>لم تقبل؛ لأنها تحب نفسها كما هي، والحل يركّز على ريم ولا يحل المشكلة.</li><li>اقترح معالجة المشكلة؛ فكتبت ريم طلبًا بمشكلتها وحلها، ووافقت الجهة المسؤولة وحددت موعدًا للتنفيذ.</li><li>الصقر بجناحيه المفرودين: لكل واحد الحق أن يجد مكانه بين الجميع ويشارك.</li></ol></div><img class="stk" src="../st/puzzle.webp" alt=""></div></section><section class="slide"><div class="in"><div><span class="role">النشاط الثاني • الخلاصة والجولة</span><h2>الجميع يصل، والجميع يشارك</h2><p>أدرك الصقر أن من حق جميع الطيور أن تُتاح لها الظروف المناسبة لتعيش بكرامة دون حرمان من حقوقها، فاقترح الحل وسعى لتحقيقه، فزاد وعي الطيور بأهمية <span class="gold">الشمول</span>.</p><p><b>جولة في المدرسة:</b> ترافق المعلمة الطالبات للتعرّف على خدمات المدرسة للوصول الشامل، مثل <b>المنحدر</b> عند المدخل الرئيس، وغيره من التسهيلات.</p></div><img class="stk" src="../st/wheel.webp" alt=""></div></section><section class="slide"><div class="in"><div><span class="role">نشاط مشاركة الأسرة</span><h2>أختار الكلمة المناسبة</h2><p>اضغطي على الكلمة ثم على الفراغ المناسب:</p><div class="bank" id="bank"></div><ol class="fill" id="fill"></ol><p id="fillMsg" class="gold"></p><p class="note">وفي الورقة المنزلية: أسأل أسرتي كيف نجعل مدرستنا أو حديقتنا مكانًا يشارك فيه الجميع، وأرسم معهم فكرة تساعد الأشخاص ذوي الإعاقة (منحدر، مسار أرضي بارز، منبّه ضوئي).</p></div><img class="stk" src="../st/braille.webp" alt=""></div></section><section class="slide"><div class="in one"><div><span class="role">للمعلمة</span><h2>بطاقة الملاحظة</h2><table class="obs"><thead><tr><th>السلوك الملحوظ</th><th>تحقق</th><th>يحتاج إلى دعم</th></tr></thead><tbody><tr><td>تدعو زميلتها للمشاركة في اللعب أو النشاط.</td><td><input type="checkbox" aria-label="تحقق"></td><td><input type="checkbox" aria-label="يحتاج إلى دعم"></td></tr><tr><td>تستمع إلى زميلتها وتمنحها وقتًا للتعبير.</td><td><input type="checkbox" aria-label="تحقق"></td><td><input type="checkbox" aria-label="يحتاج إلى دعم"></td></tr><tr><td>تستخدم طريقة تواصل مناسبة لزميلتها.</td><td><input type="checkbox" aria-label="تحقق"></td><td><input type="checkbox" aria-label="يحتاج إلى دعم"></td></tr><tr><td>تسأل زميلتها قبل تقديم المساعدة وتحترم اختيارها.</td><td><input type="checkbox" aria-label="تحقق"></td><td><input type="checkbox" aria-label="يحتاج إلى دعم"></td></tr><tr><td>تتعاون في إزالة ما يعيق مشاركة زميلتها.</td><td><input type="checkbox" aria-label="تحقق"></td><td><input type="checkbox" aria-label="يحتاج إلى دعم"></td></tr></tbody></table><p class="note">يُراعى تكييف المحتوى والمهام ووسائل العرض لتناسب الطالبات ذوات الإعاقة، ويُسمح بالتعبير بالرسم أو الإشارة.</p></div></div></section></div>
+<div class="deck hide" id="dU"><section class="slide"><div class="in"><div><span class="role">النشاط الأول • التمهيد (٥ دقائق)</span><h2>معًا نضمن حق المشاركة</h2><p>تعرض المعلمة صورة «معًا أجمل» (في باركود الدليل)، ثم تسأل:</p><ol class="qs"><li>ماذا ترين في الصورة؟</li><li>هل هم متشابهون؟</li><li>أنتِ تحبين اللعب والتنزه، هل يحبون ذلك مثلك؟</li><li>الأطفال في الصورة سعداء، فهل تعرفين لماذا؟</li><li>اقترحي عنوانًا للصورة.</li></ol><button class="big rv">الإجابات المتوقعة</button><ol class="ans hide"><li>أرى مجموعة من الطلاب (أولاد وبنات).</li><li>لا، هم مختلفون؛ فيهم كفيف يمسك العصا، ومن يجلس على كرسي متحرك، وطالبان يتحدثان بالإشارة.</li><li>نعم، هم أطفال مثلنا، يحبون ما نحب.</li><li>لأنهم لطفاء ووصلوا جميعًا إلى المكان دون عوائق.</li><li>معًا أجمل (جميع الإجابات مقبولة).</li></ol></div><img class="stk" src="../st/friends.webp" alt=""></div></section><section class="slide"><div class="in"><div><span class="role">النشاط الأول • موقف للمجموعات</span><h2>الموقف: الوصول الشامل</h2><p>بينما تستعدّين مع زميلاتك لنشاط مدرسي، لاحظتنّ أن زميلتكن التي تستخدم <b>كرسيًا متحركًا</b> تواجه عائقًا يمنعها من دخول قاعة النشاط والتجوّل داخلها.</p><ol class="qs"><li>كيف يؤثر هذا العائق في حق زميلتكن في الوصول الشامل والمشاركة؟</li><li>ما التعديل الذي تقترحنه لتشارك باستقلالية؟</li><li>مع من تتواصلن في المدرسة لتنفيذ الحل؟</li></ol><button class="big rv">الإجابات المتوقعة</button><ol class="ans hide"><li>لا تستطيع استخدام الدرج، ومن حقها منحدر بجوار الدرج يوصلها للقاعة دون أن تحتاج أحدًا يحملها.</li><li>وضع منحدر بجوار الدرج، وتخصيص ممر داخل القاعة خالٍ من الحواجز.</li><li>نتواصل مع الموجهة الطلابية لتنقل رسالتنا إلى إدارة المدرسة.</li></ol></div><img class="stk" src="../st/wheel.webp" alt=""></div></section><section class="slide"><div class="in"><div><span class="role">النشاط الأول • نموذج الخطاب</span><h2>رسالة فريق الوصول الشامل</h2><div class="letter"><p><b>السادة المكرمون/ إدارة المدرسة</b> وفقكم الله</p><p>السلام عليكم ورحمة الله وبركاته، بمناسبة قرب الاحتفال باليوم العالمي للأشخاص ذوي الإعاقة، وحيث إن الاستعدادات تقام في القاعة المخصصة للمعرض، وتحقيقًا لمبدأ الوصول الشامل للجميع، نأمل التوجيه بعمل التحسينات الآتية:</p><p>- العائق الذي لاحظناه هو: <span class="blank">عدم وجود منحدر بجانب الدرج، وعدم تخصيص ممر خالٍ من الحواجز داخل القاعة.</span></p><p>- نقترح: <span class="blank">وضع منحدر بجانب الدرج، وتخصيص ممر يخلو من الحواجز.</span></p><p>ختامًا نشكر لكم العناية والاهتمام. <b>فريق عمل الوصول الشامل</b></p></div><button class="big rvl">أظهري الإجابة المقترحة</button></div><img class="stk" src="../st/sign.webp" alt=""></div></section><section class="slide"><div class="in"><div><span class="role">النشاط الأول • ختام المعلمة</span><h2>نظام حقوق الأشخاص ذوي الإعاقة</h2><p>لذوي الإعاقة حقوق يجب علينا تأديتها، ومنها <span class="gold">حق الوصول الشامل</span>: أن نمكّنهم من الوصول إلى أي مكان نصل إليه، وفق قدراتهم.</p><p>ويؤكد النظام المطبَّق في المملكة على مبادئ، منها:</p><ul class="steps"><li>عدم التمييز على أساس الإعاقة، وتكافؤ الفرص.</li><li>توفير متطلبات إمكانية الوصول والترتيبات التيسيرية.</li><li>تمكينهم من المشاركة في إدارة قضاياهم.</li><li>اعتماد طرق بديلة للتواصل معهم: اللفظي أو المكتوب أو لغة الإشارة.</li></ul></div><img class="stk" src="../st/heartgirl.webp" alt=""></div></section><section class="slide"><div class="in"><div><span class="role">النشاط الثاني • التمهيد (٥ دقائق)</span><h2>نتعاون لنكتشف العالم معًا</h2><p>تعرض المعلمة مقطع الفيديو: <a class="lnk" href="https://youtu.be/pkF54NzE-Ms" target="_blank" rel="noopener">مشاهدة المقطع ▶</a> ثم تسأل:</p><ol class="qs"><li>ما الرسالة التي يحملها الفيديو؟</li><li>ما المبادرة التي نستطيع تنفيذها دون تعب كما وضّح الفيديو؟</li><li>«الطريق اللي تشوفه غيرك ما يشوفه» ما المقصود بها؟ وما الذي يجب على المسلم إذا رأى أذى في الطريق؟</li></ol><button class="big rv">الإجابات المتوقعة</button><ol class="ans hide"><li>دعوة للإيجابية مع الأشخاص ذوي الإعاقة، ومراعاة حقوقهم، وتيسير وصولهم، واحترام حقهم في المواقف والأمن في الطريق.</li><li>مبادرة إماطة الأذى عن الطريق: في المدرسة والمنزل والمسجد والشارع والسوق وحديقة الحي.</li><li>أهمية سلامة الطريق وخلوّه من العوائق التي قد يقع فيها الكفيف أو الصغير أو الكبير، و«تميط الأذى عن الطريق صدقة» (متفق عليه).</li></ol></div><img class="stk" src="../st/plant.webp" alt=""></div></section><section class="slide"><div class="in"><div><span class="role">النشاط الثاني • خلاصة المعلمة</span><h2>ديننا سبق العالم</h2><p>ديننا الإسلامي الحنيف سبق العالم في الاهتمام بالأشخاص ذوي الإعاقة ومنحهم حقوقهم دون تفريق، وقصة <span class="gold">عبدالله بن أم مكتوم</span> رضي الله عنه تدل على ذلك؛ فهو كفيف، ولم يُحرم من حق السؤال والتعلم في مجلس رسول الله ﷺ.</p></div><img class="stk" src="../st/think.webp" alt=""></div></section><section class="slide"><div class="in"><div><span class="role">النشاط الثاني • موقف للمجموعات</span><h2>نكتشف الحديقة معًا</h2><p>ذهبت <b>هند</b> مع صديقتها الكفيفة <b>سلمى</b> إلى حديقة الحي، وسألتها: «ما اللعبة التي تحبين أن نلعبها؟ وكيف أساعدك؟». اختارت سلمى لعبة البحث عن الأصوات، فاتفقتا على مساحة آمنة بعيدة عن الدراجات. وصفت هند الطريق، وعرضت على سلمى أن تمسك بذراعها إن أرادت. تبادلتا الأدوار في تحديد أصوات العصافير وحفيف الشجر ومواء القطط، ثم جلستا قرب شجرة مليئة بالزهور تستمتعان برائحتها. قالت سلمى مبتسمة: أحببت اللعب معك، واكتشفت جمال الحديقة بطريقتي.</p><ol class="qs"><li>كيف احترمت هند رغبة سلمى عند اختيار اللعبة وتقديم المساعدة؟</li><li>ماذا فعلت الصديقتان ليكون اللعب آمنًا وممتعًا؟</li><li>كيف استمتعت سلمى بجمال الحديقة؟</li><li>اقترحي لعبة أخرى تشارك فيها الصديقتان، ووضّحي كيف تجعلانها مناسبة لهما.</li></ol><button class="big rv">الإجابات المتوقعة</button><ol class="ans hide"><li>شاورتها في اللعبة، وعرضت عليها أن تمسك بذراعها إن أرادت.</li><li>وصفت لها الطريق وحدوده وما يحتويه، واختارتا مساحة آمنة.</li><li>تحدثتا ولعبتا معًا، وسمعت أصوات الطيور وحفيف الشجر ومواء القطط.</li><li>تُقبل مقترحات الطالبات، ومنها لعبة «سلة اللمس المشتركة».</li></ol></div><img class="stk" src="../st/dog.webp" alt=""></div></section><section class="slide"><div class="in"><div><span class="role">النشاط الثاني • لعبة</span><h2>سلة اللمس المشتركة</h2><p><b>الأدوات:</b> سلة قماشية أو صندوق، وأشياء آمنة: كرة صغيرة، ملعقة، إسفنجة، مشط، مكعب، قطعة قماش.</p><ul class="steps"><li>تجلس الطالبتان معًا، وتضع المعلمة الأشياء في الكيس دون عرضها.</li><li>تلمس الأولى شيئًا دون إخراجه، وتصفه بثلاث صفات (ناعم، خفيف، يمكن ضغطه).</li><li>تسأل زميلتها سؤالًا مساعدًا (هل نستخدمه للتنظيف؟) ثم تقترح اسمه.</li><li>تُخرجانه وتتحققان، ثم تتبادلان الأدوار.</li><li>نقطة لكل شيء مكتشف، والهدف ٥ أشياء بالتعاون.</li></ul><p class="gold">لكل طالبة دور مهم؛ ننجح عندما نصف بوضوح، ونستمع، ونسأل، ونتعاون.</p></div><img class="stk" src="../st/cheer.webp" alt=""></div></section><section class="slide"><div class="in"><div><span class="role">النشاط الثاني • ختام المعلمة</span><h2>المملكة ولغة برايل</h2><p>قدّمت المملكة جهودًا متفردة في خدمة لغة برايل ودعم ذوي الإعاقة البصرية، بالتعليم والتقنية والخدمات الاجتماعية، ومن أهم مبادراتها <span class="gold">طباعة المصحف الشريف بلغة برايل</span> في مطابع خادم الحرمين الشريفين، مما يتيح للمكفوفين قراءة القرآن بسهولة، ويجعل المملكة من الدول الرائدة في ذلك.</p></div><img class="stk" src="../st/braille.webp" alt=""></div></section><section class="slide"><div class="in one"><div><span class="role">للمعلمة</span><h2>بطاقة الملاحظة</h2><table class="obs"><thead><tr><th>السلوك الملحوظ</th><th>تحقق</th><th>يحتاج إلى دعم</th></tr></thead><tbody><tr><td>تدعو زميلتها للمشاركة في اللعب أو النشاط.</td><td><input type="checkbox" aria-label="تحقق"></td><td><input type="checkbox" aria-label="يحتاج إلى دعم"></td></tr><tr><td>تستمع إلى زميلتها وتمنحها وقتًا للتعبير.</td><td><input type="checkbox" aria-label="تحقق"></td><td><input type="checkbox" aria-label="يحتاج إلى دعم"></td></tr><tr><td>تستخدم طريقة تواصل مناسبة لزميلتها.</td><td><input type="checkbox" aria-label="تحقق"></td><td><input type="checkbox" aria-label="يحتاج إلى دعم"></td></tr><tr><td>تسأل زميلتها قبل تقديم المساعدة وتحترم اختيارها.</td><td><input type="checkbox" aria-label="تحقق"></td><td><input type="checkbox" aria-label="يحتاج إلى دعم"></td></tr><tr><td>تتعاون في إزالة ما يعيق مشاركة زميلتها.</td><td><input type="checkbox" aria-label="تحقق"></td><td><input type="checkbox" aria-label="يحتاج إلى دعم"></td></tr></tbody></table><p class="note">يُراعى تكييف المحتوى والمهام ووسائل العرض لتناسب الطالبات ذوات الإعاقة، ويُسمح بالتعبير بالرسم أو الإشارة.</p></div></div></section></div>
+<div class="nav"><button id="next" aria-label="التالي">‹</button><div class="dots" id="dots"></div><button id="prev" aria-label="السابق">›</button></div>
+</main>
+<footer style="text-align:center;padding:18px 14px 26px;font-weight:700;color:var(--mut);font-size:15px">
+  إعداد رائدة نشاط المرحلة الابتدائية: <span style="color:var(--pink)">أ. أفنان الطلحي</span> • الابتدائية الأولى بصخيبرة • ١٤٤٨هـ
+</footer>
+<script>
+{
+let deck=document.getElementById('dL'),cur=0;
+const dots=document.getElementById('dots');
+function slides(){return [...deck.children]}
+function mark(){dots.innerHTML=slides().map((_,i)=>'<i class="'+(i===cur?'on':'')+'"></i>').join('')}
+function go(i){const s=slides();cur=Math.max(0,Math.min(s.length-1,i));s[cur].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});mark()}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6&&deck.contains(e.target)){cur=slides().indexOf(e.target);mark()}}),{threshold:[.6]});
+document.querySelectorAll('.slide').forEach(s=>io.observe(s));
+function pick(w){document.getElementById('dL').classList.toggle('hide',w!=='L');document.getElementById('dU').classList.toggle('hide',w!=='U');document.getElementById('pL').classList.toggle('on',w==='L');document.getElementById('pU').classList.toggle('on',w==='U');deck=document.getElementById('d'+w);cur=0;deck.scrollLeft=0;mark()}
+document.getElementById('pL').onclick=()=>pick('L');document.getElementById('pU').onclick=()=>pick('U');
+document.getElementById('next').onclick=()=>go(cur+1);document.getElementById('prev').onclick=()=>go(cur-1);
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(cur+1);if(e.key==='ArrowRight')go(cur-1)});
+document.querySelectorAll('.rv').forEach(b=>b.onclick=()=>{const a=b.nextElementSibling;a.classList.toggle('hide');b.textContent=a.classList.contains('hide')?'الإجابات المتوقعة':'إخفاء الإجابات'});
+document.querySelectorAll('.rvl').forEach(b=>b.onclick=()=>b.previousElementSibling.classList.toggle('show'));
+/* fill blanks */
+const S=[['لكل إنسان ','حقوق',' يجب أن نحافظ عليها.'],['أتعامل مع الجميع بلطف و','احترام','.'],['من حق كل إنسان الحصول على ','تعليم',' يناسب احتياجاته.']];
+const W=['تعليم','وصول','احترام','حقوق'];let sel=null,done=0;
+document.getElementById('bank').innerHTML=W.map(w=>'<button>'+w+'</button>').join('');
+document.getElementById('fill').innerHTML=S.map((s,i)=>'<li>'+s[0]+'<span class="slot" data-i="'+i+'">؟</span>'+s[2]+'</li>').join('');
+document.getElementById('bank').onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('used'))return;document.querySelectorAll('#bank button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b};
+document.getElementById('fill').onclick=e=>{const sl=e.target.closest('.slot');if(!sl||!sel||sl.classList.contains('ok'))return;const w=sel.textContent;
+ if(S[sl.dataset.i][1]===w){sl.textContent=w;sl.classList.add('ok');sel.classList.add('used');sel.classList.remove('sel');sel=null;if(++done===S.length)document.getElementById('fillMsg').textContent='أحسنتِ! أكملتِ الجمل كلها 🌷'}
+ else{sl.animate([{transform:'translateX(6px)'},{transform:'translateX(-6px)'},{transform:'none'}],{duration:300})}};
+mark();
+}
+</script>
+</body></html>
