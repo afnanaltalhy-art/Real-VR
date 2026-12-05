@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>يوم ذوي الإعاقة</title>
+<title>إذاعة يوم ذوي الإعاقة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Amiri+Quran&display=swap" rel="stylesheet">
 <style>
@@ -38,7 +38,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 </div>
 <header class="top">
   <h1 style="display:flex;align-items:center;gap:10px"><img src="st/heartgirl.webp" alt="" style="height:64px;filter:drop-shadow(0 3px 4px #0003)"><span>اليوم العالمي للأشخاص ذوي الإعاقة<small>«التقدّم نحو المستقبل» — ٣ ديسمبر</small></span></h1>
-  <nav class="tabs"><a href="#taboor" id="t1">الطابور</a><a href="#game" id="t2">اللعبة</a></nav>
+  
 </header>
 
 <style>
@@ -223,7 +223,7 @@ function tone(ok){try{ac=ac||new (window.AudioContext||window.webkitAudioContext
 
 /* tabs */
 const views={taboor:document.getElementById('taboor'),game:document.getElementById('game')};
-function route(){const h=location.hash.slice(1)==='game'?'game':'taboor';for(const k in views)views[k].classList.toggle('hide',k!==h);document.getElementById('t1').classList.toggle('on',h==='taboor');document.getElementById('t2').classList.toggle('on',h==='game')}
+function route(){const h='taboor';for(const k in views)views[k].classList.toggle('hide',k!==h);}
 addEventListener('hashchange',route);route();
 
 /* deck */
