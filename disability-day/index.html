@@ -178,6 +178,12 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .win{text-align:center;padding:30px;background:var(--card);border-radius:36px;border:5px dashed var(--gold);animation:pop .5s}
 @keyframes pop{0%{transform:scale(.7)}70%{transform:scale(1.06)}100%{transform:scale(1)}}
 .friends{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}.friends img{height:120px;filter:drop-shadow(0 6px 8px #2f5f9e2a);transition:transform .2s}.friends img:hover{transform:translateY(-8px) rotate(-3deg)}
+.cert-form{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:14px 0}
+.cert-form label{width:100%;font-weight:800;font-size:20px}
+.cert-form input{font:inherit;font-size:20px;padding:12px 18px;border-radius:999px;border:3px solid var(--teal);min-width:240px;text-align:center;background:var(--card);color:var(--ink)}
+#cv{width:100%;max-width:900px;height:auto;border-radius:18px;box-shadow:0 10px 30px #0002;margin-top:10px}
+.cert-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:14px}
+a.big{text-decoration:none;display:inline-flex;align-items:center}
 .win h3{font-size:clamp(28px,4vw,44px);margin:8px 0;color:var(--pink)}
 </style>
 <main id="game" class="hide">
@@ -196,7 +202,11 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     <div class="tfb"><button id="bt" style="background:var(--ok)">صح</button><button id="bf" style="background:var(--no)">خطأ</button></div>
     <div class="fb" id="fb"></div>
   </div></div>
-  <div id="win" class="win hide"><img src="st/cheer.webp" alt="" style="height:170px"><h3>أحسنتِ يا سفيرة الدمج!</h3><p id="wtxt"></p><button class="big" id="again">العبي مرة أخرى</button></div>
+  <div id="win" class="win hide"><img src="st/cheer.webp" alt="" style="height:170px"><h3>أحسنتِ يا سفيرة الدمج!</h3><p id="wtxt"></p>
+    <div class="cert-form"><label for="nm">اكتبي اسمك لتحصلي على شهادة الإتمام:</label><input id="nm" maxlength="40" placeholder="اسم الطالبة" autocomplete="off"><button class="big" id="mk">شهادتي 🏅</button></div>
+    <div id="certBox" class="hide"><canvas id="cv" width="1600" height="1130"></canvas><div class="cert-btns"><a class="big" id="dl" download="شهادة-إتمام.png" href="#">تحميل الشهادة</a><button class="big" id="again">العبي مرة أخرى</button></div></div>
+    <button class="big" id="again0" style="margin-top:12px;background:var(--deep);box-shadow:0 6px 0 #1f4373">العبي مرة أخرى</button>
+  </div>
 <div class="friends"><img src="st/wheel.webp" alt=""><img src="st/braille.webp" alt=""><img src="st/signlang.webp" alt=""><img src="st/dog.webp" alt=""><img src="st/plant.webp" alt=""></div>
 </div>
 </main>
@@ -267,10 +277,45 @@ $('bt').onclick=()=>answer(1);$('bf').onclick=()=>answer(0);
 
 let lvl=1;
 function setLvl(n){lvl=n;$('lv1').classList.toggle('on',n===1);$('lv2').classList.toggle('on',n===2);$('g1').classList.toggle('hide',n!==1);$('g2').classList.toggle('hide',n!==2);$('win').classList.add('hide');n===1?draw1():draw2()}
-function win(t){$('g1').classList.add('hide');$('g2').classList.add('hide');$('wtxt').textContent=t+' مجموع نقاطك: '+AR(score);$('win').classList.remove('hide');tone(true)}
+function win(t){lastGame=lvl===1?'ذاكرة الصديقات':'صح أم خطأ';$('certBox').classList.add('hide');$('nm').value='';$('g1').classList.add('hide');$('g2').classList.add('hide');$('wtxt').textContent=t+' مجموع نقاطك: '+AR(score);$('win').classList.remove('hide');tone(true)}
 $('lv1').onclick=()=>setLvl(1);$('lv2').onclick=()=>setLvl(2);
 $('again').onclick=()=>{score=0;setScore();setLvl(lvl)};
 setLvl(1);
+
+/* certificate */
+let lastGame='';
+const imgs={};['moe','idlogo','cheer','heartgirl','friends'].forEach(n=>{const i=new Image();i.src='st/'+n+'.webp';imgs[n]=i});
+function fit(im,w,h){const r=Math.min(w/im.naturalWidth,h/im.naturalHeight);return [im.naturalWidth*r,im.naturalHeight*r]}
+async function drawCert(name){
+ try{await document.fonts.ready}catch(e){}
+ await Promise.all(Object.values(imgs).map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})));
+ const c=$('cv'),x=c.getContext('2d'),W=c.width,H=c.height;
+ x.direction='rtl';x.textAlign='center';
+ const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#eef8f8');g.addColorStop(1,'#fff');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.strokeStyle='#2f5f9e';x.lineWidth=18;x.strokeRect(30,30,W-60,H-60);
+ x.strokeStyle='#c9a24f';x.lineWidth=5;x.setLineDash([18,12]);x.strokeRect(62,62,W-124,H-124);x.setLineDash([]);
+ const im=(n,cx,cy,w,h)=>{const i=imgs[n];if(!i.naturalWidth)return;const [a,b]=fit(i,w,h);x.drawImage(i,cx-a/2,cy-b/2,a,b)};
+ im('idlogo',290,180,380,200);im('moe',W-300,175,300,150);
+ const F="'Baloo Bhaijaan 2',Tahoma,sans-serif";
+ x.fillStyle='#1d3f5e';x.font='800 34px '+F;x.fillText('الإدارة العامة للتعليم بمنطقة المدينة المنورة — الابتدائية الأولى بصخيبرة',W/2,300);
+ x.fillStyle='#2f5f9e';x.font='800 110px '+F;x.fillText('شهادة إتمام',W/2,430);
+ x.fillStyle='#1d3f5e';x.font='700 44px '+F;x.fillText('يسرّنا منح الطالبة المتميزة',W/2,515);
+ x.fillStyle='#c9a24f';x.font='800 92px '+F;x.fillText(name,W/2,630);
+ x.fillStyle='#1d3f5e';x.font='700 40px '+F;
+ x.fillText('هذه الشهادة لإتمامها لعبة «'+lastGame+'» بنجاح',W/2,715);
+ x.fillText('ضمن فعاليات اليوم العالمي للأشخاص ذوي الإعاقة ١٤٤٨هـ',W/2,775);
+ x.fillStyle='#1e9a9e';x.font='800 40px '+F;x.fillText('«التقدّم نحو المستقبل» • بالعزيمة نرتقي، وبالإرادة نتجاوز الحدود',W/2,855);
+ im('cheer',190,950,220,250);im('heartgirl',W-190,950,210,250);
+ x.fillStyle='#1d3f5e';x.font='700 32px '+F;
+ x.fillText('رائدة نشاط المرحلة الابتدائية',W/2-250,965);x.fillText('قائدة المدرسة',W/2+250,965);
+ x.font='800 36px '+F;x.fillStyle='#2f5f9e';
+ x.fillText('أ. أفنان الطلحي',W/2-250,1015);x.fillText('أ. مها الجهني',W/2+250,1015);
+ try{$('dl').href=c.toDataURL('image/png');$('dl').download='شهادة-إتمام-'+name+'.png'}catch(e){}
+ $('certBox').classList.remove('hide');tone(true);
+}
+$('mk').onclick=()=>{const n=$('nm').value.trim();if(!n){$('nm').focus();$('nm').placeholder='اكتبي اسمك هنا أولًا';return}drawCert(n)};
+$('nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('mk').click()});
+$('again0').onclick=()=>$('again').click();
 }
 </script>
 </body>
