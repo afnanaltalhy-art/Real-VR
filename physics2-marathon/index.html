@@ -87,7 +87,7 @@ button{font:inherit;cursor:pointer}
   <div class="card">
     <div class="intro"><img src="runner.png" alt="العدّاءة"><div>
     <h1>ماراثون الفيزياء ٢</h1>
-    <p class="story"><b>تبغين تركضين؟</b> عندنا اليوم سباق ماراثون، وبطلتنا لابسة جزمتها البيضاء وجاهزة! كل شوي تطلع لها بوابة فوقها سؤال، وتحتها ثلاث إجابات… انقليها للمسار اللي فيه الإجابة الصحيحة وخليها تعدّي بكل ثقة. معك <b>٣ قلوب</b>، وجمّعي <b>النجوم الذهبية</b> على الطريق، وإذا وصلتِ خط النهاية تستلمين <b>شهادتك باسمك</b>!</p>
+    <p class="story"><b>تبغين تركضين؟</b> عندنا اليوم سباق ماراثون، وبطلتنا لابسة جزمتها البيضاء وجاهزة! كل شوي تطلع لها بوابة فوقها سؤال، وتحتها ثلاث إجابات… انقليها للمسار اللي فيه الإجابة الصحيحة وخليها تعدّي بكل ثقة. وحتى لو أخطأتِ ما يوقف السباق، تكملين للنهاية وتعرفين الإجابة الصحيحة. جمّعي <b>النجوم الذهبية</b> على الطريق، وإذا وصلتِ خط النهاية تستلمين <b>شهادتك باسمك</b>!</p>
     </div></div>
     <label class="nm">اكتبي اسمك للشهادة<input id="sname" maxlength="40" placeholder="اسم الطالبة" autocomplete="off"></label>
     <div class="chs" id="chs"></div>
@@ -95,7 +95,7 @@ button{font:inherit;cursor:pointer}
       <button class="seg" data-s="6.5">بطيء</button><button class="seg" data-s="9" aria-pressed="true">عادي</button><button class="seg" data-s="12.5">سريع</button>
     </div>
     <button class="go" id="goBtn">ابدئي السباق</button>
-    <p class="how">التحكم: الأسهم ← → أو السحب على الشاشة أو أزرار الأسفل. لكل طالبة ٣ قلوب، والنجوم الذهبية نقاط إضافية.</p>
+    <p class="how">التحكم: الأسهم ← → أو السحب على الشاشة أو أزرار الأسفل. السباق يكمل حتى مع الخطأ، والنجوم الذهبية نقاط إضافية.</p>
     <div class="sign">تصميم وإعداد: د. أفنان الطلحي — صُمّم بحب ♥</div>
   </div>
 </div>
@@ -252,8 +252,8 @@ function deco(side){const g=new THREE.Group(),k=Math.random();
 let Q=[],qi=0,score=0,hearts=3,good=0,wrongs=[],speed=9,lane=1,px=0,playing=false,gate=null,wait=0,finish=null,traveled=0,decoAcc=0,coinAcc=0,stepAcc=0,jump=0,hit=0;
 const decos=[],coins=[],conf=[],olds=[];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const heartSVG=on=>`<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.3-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.7-8 11-8 11z" fill="${on?'#ff4d6d':'#e2d8c5'}"/></svg>`;
-function hud(){$('score').textContent=AR(score)+' نقطة';$('hearts').innerHTML=[0,1,2].map(i=>heartSVG(i<hearts)).join('');
+
+function hud(){$('score').textContent=AR(score)+' نقطة';$('hearts').innerHTML=`<span style="color:#14a3a0">✔ ${AR(good)}</span>&nbsp;&nbsp;<span style="color:#e8435f">✘ ${AR(qi-good)}</span>`;
  $('progI').style.width=(qi/Q.length*100)+'%'}
 
 function makeGate(item){
@@ -284,7 +284,6 @@ function judge(){const u=gate.userData,chosen=u.opts[lane],ok=chosen===0;
  if(ok){good++;score+=100;SFX.right();burst(40,1.4);jump=1;toast('أحسنتِ! +١٠٠','#14a3a0')}
  else{hearts--;SFX.wrong();hit=1;wrongs.push(u.item);toast(`الإجابة الصحيحة<small>${u.item.a[0]}</small>`,'#e8435f')}
  qi++;hud();
- if(hearts<=0){setTimeout(()=>over(false),900);playing=false;return}
  wait=1.4}
 
 function start(){audio();
@@ -297,14 +296,14 @@ function start(){audio();
  $('start').hidden=true;$('end').hidden=true;$('hud').hidden=false;$('ctrl').hidden=false;$('mute').hidden=false;
  hud();wait=.6;playing=true}
 function hijri(){try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(new Date())}catch(e){return ''}}
-function certificate(st){const W=1600,H=1130,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+function certificate(st,noImg){const W=1600,H=1130,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
  const name=($('sname').value||'').trim()||'البطلة';
  g.fillStyle='#fffaf0';g.fillRect(0,0,W,H);
  const gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#8b6cf0');gr.addColorStop(.5,'#14a3a0');gr.addColorStop(1,'#ff6b8b');
  g.strokeStyle=gr;g.lineWidth=28;g.strokeRect(30,30,W-60,H-60);g.strokeStyle='#e9dfc8';g.lineWidth=4;g.strokeRect(66,66,W-132,H-132);
  // شريط الشطرنج (خط النهاية)
  for(let i=0;i<46;i++)for(let j=0;j<2;j++){g.fillStyle=(i+j)%2?'#2a2140':'#fff';g.fillRect(90+i*31.5,92+j*18,31.5,18)}
- const ih=760,iw=ih*458/700;try{g.drawImage(RIMG,110,H-ih-90,iw,ih)}catch(e){}
+ const ih=760,iw=ih*458/700;if(!noImg)try{g.drawImage(RIMG,110,H-ih-90,iw,ih)}catch(e){}
  const cx=(110+iw+W-90)/2+20;g.direction='rtl';g.textAlign='center';g.fillStyle='#2a2140';
  g.font='800 50px Almarai';g.fillStyle='#14a3a0';g.fillText('ماراثون الفيزياء ٢',cx,215);
  g.font='800 112px Almarai';g.fillStyle='#8b6cf0';g.fillText('شهادة إنجاز',cx,345);
@@ -317,9 +316,9 @@ function certificate(st){const W=1600,H=1130,c=document.createElement('canvas');
  g.font='800 90px Almarai';for(let i=0;i<3;i++){g.fillStyle=i<st?'#f5b301':'#e2d8c5';g.fillText('★',cx-110+i*110,860)}
  g.font='700 36px Almarai';g.fillStyle='#6b5c86';g.fillText('بطلة الفيزياء — استمرّي في التألق!',cx,945);
  const d=hijri();if(d){g.font='400 30px Almarai';g.fillText(d,cx,1005)}
- return c.toDataURL('image/png')}
+ try{return c.toDataURL('image/png')}catch(e){return noImg?'':certificate(st,true)}}
 function over(win){playing=false;$('qbar').style.display='none';$('ctrl').hidden=true;
- const pct=good/Q.length,st=win?(pct>=.9?3:pct>=.6?2:1):0;if(win){SFX.cheer();burst(120,2)}
+ const pct=good/Q.length,st=pct>=.9?3:pct>=.6?2:1;if(win){SFX.cheer();burst(120,2)}
  $('endCard').innerHTML=`<h2>${win?'اكتمل المستوى!':'انتهت القلوب'}</h2>
  <div class="stars">${[0,1,2].map(i=>`<span class="${i<st?'':'off'}">★</span>`).join('')}</div>
  <div class="big">${AR(score)}</div><p>نقطة — ${AR(good)} إجابات صحيحة من ${AR(Q.length)}</p>
