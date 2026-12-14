@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>رحلة المستكشف — مراجعة الوحدة الثالثة</title>
+<style>
+@font-face{font-family:Almarai;src:url("Almarai-Bold.ttf");font-weight:700}
+:root{--sand:#f6ecd6;--ink:#1f2a33;--teal:#0f766e;--teal2:#14b8a6;--sun:#f59e0b;--red:#dc2626;--green:#16a34a;--card:#fffaf0}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:Almarai,system-ui,sans-serif;font-weight:700;color:var(--ink);
+ background:radial-gradient(circle at 15% 10%,#fde68a 0,transparent 35%),linear-gradient(180deg,#bfe9f0 0%,#e9f7f3 45%,var(--sand) 100%);
+ min-height:100vh;padding:max(12px,env(safe-area-inset-top)) 14px 90px}
+.wrap{max-width:760px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.moe{font-size:13px;line-height:1.5;color:#334}
+.teacher{background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;box-shadow:0 2px 0 #0001}
+h1{font-size:clamp(22px,5vw,32px);margin:14px 0 4px;text-align:center;color:var(--teal)}
+.sub{text-align:center;margin:0 0 14px;color:#445;font-size:15px}
+.card{background:var(--card);border-radius:22px;padding:20px;box-shadow:0 6px 0 #0f766e22,0 10px 30px #0001;border:2px solid #0f766e22}
+.btn{font:700 17px Almarai,sans-serif;border:0;border-radius:16px;padding:14px 18px;cursor:pointer;background:var(--teal);color:#fff;box-shadow:0 4px 0 #0b4f49;transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0b4f49}
+.btn.alt{background:#fff;color:var(--teal);box-shadow:0 4px 0 #0f766e55;border:2px solid var(--teal)}
+.btn.sun{background:var(--sun);box-shadow:0 4px 0 #b45309}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}}
+.modes .btn{width:100%;font-size:18px;padding:18px}
+.teams{display:flex;gap:10px;justify-content:center;margin:12px 0}
+.team{flex:1;max-width:220px;background:#fff;border-radius:16px;padding:10px;text-align:center;border:3px solid transparent}
+.team.on{border-color:var(--sun);background:#fff7e0}
+.team b{display:block;font-size:26px;color:var(--teal)}
+.bar{height:12px;background:#fff;border-radius:99px;overflow:hidden;margin:10px 0 14px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal2),var(--sun));width:0;transition:width .4s}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:#556}
+.stage{display:inline-block;background:var(--teal);color:#fff;border-radius:99px;padding:4px 12px;font-size:13px}
+.q{font-size:clamp(19px,4.4vw,24px);line-height:1.7;margin:14px 0 16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.opt{font:700 17px/1.5 Almarai,sans-serif;text-align:right;background:#fff;border:2px solid #cfe7e3;border-radius:16px;padding:12px 14px;cursor:pointer;display:flex;gap:10px;align-items:center;color:var(--ink)}
+.opt .l{flex:none;width:34px;height:34px;border-radius:50%;background:#e6f4f1;display:grid;place-items:center;color:var(--teal)}
+.opt:hover:not(:disabled){border-color:var(--teal2)}
+.opt.good{background:#dcfce7;border-color:var(--green)}
+.opt.good .l{background:var(--green);color:#fff}
+.opt.bad{background:#fee2e2;border-color:var(--red)}
+.opt.bad .l{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tf .opt{justify-content:center;font-size:22px;padding:18px}
+.fb{margin-top:14px;border-radius:16px;padding:12px 14px;font-size:16px;line-height:1.7;display:none}
+.fb.show{display:block}
+.fb.g{background:#dcfce7;color:#14532d}
+.fb.r{background:#fee2e2;color:#7f1d1d}
+.next{margin-top:14px;width:100%;display:none}
+.next.show{display:block}
+.center{text-align:center}
+.big{font-size:56px;margin:6px 0}
+.stars{font-size:38px;letter-spacing:6px;color:var(--sun)}
+.rev{margin-top:14px;text-align:right}
+.rev div{background:#fff;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:15px;line-height:1.7;border-right:5px solid var(--red)}
+.rev small{color:var(--green)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.order{position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:9}
+.order button{font:700 12px Almarai,sans-serif;background:#ffffffcc;border:1px solid #0f766e44;color:var(--teal);border-radius:99px;padding:6px 12px;cursor:pointer}
+.order a{display:block;margin-top:6px;background:#fff;border-radius:12px;padding:8px 12px;color:var(--ink);text-decoration:none;font-size:13px;box-shadow:0 4px 14px #0002}
+[hidden]{display:none!important}
+.pop{animation:pop .35s}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="moe">المملكة العربية السعودية<br>وزارة التعليم</div>
+  <div class="teacher">المعلمة: أ. غنونة</div>
+</header>
+<h1>🧭 رحلة المستكشف</h1>
+<p class="sub">مراجعة اختبار الوحدة الثالثة • الدراسات الاجتماعية • الصف الرابع الابتدائي</p>
+
+<section id="home" class="card">
+  <p class="center" style="font-size:17px;line-height:1.8;margin-top:0">٣٠ سؤالًا في محطتين: <b>اختيار من متعدد</b> ثم <b>صح أم خطأ</b>.<br>كل إجابة صحيحة تقرّبك من كنز المملكة! 🏆</p>
+  <div class="grid2 modes">
+    <button class="btn" onclick="start(1)">👧 لعب فردي</button>
+    <button class="btn sun" onclick="start(2)">👥 تحدي الفريقين</button>
+  </div>
+  <div class="row">
+    <button class="btn alt" onclick="start(1,'mcq')">المحطة ١ فقط: اختيار من متعدد</button>
+    <button class="btn alt" onclick="start(1,'tf')">المحطة ٢ فقط: صح أم خطأ</button>
+  </div>
+</section>
+
+<section id="play" class="card" hidden>
+  <div class="teams" id="teams" hidden>
+    <div class="team" id="t0">الفريق الأخضر 🌴<b id="s0">٠</b></div>
+    <div class="team" id="t1">الفريق الذهبي ☀️<b id="s1">٠</b></div>
+  </div>
+  <div class="meta"><span class="stage" id="stage"></span><span id="count"></span><span id="score1"></span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="q" id="q"></div>
+  <div id="opts"></div>
+  <div class="fb" id="fb"></div>
+  <button class="btn next" id="next" onclick="nextQ()">السؤال التالي ⬅</button>
+</section>
+
+<section id="end" class="card center" hidden>
+  <div class="big" id="endIcon">🏆</div>
+  <h2 id="endTitle" style="margin:4px 0"></h2>
+  <div class="stars" id="stars"></div>
+  <p id="endText" style="font-size:18px"></p>
+  <div class="rev" id="rev"></div>
+  <div class="row">
+    <button class="btn" onclick="again()">🔁 العب مرة أخرى</button>
+    <button class="btn alt" onclick="home()">🏠 الرئيسية</button>
+  </div>
+</section>
+</div>
+
+<div class="order"><button onclick="document.getElementById('ord').hidden=!document.getElementById('ord').hidden">للطلب</button>
+<a id="ord" hidden href="https://wa.me/966533340810" target="_blank" rel="noopener">د. أفنان الطلحي • <span dir="ltr">0533340810</span></a></div>
+
+<script>
+const MCQ=[["يسهل موقع المملكة العربية السعودية الحركة لأنه يربط بين قارات:", ["آسيا، أفريقيا، وأمريكا الجنوبية", "أوروبا، أستراليا، وآسيا", "آسيا، أفريقيا، وأوروبا", "أمريكا الشمالية، أمريكا الجنوبية، وأفريقيا"], 2], ["تقع المملكة العربية السعودية في أقصى الجنوب الغربي من قارة ...", ["أفريقيا", "أوروبا", "آسيا", "أستراليا"], 2], ["من أهم صادرات المملكة العربية السعودية؟", ["الإلكترونيات", "النفط", "السيارات", "الفواكه الاستوائية"], 1], ["انتقال البضائع من دولة أخرى إلى داخل المملكة يسمى:", ["تصدير", "استيراد", "سياحة", "صناعة"], 1], ["العلم الذي يدرس الأرض وما عليها من جبال وأنهار ومدن يسمى علم...", ["التاريخ", "الجغرافيا", "الرياضيات", "العلوم"], 1], ["عندما نريد أن نعرف مكان مدينة ما، فإننا نستخدم...", ["الساعة", "ميزان الحرارة", "الخريطة", "المسطرة"], 2], ["أي من التالي يعتبر من المظاهر الطبيعية؟", ["الجسر", "النهر", "البيت", "الطريق"], 1], ["الجهة التي تقع بين الشمال والشرق هي:", ["الشمال الغربي", "الجنوب الشرقي", "الجنوب الغربي", "الشمال الشرقي"], 3], ["عندما تكون الشمس أمامك في الصباح، فإن جهة الغرب تكون:", ["أمامك", "خلفك", "على يمينك", "على يسارك"], 1], ["تساعدنا معرفة الاتجاهات في تحديد:", ["الوقت", "درجة الحرارة", "اتجاه القبلة", "فصول السنة"], 2], ["من مكونات العنوان الوطني؟", ["لون المبنى", "اسم مدير المدرسة", "الرمز البريدي", "عدد السكان"], 2], ["التعريف الأنسب لكلمة \"المكان\"؟", ["كوكب في الفضاء", "جزء محدد على سطح الأرض", "فصل من فصول السنة", "اسم شارع فقط"], 1], ["الهدف الرئيسي من إنشاء المحميات الطبيعية؟", ["بناء مصانع جديدة", "حماية النباتات والحيوانات المهددة بالانقراض", "توفير أماكن لرمي النفايات", "استخراج المعادن الثمينة"], 1], ["المدينة التي تقع على شاطئ البحر تسمى مدينة:", ["جبلية", "صحراوية", "ساحلية", "داخلية"], 2], ["واحة الأحساء هي مكان سياحي يشتهر بـ:", ["الجبال العالية", "كثرة النخيل والعيون", "المباني الشاهقة", "الأسواق القديمة"], 1]], TF=[["تقتصر الحركة على انتقال البضائع فقط ولا تشمل حركة الناس.", false], ["تصدير السلع يعني بيعها وإرسالها إلى دول أخرى.", true], ["تستورد المملكة العربية السعودية التمور لندرتها في البلاد.", false], ["تساعد الحركة على حصول الناس على احتياجاتهم من السلع والمنتجات.", true], ["الجغرافيا الطبيعية تدرس كيفية بناء الإنسان للمدن.", false], ["تساعدنا الخرائط على تحديد المواقع ومعرفة الأماكن.", true], ["تفاعل الإنسان مع المكان الذي يعيش فيه يسمى البيئة.", true], ["تُستخدم الأجهزة الحديثة مثل الهواتف الذكية في تحديد المواقع.", true], ["جدة التاريخية هي مثال على مكان سياحي حديث جداً.", false], ["يأتي الكثير من الناس إلى المملكة العربية السعودية بهدف العمل.", true], ["استخدام المدفأة في فصل الشتاء هو شكل من أشكال تعديل البيئة.", true], ["الحفاظ على نظافة المكان الذي نزوره هو من التعامل السليم مع البيئة.", true], ["يُسمح بالصيد داخل المحميات الطبيعية للحفاظ على التوازن البيئي.", false], ["قطع الأشجار بشكل جائر يمكن أن يؤدي إلى حدوث التصحر.", true], ["تحوّل الأراضي الخصبة إلى أراضٍ صحراوية بسبب الجفاف أو سوء الاستخدام يسمى \"التصحر\"", true]];
+const L=["أ","ب","ج","د"], AR="٠١٢٣٤٥٦٧٨٩";
+const an=n=>String(n).replace(/\d/g,d=>AR[d]);
+const $=id=>document.getElementById(id);
+let list=[],i=0,teams=1,turn=0,sc=[0,0],wrong=[],last=[1,null],done=false;
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function start(t,only){
+  last=[t,only];teams=t;turn=0;sc=[0,0];wrong=[];i=0;
+  const m=MCQ.map((x,k)=>({type:"mcq",n:k+1,q:x[0],o:x[1],c:x[2]}));
+  const f=TF.map((x,k)=>({type:"tf",n:k+1,q:x[0],c:x[1]}));
+  list=only==="mcq"?shuffle(m):only==="tf"?shuffle(f):shuffle(m).concat(shuffle(f));
+  $("home").hidden=true;$("end").hidden=true;$("play").hidden=false;$("teams").hidden=teams<2;
+  show();
+}
+function show(){
+  done=false;const x=list[i];
+  $("stage").textContent=x.type==="mcq"?"المحطة ١: اختيار من متعدد":"المحطة ٢: صح أم خطأ";
+  $("count").textContent="السؤال "+an(i+1)+" من "+an(list.length);
+  $("score1").textContent=teams<2?"⭐ "+an(sc[0]):"";
+  $("prog").style.width=(i/list.length*100)+"%";
+  $("q").textContent=x.q;
+  const box=$("opts");box.innerHTML="";box.className=x.type==="mcq"?"opts":"tf";
+  if(x.type==="mcq"){
+    x.o.forEach((o,k)=>{const b=document.createElement("button");b.className="opt";
+      b.innerHTML='<span class="l">'+L[k]+'</span><span></span>';b.lastChild.textContent=o;b.onclick=()=>answer(k,b);box.appendChild(b)});
+  }else{
+    [[true,"✔ صح"],[false,"✖ خطأ"]].forEach(([v,t])=>{const b=document.createElement("button");b.className="opt";b.textContent=t;b.dataset.v=v;b.onclick=()=>answer(v,b);box.appendChild(b)});
+  }
+  $("fb").className="fb";$("next").className="btn next";
+  if(teams>1){$("t0").classList.toggle("on",turn===0);$("t1").classList.toggle("on",turn===1)}
+  $("play").classList.remove("pop");void $("play").offsetWidth;$("play").classList.add("pop");
+}
+function answer(v,btn){
+  if(done)return;done=true;const x=list[i];const ok=v===x.c;
+  const bs=[...$("opts").children];bs.forEach(b=>b.disabled=true);
+  let right;
+  if(x.type==="mcq"){right=x.o[x.c];bs[x.c].classList.add("good")}
+  else{right=x.c?"صح":"خطأ";bs.find(b=>(b.dataset.v==="true")===x.c).classList.add("good")}
+  const fb=$("fb");
+  if(ok){sc[turn]++;fb.className="fb show g";fb.textContent=pick(["أحسنتِ! إجابة صحيحة 🌟","رائع! استمري 👏","ممتاز! 🎉","بطلة! ✨"])+(teams>1?" — نقطة لـ"+(turn?"الفريق الذهبي":"الفريق الأخضر"):"")}
+  else{btn.classList.add("bad");$("play").classList.add("shake");setTimeout(()=>$("play").classList.remove("shake"),400);
+    fb.className="fb show r";fb.textContent="الإجابة الصحيحة: "+right;
+    wrong.push({q:x.q,a:right});}
+  $("s0").textContent=an(sc[0]);$("s1").textContent=an(sc[1]);
+  $("score1").textContent=teams<2?"⭐ "+an(sc[0]):"";
+  $("next").textContent=i===list.length-1?"عرض النتيجة 🏆":"السؤال التالي ⬅";
+  $("next").className="btn next show";
+}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function nextQ(){i++;if(teams>1)turn=1-turn;if(i>=list.length)return finish();show()}
+function finish(){
+  $("play").hidden=true;$("end").hidden=false;$("prog").style.width="100%";
+  const n=list.length;
+  if(teams>1){
+    $("endIcon").textContent="🏆";
+    $("endTitle").textContent=sc[0]===sc[1]?"تعادل رائع! 🤝":(sc[0]>sc[1]?"فاز الفريق الأخضر 🌴":"فاز الفريق الذهبي ☀️");
+    $("stars").textContent="";
+    $("endText").textContent="الأخضر: "+an(sc[0])+" • الذهبي: "+an(sc[1]);
+  }else{
+    const p=sc[0]/n;
+    $("endIcon").textContent=p>=.9?"🏆":p>=.7?"🥇":p>=.5?"🌟":"💪";
+    $("endTitle").textContent=p>=.9?"مستكشفة محترفة!":p>=.7?"عمل رائع!":p>=.5?"جيد، واصلي!":"حاولي مرة أخرى!";
+    const s=p>=.9?3:p>=.6?2:p>=.3?1:0;$("stars").textContent="★".repeat(s)+"☆".repeat(3-s);
+    $("endText").textContent="درجتك: "+an(sc[0])+" من "+an(n);
+  }
+  const r=$("rev");r.innerHTML="";
+  if(wrong.length){const h=document.createElement("h3");h.textContent="📌 راجعي هذه الأسئلة:";r.appendChild(h);
+    wrong.forEach(w=>{const d=document.createElement("div");d.textContent=w.q+" ";const s=document.createElement("small");s.textContent="← "+w.a;d.appendChild(document.createElement("br"));d.appendChild(s);r.appendChild(d)})}
+}
+function again(){start(last[0],last[1])}
+function home(){$("end").hidden=true;$("play").hidden=true;$("home").hidden=false}
+</script>
+</body>
+</html>
