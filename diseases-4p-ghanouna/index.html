@@ -25,6 +25,15 @@ h1{font-size:clamp(25px,6.5vw,36px);margin:16px 0 2px;text-align:center;color:va
 .card{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 6px 0 #0b5e6314,0 1px 3px #0001;border:1px solid var(--line)}
 .hidden{display:none!important}
 .hero{font-size:64px;text-align:center;line-height:1.2;margin:4px 0}
+.guide{display:flex;align-items:flex-end;gap:10px;margin:0 0 6px}
+.guide img{width:118px;height:auto;flex:none;filter:drop-shadow(0 4px 6px #0b5e6326)}
+.bubble{position:relative;background:var(--p2);border-radius:18px;padding:12px 14px;font-weight:700;line-height:1.7;margin-bottom:18px}
+.bubble:after{content:'';position:absolute;bottom:14px;right:-9px;border:9px solid transparent;border-left-color:var(--p2);border-right:0}
+.hero img{height:190px;width:auto;filter:drop-shadow(0 6px 8px #0b5e6330)}
+.stn .ic img{width:100%;height:100%;object-fit:contain}
+.stn .ic{overflow:hidden}
+.qGuide{float:left;width:74px;margin:-4px 0 4px 6px}
+.fb{display:flex;gap:10px;align-items:center}.fb img{width:64px;flex:none}
 label.nm{display:block;font-weight:700;margin:8px 0 6px}
 input.nm{width:100%;font:inherit;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:#fbfffe}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 22px;border-radius:16px;background:var(--p);color:#fff;font-weight:800;font-size:18px;box-shadow:0 4px 0 var(--deep);transition:transform .1s}
@@ -102,8 +111,7 @@ input.nm{width:100%;font:inherit;padding:12px 14px;border-radius:14px;border:2px
 
 <!-- HOME -->
 <section id="home" class="card pop">
-  <div class="hero">🦠➜🛡️</div>
-  <p class="center" style="margin-top:0">جسمكِ قلعة، والجراثيم تحاول دخولها!<br>أكملي <b>٥ محطات</b> واجمعي النجوم ⭐ لتبني <b>درع المناعة</b>.</p>
+  <div class="guide"><img src="assets/g-idea.webp" alt="المرشدة سلمى"><div class="bubble">أهلًا! أنا <b>سلمى</b> 👋<br>جسمكِ قلعة، والجراثيم تحاول دخولها! أكملي معي <b>٥ محطات</b> واجمعي النجوم ⭐ لنبني <b>درع المناعة</b>.</div></div>
   <label class="nm" for="nm">اكتبي اسمكِ:</label>
   <input class="nm" id="nm" maxlength="40" autocomplete="off" placeholder="مثال: سارة">
   <div style="margin-top:14px"><button class="btn wide" id="go">ابدئي المغامرة 🚀</button></div>
@@ -123,7 +131,7 @@ input.nm{width:100%;font:inherit;padding:12px 14px;border-radius:14px;border:2px
 <section id="quiz" class="card hidden">
   <div class="qtop"><span id="qStage"></span><span id="qNum"></span></div>
   <div class="bar"><i id="qBar"></i></div>
-  <p class="stTitle" id="qTitle"></p>
+  <img class="qGuide" id="qGuide" src="assets/g-search.webp" alt=""><p class="stTitle" id="qTitle"></p>
   <p class="ins" id="qIns"></p>
   <div id="qPic" class="pic hidden"></div>
   <div class="q" id="qText"></div>
@@ -138,7 +146,7 @@ input.nm{width:100%;font:inherit;padding:12px 14px;border-radius:14px;border:2px
 
 <!-- STAGE END -->
 <section id="sEnd" class="card center hidden">
-  <div class="hero" id="eIc">🎉</div>
+  <div class="hero"><img id="eIc" src="assets/g-trophy.webp" alt=""></div>
   <h2 style="margin:0;color:var(--deep)" id="eTitle"></h2>
   <div class="big" id="eStars"></div>
   <p id="eMsg" style="margin:4px 0 0"></p>
@@ -152,7 +160,7 @@ input.nm{width:100%;font:inherit;padding:12px 14px;border-radius:14px;border:2px
 <!-- CERTIFICATE -->
 <section id="cert" class="hidden">
   <div class="cert pop">
-    <img src="assets/moe.png" alt="">
+    <div style="display:flex;justify-content:space-between;align-items:center"><img src="assets/g-trophy.webp" alt="" style="height:110px"><img src="assets/moe.png" alt=""></div>
     <h2>🏅 شهادة درع المناعة</h2>
     <p style="margin:0">تُهنِّئ معلمةُ العلوم الطالبةَ</p>
     <div class="who" id="cName"></div>
@@ -184,7 +192,7 @@ const KEYS=['أ','ب','ج','د','هـ','و'];
 
 /* type: m = choose one (a = correct text), c = infectious or not, t = true/false, s = select two (a = array) */
 const STAGES=[
- {ic:'🧠',t:'محطة الاختيار',d:'اختاري الإجابة الصحيحة',ins:'اقرئي السؤال واختاري إجابة واحدة.',qs:[
+ {ic:'🧠',g:'g-search',t:'محطة الاختيار',d:'اختاري الإجابة الصحيحة',ins:'اقرئي السؤال واختاري إجابة واحدة.',qs:[
   {y:'m',q:'ما الخلايا التي تهاجم مسببات المرض؟',o:['خلايا الدم البيضاء','خلايا الدم الحمراء','الخلايا العصبية'],a:'خلايا الدم البيضاء',e:'خلايا الدم البيضاء هي جنود الجسم؛ تهاجم الجراثيم وتقضي عليها.'},
   {y:'m',q:'درجة حرارة جسم الإنسان الطبيعية هي:',o:['٢٩° س','٣٧° س','٣٩° س'],a:'٣٧° س',e:'الحرارة الطبيعية نحو ٣٧° س، وارتفاعها علامة على المرض.'},
   {y:'m',q:'خط الدفاع الأول عن الجسم:',o:['المعدة','الدماغ','الجلد'],a:'الجلد',e:'الجلد غطاء يمنع دخول مسببات المرض إلى الجسم.'},
@@ -199,7 +207,7 @@ const STAGES=[
   {y:'m',q:'مرض مزمن غير معدٍ ينتج عن خلل في مستويات الإنسولين الذي يفرزه البنكرياس، وقد ينتج عن عوامل وراثية:',o:['أمراض القلب','السرطان','السكري'],a:'السكري',e:'السكري سببه خلل في الإنسولين، وقد يكون وراثيًّا.'},
   {y:'m',q:'توقّعي ماذا ينتج عن تراكم مفرط للدهون في الجسم والإفراط في الأكل وقلة النشاط البدني:',o:['الإصابة بالسمنة','زيادة في المناعة الاصطناعية','الإصابة بكورونا'],a:'الإصابة بالسمنة',e:'كثرة الأكل وقلة الحركة تؤديان إلى السمنة.'}
  ]},
- {ic:'🗂️',t:'محطة التصنيف',d:'معدٍ أم غير معدٍ؟',ins:'صنّفي المرض: هل هو معدٍ أم غير معدٍ؟',qs:[
+ {ic:'🗂️',g:'g-check',t:'محطة التصنيف',d:'معدٍ أم غير معدٍ؟',ins:'صنّفي المرض: هل هو معدٍ أم غير معدٍ؟',qs:[
   {y:'c',p:'🦠',q:'كورونا',a:'معدٍ',e:'كورونا مرض فيروسي ينتقل من شخص إلى آخر.'},
   {y:'c',p:'🦶',q:'القدم الرياضي',a:'معدٍ',e:'القدم الرياضي مرض فطري ينتقل بالعدوى.'},
   {y:'c',p:'🍔⚖️',q:'السمنة',a:'غير معدٍ',e:'السمنة لا تنتقل بالعدوى؛ سببها كثرة الأكل وقلة الحركة.'},
@@ -207,14 +215,14 @@ const STAGES=[
   {y:'c',p:'❤️‍🩹',q:'أمراض القلب',a:'غير معدٍ',e:'أمراض القلب لا تنتقل من شخص إلى آخر.'},
   {y:'c',p:'🩸📟',q:'السكري',a:'غير معدٍ',e:'السكري مرض مزمن غير معدٍ.'}
  ]},
- {ic:'📖',t:'محطة المصطلحات',d:'اكتشفي المصطلح العلمي',ins:'اختاري المصطلح المناسب من بنك الكلمات.',qs:[
+ {ic:'📖',g:'g-write',t:'محطة المصطلحات',d:'اكتشفي المصطلح العلمي',ins:'اختاري المصطلح المناسب من بنك الكلمات.',qs:[
   {y:'m',q:'قدرة الجسم على التصدي لمسببات الأمراض هي:',a:'المناعة',e:'المناعة: قدرة الجسم على التصدي لمسببات الأمراض.'},
   {y:'m',q:'حالة غير طبيعية تؤثر على جسم المخلوق الحي هي:',a:'المرض',e:'المرض: حالة غير طبيعية تؤثر على جسم المخلوق الحي.'},
   {y:'m',q:'تفاعل جهاز المناعة بشدة ضد المواد الغريبة هو:',a:'الحساسية',e:'الحساسية: تفاعل شديد من جهاز المناعة ضد مواد غريبة.'},
   {y:'m',q:'تسلك سلوك المخلوقات الحية أحيانًا وسلوك الأشياء غير الحية أحيانًا أخرى هي:',a:'الفيروسات',e:'الفيروسات تتكاثر داخل الخلايا الحية فقط، وخارجها تبدو كالأشياء غير الحية.'},
   {y:'m',q:'عدوى فيروسية تصيب الرئتين والشعب الهوائية، تشبه أعراض الزكام لكنها أكثر شدة هي:',a:'الإنفلونزا',e:'الإنفلونزا أشد من الزكام وتصيب الرئتين والشعب الهوائية.'}
  ].map(x=>(x.o=['المناعة','المرض','الحساسية','الفيروسات','الإنفلونزا'],x))},
- {ic:'🦟',t:'محطة المخططات والعدوى',d:'المخططات • الأعراض • طرق الانتقال',ins:'أكملي المخطط، واكتشفي طريقة انتقال العدوى في كل صورة.',qs:[
+ {ic:'🦟',g:'g-lab',t:'محطة المخططات والعدوى',d:'المخططات • الأعراض • طرق الانتقال',ins:'أكملي المخطط، واكتشفي طريقة انتقال العدوى في كل صورة.',qs:[
   {y:'m',p:'🏥',q:'أكملي المخطط: تنقسم الأمراض إلى أمراض معدية وأمراض ……',o:['غير معدية','بكتيرية','فيروسية'],a:'غير معدية',e:'الأمراض قسمان: معدية وغير معدية.'},
   {y:'m',p:'🧫',q:'أكملي المخطط: من الأمراض البكتيرية السل و……',o:['الكوليرا','الإنفلونزا','الزكام'],a:'الكوليرا',e:'السل والكوليرا مرضان تسببهما البكتيريا.'},
   {y:'s',p:'🤒',q:'كيف أعرف أنني مصابة بمرض؟ اختاري عرضين:',o:['السعال','الصداع','ارتفاع درجة الحرارة','النشاط والحيوية','الشهية الجيدة','النوم المريح'],a:['السعال','الصداع','ارتفاع درجة الحرارة'],n:2,e:'من أعراض المرض: السعال، والصداع، وارتفاع درجة الحرارة.'},
@@ -223,7 +231,7 @@ const STAGES=[
   {y:'m',p:'🤧💨<small>شخص يعطس دون أن يغطي فمه</small>',q:'ما طريقة انتقال العدوى في الصورة؟',a:'العطاس',e:'الرذاذ الخارج مع العطاس ينقل الجراثيم.'},
   {y:'m',p:'🥄🪥<small>مشاركة الملعقة وفرشاة الأسنان</small>',q:'ما طريقة انتقال العدوى في الصورة؟',a:'الأدوات الملوثة',e:'مشاركة الأدوات الشخصية تنقل الجراثيم.'}
  ].map(x=>(x.y==='m'&&!x.o&&(x.o=['ناقل حي (البعوض)','الأدوات الملوثة','العطاس','الماء الملوث']),x))},
- {ic:'✅',t:'محطة الصح والخطأ',d:'صح ✓ أم خطأ ✗؟',ins:'احكمي على العبارة: صحيحة أم خاطئة؟',qs:[
+ {ic:'✅',g:'g-board',t:'محطة الصح والخطأ',d:'صح ✓ أم خطأ ✗؟',ins:'احكمي على العبارة: صحيحة أم خاطئة؟',qs:[
   {y:'t',q:'ينبغي تغطية الأنف والفم بمناديل ورقية عند العطس.',a:true,e:'تغطية الأنف والفم تمنع انتشار الرذاذ والجراثيم.'},
   {y:'t',q:'الفيروسات مخلوقات مجهرية ضارة بجميع أنواعها.',a:true,e:'الفيروسات دقيقة جدًّا لا تُرى إلا بالمجهر، وتسبب أمراضًا مثل الزكام والإنفلونزا.'},
   {y:'t',q:'أعراض الإنفلونزا أخف من أعراض الزكام.',a:false,e:'العكس صحيح: أعراض الإنفلونزا أشد من أعراض الزكام.'},
@@ -256,7 +264,7 @@ function renderMap(){
     const b=document.createElement('button');
     b.className='stn'+(done?' done':'')+(!open?' lock':'');
     if(open&&!done&&!nextSet){b.classList.add('next');nextSet=true}
-    b.innerHTML='<span class="ic">'+(open?st.ic:'🔒')+'</span><span><b>المحطة '+AR(i+1)+': '+esc(st.t)+'</b><small>'+esc(st.d)+' • '+AR(st.qs.length)+' أسئلة</small></span><span class="st">'+(done?starStr(starsOf(score(i),st.qs.length)):'')+'</span>';
+    b.innerHTML='<span class="ic">'+(open?'<img src="assets/'+st.g+'.webp" alt="">':'🔒')+'</span><span><b>المحطة '+AR(i+1)+': '+esc(st.t)+'</b><small>'+esc(st.d)+' • '+AR(st.qs.length)+' أسئلة</small></span><span class="st">'+(done?starStr(starsOf(score(i),st.qs.length)):'')+'</span>';
     b.onclick=()=>open?startStage(i):toast('أكملي المحطة السابقة أولًا 🔒');
     box.appendChild(b);
   });
@@ -275,7 +283,7 @@ function renderQ(){
   $('#qStage').textContent='المحطة '+AR(cur.s+1)+' '+st.ic;
   $('#qNum').textContent='السؤال '+AR(cur.i+1)+' من '+AR(cur.list.length);
   $('#qBar').style.width=(cur.i/cur.list.length*100)+'%';
-  $('#qTitle').textContent=st.t;
+  $('#qTitle').textContent=st.t;$('#qGuide').src='assets/'+st.g+'.webp';
   $('#qIns').textContent=q.y==='s'?'اختاري إجابتين ثم اضغطي «تحقّقي».':st.ins;
   const pic=$('#qPic');pic.classList.toggle('hidden',!q.p);pic.innerHTML=q.p||'';
   $('#qText').textContent=q.q;
@@ -330,7 +338,7 @@ function finish(ok){
   cur.answered=true;cur.res.push(ok);
   const q=cur.list[cur.i],fb=$('#qFb');
   fb.className='fb '+(ok?'ok':'no')+' pop';
-  fb.innerHTML='<b>'+(ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]:'ليست صحيحة، لا بأس 🌱')+'</b>'+esc(q.e);
+  fb.innerHTML='<img src="assets/'+(ok?'g-yay':'g-think')+'.webp" alt=""><div><b>'+(ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]:'ليست صحيحة، لا بأس 🌱')+'</b>'+esc(q.e)+'</div>';
   const last=cur.i===cur.list.length-1;
   $('#qNext').textContent=last?'إنهاء المحطة 🏁':'التالي ⬅️';
   $('#qNext').classList.remove('hidden');
@@ -346,7 +354,7 @@ function endStage(){
   if(!S.res[cur.s]||c>=score(cur.s)){S.res[cur.s]=cur.res.slice()}
   save();
   const k=starsOf(c,n);
-  $('#eIc').textContent=k===3?'🏆':k===2?'🎉':'💪';
+  $('#eIc').src='assets/'+(k===3?'g-trophy':k===2?'g-yay':'g-think')+'.webp';
   $('#eTitle').textContent='أنهيتِ '+st.t;
   $('#eStars').textContent=starStr(k);
   $('#eMsg').innerHTML='إجاباتكِ الصحيحة: <b>'+AR(c)+' من '+AR(n)+'</b>'+(k===3?' — درعكِ قوي جدًّا!':k===2?' — أحسنتِ، وتستطيعين الأفضل!':' — راجعي الدرس وأعيدي المحاولة.');
