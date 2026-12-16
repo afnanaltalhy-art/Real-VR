@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مغامرة درع المناعة | مراجعة الأمراض والعدوى</title>
+<style>
+@font-face{font-family:Almarai;src:url(assets/almarai.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Almarai;src:url(assets/almarai-bold.ttf) format("truetype");font-weight:700 800;font-display:swap}
+:root{--bg:#eef8f6;--card:#fff;--ink:#16343a;--mut:#5b7479;--p:#0f8f86;--p2:#dff4f1;--deep:#0b5e63;
+--gold:#f2b705;--ok:#1d9a54;--okb:#e2f6ea;--no:#d8344b;--nob:#fde8eb;--line:#cfe6e2;--violet:#6d4bc3}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:radial-gradient(circle at 90% 0,#c9eee8 0,transparent 40%),radial-gradient(circle at 0 100%,#e4dcfb 0,transparent 40%),var(--bg);
+color:var(--ink);font:17px/1.7 Almarai,Tahoma,sans-serif;min-height:100vh;padding-bottom:70px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) 14px 30px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 10px;border-bottom:2px solid var(--line)}
+.ksa{font-size:12.5px;line-height:1.6;font-weight:700;color:var(--deep)}
+header img{height:52px;width:auto}
+.teacher{display:inline-block;margin-top:2px;background:var(--p2);color:var(--deep);border-radius:999px;padding:2px 12px;font-size:13px}
+h1{font-size:clamp(25px,6.5vw,36px);margin:16px 0 2px;text-align:center;color:var(--deep);font-weight:800;line-height:1.35}
+.sub{text-align:center;color:var(--mut);margin:0 0 14px;font-size:15px}
+.card{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 6px 0 #0b5e6314,0 1px 3px #0001;border:1px solid var(--line)}
+.hidden{display:none!important}
+.hero{font-size:64px;text-align:center;line-height:1.2;margin:4px 0}
+label.nm{display:block;font-weight:700;margin:8px 0 6px}
+input.nm{width:100%;font:inherit;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:#fbfffe}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 22px;border-radius:16px;background:var(--p);color:#fff;font-weight:800;font-size:18px;box-shadow:0 4px 0 var(--deep);transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--deep)}
+.btn.alt{background:#fff;color:var(--deep);border:2px solid var(--p);box-shadow:0 4px 0 var(--line)}
+.btn.wide{width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.center{text-align:center}
+/* map */
+.map{display:grid;gap:10px;margin-top:6px}
+.stn{display:flex;align-items:center;gap:12px;text-align:right;width:100%;padding:12px 14px;border-radius:18px;background:#fff;border:2px solid var(--line);min-height:68px}
+.stn .ic{font-size:30px;width:52px;height:52px;display:grid;place-items:center;border-radius:15px;background:var(--p2);flex:none}
+.stn b{display:block;font-size:17px}
+.stn small{color:var(--mut);font-size:13.5px}
+.stn .st{margin-inline-start:auto;font-size:15px;color:var(--gold);white-space:nowrap;font-weight:800}
+.stn.lock{opacity:.5;cursor:not-allowed}
+.stn.done{border-color:var(--ok);background:var(--okb)}
+.stn.next{border-color:var(--p);box-shadow:0 0 0 4px #0f8f8622}
+.total{display:flex;justify-content:space-between;align-items:center;background:var(--deep);color:#fff;border-radius:16px;padding:10px 16px;margin-bottom:12px;font-weight:700}
+.total span:last-child{color:var(--gold);font-size:20px}
+/* question */
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-size:14px;color:var(--mut);font-weight:700}
+.bar{height:10px;background:var(--p2);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p),#36c3a3);border-radius:99px;transition:width .3s}
+.stTitle{font-size:19px;font-weight:800;color:var(--violet);margin:0 0 4px}
+.ins{color:var(--mut);font-size:14.5px;margin:0 0 10px}
+.pic{font-size:62px;text-align:center;line-height:1.2;background:linear-gradient(180deg,#f2fbf9,#fff);border-radius:18px;padding:12px 6px;margin-bottom:10px;border:1px dashed var(--line)}
+.pic small{display:block;font-size:15px;color:var(--mut);margin-top:4px}
+.q{font-size:20px;font-weight:800;margin:4px 0 14px;line-height:1.7}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:10px;text-align:right;width:100%;min-height:56px;padding:10px 14px;border-radius:16px;background:#fff;border:2px solid var(--line);font-size:17.5px;font-weight:700;transition:transform .1s,background .2s}
+.opt .k{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--p2);color:var(--deep);font-size:15px}
+.opts.two .opt{justify-content:center;text-align:center;font-size:19px;min-height:64px}
+.opt:active{transform:scale(.98)}
+.opt.sel{border-color:var(--violet);background:#f1ecff}
+.opt.ok{border-color:var(--ok);background:var(--okb)}
+.opt.no{border-color:var(--no);background:var(--nob)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:12px;border-radius:16px;padding:12px 14px;font-size:16px;line-height:1.7}
+.fb.ok{background:var(--okb);border:2px solid #9fdcb7}
+.fb.no{background:var(--nob);border:2px solid #f4b3bd}
+.fb b{display:block;font-size:18px}
+.actions{margin-top:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pop{animation:pop .35s}@keyframes pop{0%{transform:scale(.95)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(7px)}75%{transform:translateX(-7px)}}
+/* stage end + certificate */
+.big{font-size:44px;text-align:center;letter-spacing:4px;color:var(--gold)}
+.cert{position:relative;text-align:center;border:6px double var(--p);border-radius:24px;padding:22px 16px;background:linear-gradient(180deg,#fff,#f3fbf9)}
+.cert h2{margin:6px 0;color:var(--deep);font-size:26px}
+.cert .who{font-size:28px;font-weight:800;color:var(--violet);margin:6px 0}
+.cert img{height:56px}
+.rv{margin-top:10px;text-align:right;font-size:15px}
+.rv li{margin-bottom:6px}
+.sig{text-align:center;color:var(--mut);font-size:13px;margin-top:18px}
+.order{position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.order button{background:#ffffffd9;border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:12.5px;color:var(--mut);box-shadow:0 2px 6px #0001}
+.order a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px 12px;font-size:13px;color:var(--deep);text-decoration:none;box-shadow:0 2px 6px #0002}
+.toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-200%);visibility:hidden;background:var(--deep);color:#fff;padding:10px 18px;border-radius:14px;font-weight:700;transition:transform .3s;z-index:30}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+@media (max-width:420px){.opts.two{grid-template-columns:1fr}.q{font-size:18.5px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.order,.actions,.row{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="ksa">المملكة العربية السعودية<br>وزارة التعليم<br><span class="teacher">المعلمة: أ. غنونة</span></div>
+  <img src="assets/moe.png" alt="شعار وزارة التعليم">
+</header>
+
+<h1>🛡️ مغامرة درع المناعة</h1>
+<p class="sub">مراجعة عامة لفصل الأمراض والعدوى • العلوم • الصف الرابع الابتدائي</p>
+
+<!-- HOME -->
+<section id="home" class="card pop">
+  <div class="hero">🦠➜🛡️</div>
+  <p class="center" style="margin-top:0">جسمكِ قلعة، والجراثيم تحاول دخولها!<br>أكملي <b>٥ محطات</b> واجمعي النجوم ⭐ لتبني <b>درع المناعة</b>.</p>
+  <label class="nm" for="nm">اكتبي اسمكِ:</label>
+  <input class="nm" id="nm" maxlength="40" autocomplete="off" placeholder="مثال: سارة">
+  <div style="margin-top:14px"><button class="btn wide" id="go">ابدئي المغامرة 🚀</button></div>
+</section>
+
+<!-- MAP -->
+<section id="map" class="hidden">
+  <div class="total"><span id="hi">أهلًا يا بطلة</span><span id="tot">⭐ 0</span></div>
+  <div class="map" id="stations"></div>
+  <div class="row" style="margin-top:14px;justify-content:center">
+    <button class="btn alt hidden" id="toCert">🏅 شهادتي</button>
+    <button class="btn alt" id="reset">🔁 البدء من جديد</button>
+  </div>
+</section>
+
+<!-- QUESTION -->
+<section id="quiz" class="card hidden">
+  <div class="qtop"><span id="qStage"></span><span id="qNum"></span></div>
+  <div class="bar"><i id="qBar"></i></div>
+  <p class="stTitle" id="qTitle"></p>
+  <p class="ins" id="qIns"></p>
+  <div id="qPic" class="pic hidden"></div>
+  <div class="q" id="qText"></div>
+  <div class="opts" id="qOpts"></div>
+  <div id="qFb" class="hidden"></div>
+  <div class="actions">
+    <button class="btn alt" id="qMap">🗺️ الخريطة</button>
+    <button class="btn hidden" id="qCheck">تحقّقي ✔️</button>
+    <button class="btn hidden" id="qNext">التالي ⬅️</button>
+  </div>
+</section>
+
+<!-- STAGE END -->
+<section id="sEnd" class="card center hidden">
+  <div class="hero" id="eIc">🎉</div>
+  <h2 style="margin:0;color:var(--deep)" id="eTitle"></h2>
+  <div class="big" id="eStars"></div>
+  <p id="eMsg" style="margin:4px 0 0"></p>
+  <div id="eRv"></div>
+  <div class="row" style="justify-content:center;margin-top:14px">
+    <button class="btn alt" id="eRetry">🔁 أعيدي المحطة</button>
+    <button class="btn" id="eMap">المحطة التالية ⬅️</button>
+  </div>
+</section>
+
+<!-- CERTIFICATE -->
+<section id="cert" class="hidden">
+  <div class="cert pop">
+    <img src="assets/moe.png" alt="">
+    <h2>🏅 شهادة درع المناعة</h2>
+    <p style="margin:0">تُهنِّئ معلمةُ العلوم الطالبةَ</p>
+    <div class="who" id="cName"></div>
+    <p style="margin:0">على إتمام مغامرة مراجعة <b>فصل الأمراض والعدوى</b></p>
+    <div class="big" id="cStars"></div>
+    <p style="font-weight:800;font-size:20px;margin:0" id="cNum"></p>
+    <p style="margin:8px 0 0">مع تمنياتي لكِ بدوام الصحة والتفوق</p>
+    <p style="margin:6px 0 0">معلمة المادة<br><b>أ. غنونة</b></p>
+    <p class="ins" id="cDate" style="margin-top:6px"></p>
+  </div>
+  <p class="ins center" style="margin-top:8px">📸 التقطي صورة للشاشة وأرسليها لمعلمتكِ.</p>
+  <div class="row" style="justify-content:center">
+    <button class="btn alt" id="cMap">🗺️ الخريطة</button>
+    <button class="btn" id="cAgain">🔁 العبي من جديد</button>
+  </div>
+</section>
+</div>
+
+<div class="order"><a id="ord" hidden href="https://wa.me/966533340810" target="_blank" rel="noopener">د. أفنان الطلحي • <span dir="ltr">0533340810</span></a><button id="ordBtn" type="button">للطلب</button></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const KEYS=['أ','ب','ج','د','هـ','و'];
+
+/* type: m = choose one (a = correct text), c = infectious or not, t = true/false, s = select two (a = array) */
+const STAGES=[
+ {ic:'🧠',t:'محطة الاختيار',d:'اختاري الإجابة الصحيحة',ins:'اقرئي السؤال واختاري إجابة واحدة.',qs:[
+  {y:'m',q:'ما الخلايا التي تهاجم مسببات المرض؟',o:['خلايا الدم البيضاء','خلايا الدم الحمراء','الخلايا العصبية'],a:'خلايا الدم البيضاء',e:'خلايا الدم البيضاء هي جنود الجسم؛ تهاجم الجراثيم وتقضي عليها.'},
+  {y:'m',q:'درجة حرارة جسم الإنسان الطبيعية هي:',o:['٢٩° س','٣٧° س','٣٩° س'],a:'٣٧° س',e:'الحرارة الطبيعية نحو ٣٧° س، وارتفاعها علامة على المرض.'},
+  {y:'m',q:'خط الدفاع الأول عن الجسم:',o:['المعدة','الدماغ','الجلد'],a:'الجلد',e:'الجلد غطاء يمنع دخول مسببات المرض إلى الجسم.'},
+  {y:'m',q:'تتكوّن المناعة الاصطناعية عن طريق:',o:['التطعيم وأخذ اللقاحات','العطاس','السهر'],a:'التطعيم وأخذ اللقاحات',e:'اللقاح يدرّب جهاز المناعة على مقاومة المرض قبل الإصابة به.'},
+  {y:'m',q:'تُعدّ الكلاب والفئران والطيور والبعوض نواقلَ:',o:['صناعية','حيوية','طبيعية'],a:'حيوية',e:'هي مخلوقات حية تنقل المرض، لذلك تسمى نواقل حيوية.'},
+  {y:'m',q:'من أسباب فقر الدم:',o:['كثرة الماء','الرياضة','نقص الحديد'],a:'نقص الحديد',e:'نقص الحديد في الغذاء من أشهر أسباب فقر الدم.'},
+  {y:'m',q:'الأمراض التي تنتقل من مخلوق حي إلى آخر هي الأمراض:',o:['المعدية','العقلية','غير المعدية'],a:'المعدية',e:'المرض المعدي ينتقل من المصاب إلى السليم.'},
+  {y:'m',q:'من طرق انتقال العدوى:',o:['غسل اليدين','الأطعمة المكشوفة','ارتداء الكمامة'],a:'الأطعمة المكشوفة',e:'الأطعمة المكشوفة يقع عليها الذباب والجراثيم فتنقل العدوى.'},
+  {y:'m',q:'تنتقل الملاريا من الجسم المصاب إلى الجسم السليم بواسطة:',o:['الذباب','القطط','البعوض'],a:'البعوض',e:'البعوض ناقل حي ينقل الملاريا عندما يلدغ الإنسان.'},
+  {y:'m',q:'مرض بكتيري ينتشر عن طريق شرب الماء الملوث:',o:['الكوليرا','الإنفلونزا','الزكام'],a:'الكوليرا',e:'الكوليرا مرض بكتيري ينتقل بالماء الملوث.'},
+  {y:'m',q:'مرض القدم الرياضي تسببه:',o:['البكتيريا','الفطريات','الحساسية'],a:'الفطريات',e:'القدم الرياضي مرض فطري يصيب الجلد بين أصابع القدم.'},
+  {y:'m',q:'مرض مزمن غير معدٍ ينتج عن خلل في مستويات الإنسولين الذي يفرزه البنكرياس، وقد ينتج عن عوامل وراثية:',o:['أمراض القلب','السرطان','السكري'],a:'السكري',e:'السكري سببه خلل في الإنسولين، وقد يكون وراثيًّا.'},
+  {y:'m',q:'توقّعي ماذا ينتج عن تراكم مفرط للدهون في الجسم والإفراط في الأكل وقلة النشاط البدني:',o:['الإصابة بالسمنة','زيادة في المناعة الاصطناعية','الإصابة بكورونا'],a:'الإصابة بالسمنة',e:'كثرة الأكل وقلة الحركة تؤديان إلى السمنة.'}
+ ]},
+ {ic:'🗂️',t:'محطة التصنيف',d:'معدٍ أم غير معدٍ؟',ins:'صنّفي المرض: هل هو معدٍ أم غير معدٍ؟',qs:[
+  {y:'c',p:'🦠',q:'كورونا',a:'معدٍ',e:'كورونا مرض فيروسي ينتقل من شخص إلى آخر.'},
+  {y:'c',p:'🦶',q:'القدم الرياضي',a:'معدٍ',e:'القدم الرياضي مرض فطري ينتقل بالعدوى.'},
+  {y:'c',p:'🍔⚖️',q:'السمنة',a:'غير معدٍ',e:'السمنة لا تنتقل بالعدوى؛ سببها كثرة الأكل وقلة الحركة.'},
+  {y:'c',p:'🫁',q:'السل',a:'معدٍ',e:'السل مرض بكتيري معدٍ يصيب الرئتين.'},
+  {y:'c',p:'❤️‍🩹',q:'أمراض القلب',a:'غير معدٍ',e:'أمراض القلب لا تنتقل من شخص إلى آخر.'},
+  {y:'c',p:'🩸📟',q:'السكري',a:'غير معدٍ',e:'السكري مرض مزمن غير معدٍ.'}
+ ]},
+ {ic:'📖',t:'محطة المصطلحات',d:'اكتشفي المصطلح العلمي',ins:'اختاري المصطلح المناسب من بنك الكلمات.',qs:[
+  {y:'m',q:'قدرة الجسم على التصدي لمسببات الأمراض هي:',a:'المناعة',e:'المناعة: قدرة الجسم على التصدي لمسببات الأمراض.'},
+  {y:'m',q:'حالة غير طبيعية تؤثر على جسم المخلوق الحي هي:',a:'المرض',e:'المرض: حالة غير طبيعية تؤثر على جسم المخلوق الحي.'},
+  {y:'m',q:'تفاعل جهاز المناعة بشدة ضد المواد الغريبة هو:',a:'الحساسية',e:'الحساسية: تفاعل شديد من جهاز المناعة ضد مواد غريبة.'},
+  {y:'m',q:'تسلك سلوك المخلوقات الحية أحيانًا وسلوك الأشياء غير الحية أحيانًا أخرى هي:',a:'الفيروسات',e:'الفيروسات تتكاثر داخل الخلايا الحية فقط، وخارجها تبدو كالأشياء غير الحية.'},
+  {y:'m',q:'عدوى فيروسية تصيب الرئتين والشعب الهوائية، تشبه أعراض الزكام لكنها أكثر شدة هي:',a:'الإنفلونزا',e:'الإنفلونزا أشد من الزكام وتصيب الرئتين والشعب الهوائية.'}
+ ].map(x=>(x.o=['المناعة','المرض','الحساسية','الفيروسات','الإنفلونزا'],x))},
+ {ic:'🦟',t:'محطة المخططات والعدوى',d:'المخططات • الأعراض • طرق الانتقال',ins:'أكملي المخطط، واكتشفي طريقة انتقال العدوى في كل صورة.',qs:[
+  {y:'m',p:'🏥',q:'أكملي المخطط: تنقسم الأمراض إلى أمراض معدية وأمراض ……',o:['غير معدية','بكتيرية','فيروسية'],a:'غير معدية',e:'الأمراض قسمان: معدية وغير معدية.'},
+  {y:'m',p:'🧫',q:'أكملي المخطط: من الأمراض البكتيرية السل و……',o:['الكوليرا','الإنفلونزا','الزكام'],a:'الكوليرا',e:'السل والكوليرا مرضان تسببهما البكتيريا.'},
+  {y:'s',p:'🤒',q:'كيف أعرف أنني مصابة بمرض؟ اختاري عرضين:',o:['السعال','الصداع','ارتفاع درجة الحرارة','النشاط والحيوية','الشهية الجيدة','النوم المريح'],a:['السعال','الصداع','ارتفاع درجة الحرارة'],n:2,e:'من أعراض المرض: السعال، والصداع، وارتفاع درجة الحرارة.'},
+  {y:'m',p:'🦟<small>بعوضة تلدغ يد طفل</small>',q:'ما طريقة انتقال العدوى في الصورة؟',a:'ناقل حي (البعوض)',e:'البعوض ناقل حي ينقل المرض باللدغ.'},
+  {y:'m',p:'🚱💧<small>طفل يشرب من ماء غير نظيف</small>',q:'ما طريقة انتقال العدوى في الصورة؟',a:'الماء الملوث',e:'الماء الملوث ينقل أمراضًا مثل الكوليرا.'},
+  {y:'m',p:'🤧💨<small>شخص يعطس دون أن يغطي فمه</small>',q:'ما طريقة انتقال العدوى في الصورة؟',a:'العطاس',e:'الرذاذ الخارج مع العطاس ينقل الجراثيم.'},
+  {y:'m',p:'🥄🪥<small>مشاركة الملعقة وفرشاة الأسنان</small>',q:'ما طريقة انتقال العدوى في الصورة؟',a:'الأدوات الملوثة',e:'مشاركة الأدوات الشخصية تنقل الجراثيم.'}
+ ].map(x=>(x.y==='m'&&!x.o&&(x.o=['ناقل حي (البعوض)','الأدوات الملوثة','العطاس','الماء الملوث']),x))},
+ {ic:'✅',t:'محطة الصح والخطأ',d:'صح ✓ أم خطأ ✗؟',ins:'احكمي على العبارة: صحيحة أم خاطئة؟',qs:[
+  {y:'t',q:'ينبغي تغطية الأنف والفم بمناديل ورقية عند العطس.',a:true,e:'تغطية الأنف والفم تمنع انتشار الرذاذ والجراثيم.'},
+  {y:'t',q:'الفيروسات مخلوقات مجهرية ضارة بجميع أنواعها.',a:true,e:'الفيروسات دقيقة جدًّا لا تُرى إلا بالمجهر، وتسبب أمراضًا مثل الزكام والإنفلونزا.'},
+  {y:'t',q:'أعراض الإنفلونزا أخف من أعراض الزكام.',a:false,e:'العكس صحيح: أعراض الإنفلونزا أشد من أعراض الزكام.'},
+  {y:'t',q:'الرشح والحصبة والزكام وكورونا المستجد أمراض تسببها البكتيريا.',a:false,e:'هذه الأمراض تسببها الفيروسات لا البكتيريا.'},
+  {y:'t',q:'توجد بكتيريا نافعة في الجهاز العصبي.',a:false,e:'البكتيريا النافعة توجد في الجهاز الهضمي.'}
+ ]}
+];
+const TOTAL=STAGES.reduce((s,x)=>s+x.qs.length,0);
+
+const KEY='dr3-almanaa-ghanouna-v1';
+let S={name:'',res:{}}; // res[stageIndex] = array of booleans (best run)
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.res)S=v}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const show=id=>{['home','map','quiz','sEnd','cert'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==id));window.scrollTo({top:0,behavior:'smooth'})};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1600)};
+const score=i=>(S.res[i]||[]).filter(Boolean).length;
+const totalScore=()=>STAGES.reduce((s,_,i)=>s+score(i),0);
+const doneAll=()=>STAGES.every((_,i)=>S.res[i]);
+const starsOf=(c,n)=>{const r=c/n;return r>=.9?3:r>=.6?2:r>0?1:0};
+const starStr=k=>'★'.repeat(k)+'☆'.repeat(3-k);
+
+function renderMap(){
+  $('#hi').textContent='أهلًا يا '+(S.name||'بطلة')+' 👋';
+  $('#tot').textContent='⭐ '+AR(totalScore())+' / '+AR(TOTAL);
+  const box=$('#stations');box.innerHTML='';
+  let nextSet=false;
+  STAGES.forEach((st,i)=>{
+    const done=!!S.res[i];const open=i===0||!!S.res[i-1]||done;
+    const b=document.createElement('button');
+    b.className='stn'+(done?' done':'')+(!open?' lock':'');
+    if(open&&!done&&!nextSet){b.classList.add('next');nextSet=true}
+    b.innerHTML='<span class="ic">'+(open?st.ic:'🔒')+'</span><span><b>المحطة '+AR(i+1)+': '+esc(st.t)+'</b><small>'+esc(st.d)+' • '+AR(st.qs.length)+' أسئلة</small></span><span class="st">'+(done?starStr(starsOf(score(i),st.qs.length)):'')+'</span>';
+    b.onclick=()=>open?startStage(i):toast('أكملي المحطة السابقة أولًا 🔒');
+    box.appendChild(b);
+  });
+  $('#toCert').classList.toggle('hidden',!doneAll());
+}
+
+let cur={s:0,i:0,list:[],res:[],answered:false,sel:new Set()};
+function startStage(s){
+  const st=STAGES[s];
+  cur={s,i:0,list:shuffle(st.qs),res:[],answered:false,sel:new Set()};
+  show('quiz');renderQ();
+}
+function renderQ(){
+  const st=STAGES[cur.s],q=cur.list[cur.i];
+  cur.answered=false;cur.sel=new Set();
+  $('#qStage').textContent='المحطة '+AR(cur.s+1)+' '+st.ic;
+  $('#qNum').textContent='السؤال '+AR(cur.i+1)+' من '+AR(cur.list.length);
+  $('#qBar').style.width=(cur.i/cur.list.length*100)+'%';
+  $('#qTitle').textContent=st.t;
+  $('#qIns').textContent=q.y==='s'?'اختاري إجابتين ثم اضغطي «تحقّقي».':st.ins;
+  const pic=$('#qPic');pic.classList.toggle('hidden',!q.p);pic.innerHTML=q.p||'';
+  $('#qText').textContent=q.q;
+  const box=$('#qOpts');box.innerHTML='';box.className='opts';
+  let opts;
+  if(q.y==='c'){opts=['معدٍ','غير معدٍ'];box.classList.add('two')}
+  else if(q.y==='t'){opts=['صحيحة ✓','خاطئة ✗'];box.classList.add('two')}
+  else opts=shuffle(q.o);
+  opts.forEach((o,k)=>{
+    const b=document.createElement('button');b.className='opt';b.type='button';b.dataset.v=o;
+    b.innerHTML=(box.classList.contains('two')?'':'<span class="k">'+KEYS[k]+'</span>')+'<span>'+esc(o)+'</span>';
+    b.onclick=()=>pick(b,o);box.appendChild(b);
+  });
+  $('#qFb').className='hidden';$('#qFb').innerHTML='';
+  $('#qNext').classList.add('hidden');
+  $('#qCheck').classList.toggle('hidden',q.y!=='s');
+  const c=$('#quiz');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');
+}
+function isRight(q,o){
+  if(q.y==='t')return (o.startsWith('صحيحة'))===q.a;
+  return o===q.a;
+}
+function pick(b,o){
+  if(cur.answered)return;
+  const q=cur.list[cur.i];
+  if(q.y==='s'){
+    if(cur.sel.has(o)){cur.sel.delete(o);b.classList.remove('sel')}
+    else{if(cur.sel.size>=q.n){toast('اختاري '+AR(q.n)+' فقط');return}cur.sel.add(o);b.classList.add('sel')}
+    return;
+  }
+  const ok=isRight(q,o);
+  document.querySelectorAll('#qOpts .opt').forEach(x=>{
+    x.disabled=true;if(isRight(q,x.dataset.v))x.classList.add('ok');
+  });
+  if(!ok){b.classList.add('no','shake')}
+  finish(ok);
+}
+$('#qCheck').onclick=()=>{
+  const q=cur.list[cur.i];if(cur.answered)return;
+  if(cur.sel.size<q.n){toast('اختاري '+AR(q.n)+' إجابات أولًا');return}
+  const ok=[...cur.sel].every(v=>q.a.includes(v));
+  document.querySelectorAll('#qOpts .opt').forEach(x=>{
+    x.disabled=true;x.classList.remove('sel');
+    if(q.a.includes(x.dataset.v))x.classList.add('ok');
+    else if(cur.sel.has(x.dataset.v))x.classList.add('no','shake');
+  });
+  $('#qCheck').classList.add('hidden');
+  finish(ok);
+};
+const PRAISE=['أحسنتِ! 🌟','رائعة! 💪','إجابة ذكية! 🧠','ممتازة! 🛡️','بطلة! 🏆'];
+function finish(ok){
+  cur.answered=true;cur.res.push(ok);
+  const q=cur.list[cur.i],fb=$('#qFb');
+  fb.className='fb '+(ok?'ok':'no')+' pop';
+  fb.innerHTML='<b>'+(ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]:'ليست صحيحة، لا بأس 🌱')+'</b>'+esc(q.e);
+  const last=cur.i===cur.list.length-1;
+  $('#qNext').textContent=last?'إنهاء المحطة 🏁':'التالي ⬅️';
+  $('#qNext').classList.remove('hidden');
+  $('#qNext').focus({preventScroll:true});
+}
+$('#qNext').onclick=()=>{
+  if(cur.i<cur.list.length-1){cur.i++;renderQ();return}
+  endStage();
+};
+function endStage(){
+  const st=STAGES[cur.s],c=cur.res.filter(Boolean).length,n=cur.list.length;
+  // keep the best result
+  if(!S.res[cur.s]||c>=score(cur.s)){S.res[cur.s]=cur.res.slice()}
+  save();
+  const k=starsOf(c,n);
+  $('#eIc').textContent=k===3?'🏆':k===2?'🎉':'💪';
+  $('#eTitle').textContent='أنهيتِ '+st.t;
+  $('#eStars').textContent=starStr(k);
+  $('#eMsg').innerHTML='إجاباتكِ الصحيحة: <b>'+AR(c)+' من '+AR(n)+'</b>'+(k===3?' — درعكِ قوي جدًّا!':k===2?' — أحسنتِ، وتستطيعين الأفضل!':' — راجعي الدرس وأعيدي المحاولة.');
+  const wrong=cur.list.filter((q,i)=>!cur.res[i]);
+  $('#eRv').innerHTML=wrong.length?'<div class="rv card" style="margin-top:12px"><b>📝 راجعي هذه الأسئلة:</b><ul style="margin:6px 0 0;padding-inline-start:20px">'+wrong.map(q=>'<li>'+esc(q.q)+' ← <b style="color:var(--ok)">'+esc(q.y==='t'?(q.a?'صحيحة':'خاطئة'):Array.isArray(q.a)?q.a.join('، '):q.a)+'</b></li>').join('')+'</ul></div>':'';
+  const last=cur.s===STAGES.length-1;
+  $('#eMap').textContent=last?(doneAll()?'🏅 شهادتي':'🗺️ الخريطة'):'المحطة التالية ⬅️';
+  show('sEnd');
+}
+$('#eRetry').onclick=()=>startStage(cur.s);
+$('#eMap').onclick=()=>{
+  if(cur.s<STAGES.length-1){startStage(cur.s+1);return}
+  doneAll()?openCert():(renderMap(),show('map'));
+};
+function openCert(){
+  const c=totalScore();
+  $('#cName').textContent=S.name||'البطلة';
+  $('#cStars').textContent=starStr(starsOf(c,TOTAL));
+  $('#cNum').textContent='الدرجة: '+AR(c)+' من '+AR(TOTAL);
+  let d='';try{d=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(new Date())}catch(e){d=new Date().toLocaleDateString('ar')}
+  $('#cDate').textContent=d;
+  show('cert');
+}
+$('#go').onclick=()=>{
+  const v=$('#nm').value.trim();
+  if(!v){toast('اكتبي اسمكِ أولًا ✍️');$('#nm').focus();return}
+  S.name=v;save();renderMap();show('map');
+};
+$('#nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click()});
+$('#qMap').onclick=()=>{renderMap();show('map')};
+$('#toCert').onclick=openCert;
+$('#cMap').onclick=()=>{renderMap();show('map')};
+const resetAll=()=>{if(!confirm('هل تريدين البدء من جديد؟ ستُمسح نجومكِ.'))return;S={name:S.name,res:{}};save();renderMap();show('map')};
+$('#reset').onclick=resetAll;$('#cAgain').onclick=resetAll;
+$('#ordBtn').onclick=()=>{$('#ord').hidden=!$('#ord').hidden};
+
+if(S.name){$('#nm').value=S.name}
+if(S.name&&Object.keys(S.res).length){renderMap();show('map')}
+})();
+</script>
+</body>
+</html>
