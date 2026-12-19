@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>من أسرع إجابة؟ — بوتيك العلوم</title>
+<meta name="claude:search" content="لعبة مراجعة صفية للعلوم بعنوان من أسرع إجابة، تدور في بوتيك وردي أنيق. تضغط الطالبة الجرس وتجيب، وكل إجابة صحيحة تتيح لها اختيار قطعة من فساتين أو إكسسوارات أو حلقات أو شنط أو كعب لتلبسها دميتها. تشبه ألعاب التلبيس ومسابقات الجرس، وتنتهي بمنصة الفائزة.">
+<style>
+@font-face{font-family:Almarai;src:url('fonts/Almarai-Regular.ttf') format('truetype');font-weight:400}
+@font-face{font-family:Almarai;src:url('fonts/Almarai-Bold.ttf') format('truetype');font-weight:700 800}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:#2b1a22;overflow:hidden;font-family:Almarai,sans-serif}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1600px;height:900px;transform-origin:center center;overflow:hidden;background:#f6dfe3}
+.screen{position:absolute;inset:0;display:none;background-size:cover;background-position:center}
+.screen.on{display:block;animation:fadein .35s ease}
+body.notest .screen.on{animation:none}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.abs{position:absolute}
+.plaque-text{display:flex;align-items:center;justify-content:center;text-align:center;color:#6b2a3c;font-weight:800;line-height:1.35;padding:10px 26px}
+.btn{position:absolute;border:none;cursor:pointer;font-family:inherit;font-weight:800;color:#fff;
+ background:linear-gradient(180deg,#e9b84a,#c8902a);border:3px solid #fff3d6;border-radius:40px;
+ box-shadow:0 6px 0 #9c6a18,0 10px 22px rgba(120,60,20,.35);padding:10px 34px;font-size:32px;transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #9c6a18}
+.btn.pink{background:linear-gradient(180deg,#f29ab6,#d96a8f);box-shadow:0 6px 0 #a8486a,0 10px 22px rgba(120,30,60,.3)}
+.btn.green{background:linear-gradient(180deg,#5fc18a,#2f9a62);box-shadow:0 6px 0 #1f6e45,0 10px 22px rgba(20,80,40,.3)}
+.btn.red{background:linear-gradient(180deg,#f07f7f,#cf4b4b);box-shadow:0 6px 0 #962f2f,0 10px 22px rgba(120,20,20,.3)}
+.btn.small{font-size:24px;padding:7px 22px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.glass{background:rgba(255,248,240,.82);border:3px solid rgba(214,168,74,.85);border-radius:26px;box-shadow:0 10px 30px rgba(120,50,70,.25)}
+.toast{position:absolute;left:50%;top:40px;transform:translateX(-50%);background:rgba(107,42,60,.92);color:#fff;font-size:30px;font-weight:700;
+ padding:12px 34px;border-radius:30px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:50;white-space:nowrap}
+.toast.show{opacity:1}
+/* setup */
+#s-start .title{left:402px;top:38px;width:804px;height:150px;font-size:76px;color:#8a2d4d;text-shadow:0 3px 0 #fff3d6}
+#setup{left:110px;top:250px;width:1380px;height:560px;padding:20px 28px}
+#setup h2{margin:0 0 10px;font-size:34px;color:#8a2d4d;text-align:center}
+#plist{display:grid;grid-template-columns:repeat(7,1fr);gap:14px}
+.pcard{min-width:0;background:rgba(255,255,255,.8);border:2px solid #f0c9d4;border-radius:20px;padding:8px 6px 10px;text-align:center;position:relative}
+.pcard .head{height:150px;display:flex;align-items:flex-end;justify-content:center;cursor:pointer}
+.pcard .head img{height:150px;max-width:100%;object-fit:contain;object-position:bottom}
+.pcard input{width:100%;font-family:inherit;font-size:24px;font-weight:700;text-align:center;border:2px solid #f0c9d4;border-radius:12px;padding:6px 2px;color:#6b2a3c;user-select:text;-webkit-user-select:text}
+.pcard .x{position:absolute;top:4px;left:6px;width:30px;height:30px;border-radius:50%;border:none;background:#f3d3dc;color:#8a2d4d;font-size:20px;font-weight:800;cursor:pointer}
+.pcard .hint{font-size:16px;color:#a5788a;margin-top:4px}
+#setup .row{display:flex;gap:16px;align-items:center;justify-content:center;margin-top:18px;font-size:26px;color:#6b2a3c;font-weight:700}
+.seg{display:flex;border:3px solid #d9a848;border-radius:30px;overflow:hidden}
+.seg button{font-family:inherit;font-size:24px;font-weight:700;border:none;background:#fff;color:#8a2d4d;padding:8px 22px;cursor:pointer}
+.seg button.on{background:#d9a848;color:#fff}
+/* question */
+#qbox{left:349px;top:77px;width:900px;height:330px}
+#qbox .inner{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#5c2235;font-weight:800;text-align:center;line-height:1.45;padding:12px 40px}
+.opt{position:absolute;width:397px;height:124px;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:800;color:#5c2235;cursor:pointer;padding:6px 26px;text-align:center;line-height:1.3;border-radius:60px;transition:background .2s}
+.opt .let{flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:#d9a848;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px}
+.opt.right{background:rgba(95,193,138,.55);animation:pulse .6s ease 2}
+.opt.wrong{background:rgba(240,127,127,.55);animation:shake .4s}
+.opt.dim{opacity:.35}
+@keyframes pulse{50%{transform:scale(1.05)}}
+@keyframes shake{25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
+#ansbox{left:392px;top:450px;width:828px;height:287px;display:none;align-items:center;justify-content:center;flex-direction:column;
+ font-size:36px;font-weight:800;color:#1f6e45;text-align:center;padding:14px 30px;background:rgba(255,250,240,.92);border:3px solid #5fc18a;border-radius:40px;line-height:1.4}
+#qmeta{left:20px;top:84px;max-width:330px;font-size:22px;font-weight:700;color:#8a2d4d;background:rgba(255,248,240,.85);padding:6px 18px;border-radius:20px;border:2px solid #e2b5c3}
+#players{left:1290px;top:118px;width:290px;height:650px;display:flex;flex-direction:column;gap:6px;padding:10px}
+.chip{display:flex;align-items:center;gap:8px;height:84px;border-radius:44px;background:rgba(255,255,255,.88);border:3px solid #f0c9d4;cursor:pointer;padding:0 8px;position:relative;transition:all .2s}
+.chip img{height:76px;width:76px;object-fit:cover;object-position:top;border-radius:50%;background:#fde7ee}
+.chip .nm{font-size:25px;font-weight:800;color:#6b2a3c;flex:1}
+.chip .sc{min-width:46px;height:46px;border-radius:50%;background:#d9a848;color:#fff;font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center}
+.chip .its{position:absolute;bottom:2px;right:90px;font-size:14px;color:#a5788a}
+.chip.active{border-color:#e9b84a;background:#fff4d6;transform:scale(1.06);box-shadow:0 0 0 6px rgba(233,184,74,.35)}
+.chip.out{opacity:.35;pointer-events:none}
+#buzzlabel{left:20px;top:150px;width:330px;font-size:28px;font-weight:800;color:#8a2d4d;text-align:center;display:none;background:rgba(255,248,240,.88);border:3px solid #e9b84a;border-radius:24px;padding:12px 14px;line-height:1.4}
+#qctrl{left:560px;top:800px;width:700px;display:flex;gap:14px;justify-content:center}
+#qctrl .btn{position:static}
+#judge{display:none;gap:14px}
+#endbtn{left:20px;top:20px}
+#fsbtn{left:200px;top:20px}
+/* tables inside question */
+.qt table{border-collapse:collapse;margin:8px auto;font-size:.8em}
+.qt td,.qt th{border:2px solid #d9a848;padding:4px 14px;min-width:80px;height:42px}
+.qt th{background:#f6d9a0}
+.pun td{width:70px;height:46px;font-family:Arial,sans-serif;direction:ltr}
+.pun td.hd{background:#fbe3ec}
+.ekey{display:inline-flex;align-items:center;gap:12px;direction:rtl}
+.ebox{border:3px solid #5c2235;width:110px;text-align:center;font-family:Arial,sans-serif;background:#fff;line-height:1.2;padding:4px 0}
+.ebox .sym{font-size:44px}
+.arr{font-size:22px;line-height:1.9;color:#8a2d4d}
+.lat{font-family:Arial,sans-serif;direction:ltr;unicode-bidi:isolate}
+u.ul{text-decoration-thickness:3px;text-underline-offset:6px;color:#b0306a}
+.blank{display:inline-block;min-width:150px;border-bottom:3px dotted #b0306a;margin:0 8px}
+/* correct */
+#cmsg{left:200px;top:24px;width:1200px;height:130px;font-size:60px;color:#2f8a57;text-shadow:0 3px 0 #fff}
+#cats{left:60px;top:705px;width:1480px;height:180px;display:flex;gap:16px;justify-content:center;align-items:stretch}
+.cat{flex:1;max-width:280px;background:rgba(255,250,244,.9);border:3px solid #e9b84a;border-radius:24px;display:flex;align-items:center;gap:8px;padding:8px 12px;cursor:pointer;position:relative}
+.cat img{height:120px;width:110px;object-fit:contain}
+.cat .t{font-size:30px;font-weight:800;color:#8a2d4d}
+.cat .s{font-size:16px;color:#a5788a;font-weight:700;line-height:1.3}
+.cat .ok{position:absolute;top:-14px;left:-10px;background:#5fc18a;color:#fff;border-radius:20px;font-size:16px;padding:2px 10px;font-weight:800}
+#cprompt{left:560px;width:480px;top:630px;text-align:center;background:rgba(255,248,240,.9);border:3px solid #e9b84a;border-radius:30px;padding:6px 0;font-size:32px;font-weight:800;color:#8a2d4d;text-shadow:0 2px 0 #fff}
+/* corner */
+#csign{font-size:58px;color:#8a2d4d}
+#dollcard{left:30px;top:120px;width:360px;height:760px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:10px}
+#dollcard .nm{font-size:32px;font-weight:800;color:#8a2d4d;margin-top:6px}
+#items{left:420px;top:668px;width:1160px;height:220px;display:flex;gap:12px;align-items:stretch;padding:10px}
+.item{flex:1;background:rgba(255,255,255,.9);border:3px solid #f0c9d4;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:6px;transition:all .2s}
+.item img{max-height:130px;max-width:150px;object-fit:contain}
+.item span{font-size:20px;font-weight:700;color:#6b2a3c;margin-top:4px}
+.item.sel{border-color:#e9b84a;background:#fff4d6;transform:translateY(-10px);box-shadow:0 8px 0 rgba(233,184,74,.5)}
+#confirm{left:1250px;top:590px}
+#cback{left:20px;top:20px}
+/* doll */
+.doll{position:relative}
+.doll .in{position:absolute;left:0;top:0;transform-origin:0 0}
+.doll img{position:absolute;display:block}
+/* winner */
+#wtitle{left:450px;top:77px;width:698px;height:114px;font-size:52px;color:#7a4a00}
+#wdolls{left:0;top:0;width:1600px;height:900px;pointer-events:none}
+.wd{position:absolute;display:flex;flex-direction:column;align-items:center}
+.wd .tag{margin-top:-6px;background:rgba(255,248,240,.92);border:2px solid #e9b84a;border-radius:16px;padding:2px 14px;font-size:22px;font-weight:800;color:#6b2a3c;white-space:nowrap}
+.wd.win .tag{font-size:30px;background:#fff4d6}
+#again{left:1290px;top:810px}
+.confetti{position:absolute;top:-30px;width:14px;height:22px;border-radius:3px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(980px) rotate(720deg)}}
+.sparkle{position:absolute;pointer-events:none;font-size:40px;animation:sp 0.9s ease-out forwards}
+@keyframes sp{from{opacity:1;transform:scale(.3)}to{opacity:0;transform:scale(1.6) translateY(-40px)}}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+
+<!-- START / SETUP -->
+<div class="screen on" id="s-start" style="background-image:url(img/start.webp)">
+  <div class="abs plaque-text title">من أسرع إجابة؟</div>
+  <div class="abs glass" id="setup">
+    <h2>لنكتب أسماء اللاعبات ونختر الدمى</h2>
+    <div id="plist"></div>
+    <div class="row">
+      <span>الأسئلة:</span>
+      <div class="seg" id="qset"><button data-v="0" class="on">كل الأسئلة (٦٠)</button><button data-v="1">اليوم الأول</button><button data-v="2">اليوم الثاني</button></div>
+      <button class="btn small pink" id="addp" style="position:static">+ لاعبة</button>
+    </div>
+  </div>
+  <button class="btn" id="go" style="left:650px;top:820px;font-size:36px;padding:10px 60px">لنبدأ اللعب</button>
+  <button class="btn small pink" id="fs0" style="left:20px;top:20px">ملء الشاشة</button>
+  <button class="btn small" id="resume" style="right:20px;top:20px;display:none">متابعة اللعبة السابقة</button>
+</div>
+
+<!-- QUESTION -->
+<div class="screen" id="s-q" style="background-image:url(img/question.webp)">
+  <div class="abs" id="qbox"><div class="inner qt" id="qtext"></div></div>
+  <div class="opt" data-i="0" style="left:823px;top:450px"></div>
+  <div class="opt" data-i="1" style="left:392px;top:450px"></div>
+  <div class="opt" data-i="2" style="left:823px;top:612px"></div>
+  <div class="opt" data-i="3" style="left:392px;top:612px"></div>
+  <div class="abs" id="ansbox"></div>
+  <div class="abs" id="qmeta"></div>
+  <div class="abs glass" id="players"></div>
+  <div class="abs" id="buzzlabel"></div>
+  <div class="abs" id="qctrl">
+    <button class="btn small pink" id="reveal">إظهار الإجابة</button>
+    <div id="judge"><button class="btn small green" id="jyes">✓ صحيحة</button><button class="btn small red" id="jno">✗ خاطئة</button></div>
+    <button class="btn small" id="skip">سؤال آخر</button>
+  </div>
+  <button class="btn small pink" id="endbtn">إنهاء اللعبة</button>
+  <button class="btn small" id="fsbtn">ملء الشاشة</button>
+</div>
+
+<!-- CORRECT + CHOOSE CORNER -->
+<div class="screen" id="s-ok" style="background-image:url(img/correct.webp)">
+  <div class="abs plaque-text" id="cmsg"></div>
+  <div class="abs" id="cprompt">لنختر ركنًا من البوتيك</div>
+  <div class="abs" id="cats"></div>
+</div>
+
+<!-- CORNER -->
+<div class="screen" id="s-corner">
+  <div class="abs plaque-text" id="csign"></div>
+  <div class="abs glass" id="dollcard"><div id="dollslot"></div><div class="nm" id="dollname"></div></div>
+  <div class="abs" id="items"></div>
+  <button class="btn green" id="confirm" disabled>اعتماد القطعة ✓</button>
+  <button class="btn small pink" id="cback">رجوع للأركان</button>
+</div>
+
+<!-- WINNER -->
+<div class="screen" id="s-win" style="background-image:url(img/winner.webp)">
+  <div class="abs plaque-text" id="wtitle"></div>
+  <div class="abs" id="wdolls"></div>
+  <button class="btn" id="again">لعبة جديدة</button>
+  <button class="btn small pink" id="wback" style="left:20px;top:820px">رجوع للأسئلة</button>
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="modal" style="position:absolute;inset:0;background:rgba(60,20,35,.45);display:none;align-items:center;justify-content:center;z-index:60"><div class="glass" style="width:620px;padding:34px;text-align:center"><div id="mtext" style="font-size:36px;font-weight:800;color:#6b2a3c;margin-bottom:28px">إنهاء اللعبة وإظهار الفائزة؟</div><div style="display:flex;gap:20px;justify-content:center"><button class="btn green" id="myes" style="position:static">نعم</button><button class="btn pink" id="mno" style="position:static">لا</button></div></div></div>
+</div></div>
+
+<script>
+const META={"dress": [{"f": "dress0.webp", "w": 361, "h": 471, "n": "فستان وردي"}, {"f": "dress1.webp", "w": 361, "h": 471, "n": "فستان بنفسجي"}, {"f": "dress2.webp", "w": 358, "h": 471, "n": "فستان نعناعي"}, {"f": "dress3.webp", "w": 363, "h": 458, "n": "فستان سماوي"}, {"f": "dress4.webp", "w": 365, "h": 457, "n": "فستان كريمي"}, {"f": "dress5.webp", "w": 362, "h": 456, "n": "فستان خوخي"}], "acc": [{"f": "acc0.webp", "w": 445, "h": 397, "n": "عقد لؤلؤ"}, {"f": "acc1.webp", "w": 407, "h": 334, "n": "سوار ذهبي"}, {"f": "acc2.webp", "w": 467, "h": 248, "n": "مشبك شعر"}, {"f": "acc3.webp", "w": 445, "h": 308, "n": "تاج"}, {"f": "acc4.webp", "w": 467, "h": 383, "n": "فيونكة"}, {"f": "acc5.webp", "w": 458, "h": 379, "n": "سوار تعليقات"}], "ear": [{"f": "ear0.webp", "w": 359, "h": 346, "n": "حلق لؤلؤ", "single": "ear0s.webp", "sw": 159, "sh": 338}, {"f": "ear1.webp", "w": 469, "h": 243, "n": "حلق دائري ذهبي", "single": "ear1s.webp", "sw": 221, "sh": 235}, {"f": "ear2.webp", "w": 385, "h": 173, "n": "حلق كريستال", "single": "ear2s.webp", "sw": 166, "sh": 165}, {"f": "ear3.webp", "w": 471, "h": 237, "n": "حلق وردة", "single": "ear3s.webp", "sw": 228, "sh": 229}, {"f": "ear4.webp", "w": 453, "h": 364, "n": "حلق قلب", "single": "ear4s.webp", "sw": 206, "sh": 356}, {"f": "ear5.webp", "w": 455, "h": 220, "n": "حلق نجمة", "single": "ear5s.webp", "sw": 215, "sh": 212}], "bag": [{"f": "bag0.webp", "w": 464, "h": 460, "n": "شنطة وردية"}, {"f": "bag1.webp", "w": 465, "h": 461, "n": "شنطة نعناعية"}, {"f": "bag2.webp", "w": 466, "h": 460, "n": "شنطة بيج"}, {"f": "bag3.webp", "w": 469, "h": 443, "n": "شنطة بنفسجية"}, {"f": "bag4.webp", "w": 469, "h": 443, "n": "شنطة بيضاء"}, {"f": "bag5.webp", "w": 471, "h": 443, "n": "شنطة خوخية"}], "shoe": [{"f": "shoe0.webp", "w": 494, "h": 373, "n": "كعب وردي"}, {"f": "shoe1.webp", "w": 491, "h": 375, "n": "كعب ذهبي"}, {"f": "shoe2.webp", "w": 497, "h": 379, "n": "كعب أبيض"}, {"f": "shoe3.webp", "w": 494, "h": 385, "n": "كعب فضي"}, {"f": "shoe4.webp", "w": 499, "h": 384, "n": "كعب بنفسجي"}, {"f": "shoe5.webp", "w": 498, "h": 384, "n": "كعب خوخي"}], "dolls": [{"f": "doll0.webp", "w": 238, "h": 640, "face": {"top": 40, "bot": 137, "x0": 86, "x1": 163, "y": 98}, "collar": 156, "waist": 253, "hem": 572, "hl": {"x": 22, "y": 346}, "hr": {"x": 219, "y": 346}, "shoe": 572, "cx": 119.0}, {"f": "doll1.webp", "w": 242, "h": 640, "face": {"top": 52, "bot": 145, "x0": 94, "x1": 170, "y": 107}, "collar": 163, "waist": 261, "hem": 573, "hl": {"x": 31, "y": 353}, "hr": {"x": 224, "y": 352}, "shoe": 573, "cx": 121.0}, {"f": "doll2.webp", "w": 233, "h": 640, "face": {"top": 34, "bot": 135, "x0": 74, "x1": 158, "y": 94}, "collar": 155, "waist": 252, "hem": 572, "hl": {"x": 16, "y": 345}, "hr": {"x": 215, "y": 346}, "shoe": 572, "cx": 116.5}, {"f": "doll3.webp", "w": 235, "h": 640, "face": {"top": 34, "bot": 132, "x0": 82, "x1": 160, "y": 92}, "collar": 151, "waist": 249, "hem": 571, "hl": {"x": 16, "y": 344}, "hr": {"x": 217, "y": 344}, "shoe": 571, "cx": 117.5}, {"f": "doll4.webp", "w": 254, "h": 640, "face": {"top": 40, "bot": 139, "x0": 91, "x1": 173, "y": 99}, "collar": 159, "waist": 255, "hem": 572, "hl": {"x": 32, "y": 348}, "hr": {"x": 230, "y": 348}, "shoe": 572, "cx": 127.0}, {"f": "doll5.webp", "w": 233, "h": 640, "face": {"top": 35, "bot": 137, "x0": 75, "x1": 158, "y": 96}, "collar": 155, "waist": 253, "hem": 572, "hl": {"x": 16, "y": 346}, "hr": {"x": 214, "y": 345}, "shoe": 572, "cx": 116.5}, {"f": "doll6.webp", "w": 238, "h": 640, "face": {"top": 40, "bot": 137, "x0": 74, "x1": 151, "y": 98}, "collar": 156, "waist": 253, "hem": 572, "hl": {"x": 18, "y": 346}, "hr": {"x": 215, "y": 346}, "shoe": 572, "cx": 119.0}]};
+const QS=[{"k": "mcq", "q": "ما سبب تكوّن براكين جزر هاواي؟", "o": ["منطقة الانهدام", "البقعة الساخنة", "حدود الصفائح المتباعدة", "حدود الصفائح المتقاربة"], "a": 1, "src": ["الأحساء", "حائل (أساسي)", "إضافي ٢", "الشرقية"], "cat": "dress", "topic": "الزلازل والبراكين", "day": 1}, {"k": "mcq", "q": "أيّ الموجات الزلزالية الآتية ينتقل في باطن الأرض بسرعة أكبر؟", "o": ["الموجات السطحية", "الموجات الثانوية", "الموجات الأولية", "تسونامي"], "a": 2, "src": ["الأحساء", "تبوك"], "cat": "dress", "topic": "الزلازل والبراكين", "day": 1}, {"k": "mcq", "q": "أي مما يأتي موجات مائية تكونت بفعل حدوث زلزال تحت المحيط؟", "o": ["الموجات الأولية", "الموجات الثانوية", "الموجات السطحية", "تسونامي"], "a": 3, "src": ["حائل (أساسي)", "حائل (مدمج)", "إضافي ١", "الأحساء"], "cat": "dress", "topic": "الزلازل والبراكين", "day": 1}, {"k": "mcq", "q": "أقل الموجات الزلزالية سرعة وأكثرها دمارًا هي:", "o": ["الأولية", "الثانوية", "السطحية", "التسونامي"], "a": 2, "src": ["إضافي ١", "جدة"], "cat": "dress", "topic": "الزلازل والبراكين", "day": 1}, {"k": "mcq", "q": "تحدث معظم الزلازل والبراكين:", "o": ["عند حدود الصفائح", "داخل الصفائح", "عند دائرة الاستواء", "الدرعية"], "a": 0, "src": ["حائل (مدمج)", "جدة"], "cat": "dress", "topic": "الزلازل والبراكين", "day": 1}, {"k": "mcq", "q": "يقيس مقياس ريختر:", "o": ["قوة الزلزال", "اتجاه الزلزال", "شدة الزلزال", "تسجيل الموجات"], "a": 0, "src": ["حائل (مدمج)", "تبوك", "إضافي ١"], "cat": "dress", "topic": "الزلازل والبراكين", "day": 1}, {"k": "mcq", "q": "ماذا تسمى النقطة التي توجد على سطح الأرض، وتقع مباشرة فوق بؤرة الزلزال؟", "o": ["مركز الزلزال", "المركز السطحي", "الصدع", "البؤرة"], "a": 1, "src": ["الجوف", "حائل (أساسي)", "إضافي ١"], "cat": "dress", "topic": "الزلازل والبراكين", "day": 1}, {"k": "fill", "q": "النقطة داخل الأرض التي تبدأ الحركة عندها وتتحرر الطاقة. ( {} )", "a": "بؤرة الزلزال", "src": ["الأحساء", "تبوك"], "cat": "dress", "topic": "الزلازل والبراكين", "day": 1}, {"k": "mcq", "q": "الصدع العادي يحدث بسبب التعرض لقوى:", "o": ["الضغط", "الشد", "القص", "الدفع"], "a": 1, "src": ["إضافي ٢", "تبوك", "الأحساء"], "cat": "dress", "topic": "الزلازل والبراكين", "day": 1}, {"k": "mcq", "q": "الظاهرة الطبيعية التي لها قاعدة واسعة جدًّا، وجوانب قليلة الانحدار، وتتدفق منها اللابة البازلتية تُعرف بـ:", "o": ["البراكين الدرعية", "البراكين المخروطية", "البقع الساخنة", "ثوران الشقوق"], "a": 0, "src": ["جدة", "حائل (أساسي)", "الأحساء"], "cat": "dress", "topic": "الزلازل والبراكين", "day": 1}, {"k": "mcq", "q": "أي أنواع البراكين الآتية يتكون من تعاقب طبقات من اللابة والمقذوفات البركانية؟", "o": ["الدرعية", "قبة اللابة", "المخروطية", "المركبة"], "a": 3, "src": ["حائل (مدمج)", "الجوف", "تبوك", "إضافي ٢"], "cat": "dress", "topic": "الزلازل والبراكين", "day": 1}, {"k": "open", "q": "فسّر: تنفجر الصهارة الغنية بالسليكا ذات اللزوجة العالية بقوة.", "a": "لأن السليكا ذات لزوجة عالية تقاوم التدفق، مما يؤدي إلى حبس بخار الماء والغازات الأخرى، ولذلك ينفجر البركان بقوة.", "src": ["الجوف", "تبوك", "جدة"], "cat": "dress", "topic": "الزلازل والبراكين", "day": 1}, {"k": "mcq", "q": "عند حدوث زلزال وأنت داخل مبنى، ما التصرّف الأكثر أمانًا؟", "o": ["الابتعاد عن النوافذ أو الأشياء القابلة للسقوط", "الوقوف قرب النوافذ لمعرفة ما يحدث", "الركض إلى الخارج بسرعة", "استخدام المصعد للخروج"], "a": 0, "src": ["الأحساء", "الشرقية"], "cat": "dress", "topic": "الزلازل والبراكين", "day": 1}, {"k": "mcq", "q": "الذرة كرة من الشحنات الموجبة تنغمس فيها إلكترونات سالبة:", "o": ["تصوّر دالتون", "نموذج رذرفورد", "نموذج طومسون", "نموذج بور"], "a": 2, "src": ["إضافي ٢", "جدة", "حائل (مدمج)", "تبوك", "الجوف", "الأحساء"], "cat": "acc", "topic": "الذرة والعناصر والجدول الدوري", "day": 1}, {"k": "mcq", "q": "تتكون نواة الذرة من:", "o": ["البروتونات والنيوترونات", "البروتونات", "النيوترونات", "الإلكترونات"], "a": 0, "src": ["الشرقية", "إضافي ١"], "cat": "acc", "topic": "الذرة والعناصر والجدول الدوري", "day": 1}, {"k": "mcq", "q": "تسمى ذرات العنصر نفسه التي لها أعداد نيوترونات مختلفة:", "o": ["بروتونات", "نظائر", "أيونات", "إلكترونات"], "a": 1, "src": ["حائل (أساسي)", "الشرقية", "تبوك", "الجوف", "إضافي ١"], "cat": "acc", "topic": "الذرة والعناصر والجدول الدوري", "day": 1}, {"k": "mcq", "q": "إذا كان العدد الذري للبورون ٥ فإن نظير بورون-١١ يتكون من:", "o": ["٥ نيوترونات", "١١ إلكترونًا", "٥ بروتونات و٦ نيوترونات", "٦ بروتونات و٥ نيوترونات"], "a": 2, "src": ["الأحساء", "إضافي ٢"], "cat": "acc", "topic": "الذرة والعناصر والجدول الدوري", "day": 1}, {"k": "mcq", "q": "إذا كان العدد الكتلي لنظير الكربون ١٤ والعدد الذري له ٦ فإن عدد النيوترونات يساوي:", "o": ["٦", "٧", "٨", "١٤"], "a": 2, "src": ["إضافي ١", "الجوف"], "cat": "acc", "topic": "الذرة والعناصر والجدول الدوري", "day": 1}, {"k": "fill", "q": "مجموع عدد البروتونات والنيوترونات في نواة الذرة. ( {} )", "a": "العدد الكتلي", "src": ["حائل (مدمج)", "حائل (أساسي)"], "cat": "acc", "topic": "الذرة والعناصر والجدول الدوري", "day": 1}, {"k": "key", "q": "اكتب محتويات مفتاح صندوق العنصر بالجدول الدوري الذي أمامك:", "a": ["العدد الذري", "رمز العنصر", "اسم العنصر", "الكتلة الذرية"], "src": ["حائل (مدمج)", "إضافي ١", "تبوك", "الأحساء"], "cat": "acc", "topic": "الذرة والعناصر والجدول الدوري", "day": 1}, {"k": "mcq", "q": "أي الفلزات القلوية الآتية أكثر نشاطًا كيميائيًا؟", "o": ["Li", "K", "Na", "Cs"], "a": 3, "ltr": true, "src": ["الشرقية", "إضافي ١", "جدة"], "cat": "acc", "topic": "الذرة والعناصر والجدول الدوري", "day": 1}, {"k": "open", "q": "لماذا تُعدّ بعض الغازات نبيلة؟", "a": "لأنها توجد منفردة ولا تتحد مع غيرها من العناصر دائمًا (مستوى طاقتها الخارجي ممتلئ فهي مستقرة).", "src": ["حائل (أساسي)", "الشرقية", "حائل (مدمج)", "الجوف", "إضافي ١"], "cat": "acc", "topic": "الذرة والعناصر والجدول الدوري", "day": 1}, {"k": "open", "q": "وضّح الاختلافات الأساسية بين اللانثانيدات والأكتينيدات.", "a": "جميع الأكتينيدات عناصر مشعة بينما اللانثانيدات ليست كذلك، ومعظم الأكتينيدات عناصر مصنّعة لا توجد بشكل طبيعي في الأرض.", "src": ["حائل (أساسي)", "الشرقية", "حائل (مدمج)", "تبوك"], "cat": "acc", "topic": "الذرة والعناصر والجدول الدوري", "day": 1}, {"k": "mcq", "q": "ما أهمية المحفزات في التفاعل الكيميائي؟", "o": ["تزيد من فترة صلاحية الطعام", "تقلل من فترة صلاحية الطعام", "تقلل من سرعة التفاعل الكيميائي", "تزيد من سرعة التفاعل الكيميائي"], "a": 3, "src": ["الشرقية", "الأحساء", "جدة"], "cat": "acc", "topic": "الذرة والعناصر والجدول الدوري", "day": 1}, {"k": "mcq", "q": "ما العملية التي يتحول فيها عنصر إلى عنصر آخر؟", "o": ["عمر النصف", "سلسلة التفاعلات", "التفاعل الكيميائي", "التحول"], "a": 3, "src": ["حائل (مدمج)", "حائل (أساسي)"], "cat": "acc", "topic": "الذرة والعناصر والجدول الدوري", "day": 1}, {"k": "mcq", "q": "إذا علمت أن فترة عمر النصف لنظير مشع هي ١٠٠ سنة وكان لدينا ٤٠ جم منه، فكم يتبقى منه بعد ٢٠٠ سنة؟", "o": ["١٠ جم", "٢٠ جم", "٤٠ جم", "١٢٠ جم"], "a": 0, "src": ["تبوك", "الجوف", "الشرقية", "جدة", "إضافي ١"], "cat": "acc", "topic": "الذرة والعناصر والجدول الدوري", "day": 1}, {"k": "fill", "q": "ينتج عن تحلل ألفا نقصان العدد الذري بمقدار {} .", "a": "٢", "src": ["إضافي ١", "جدة"], "cat": "acc", "topic": "الذرة والعناصر والجدول الدوري", "day": 1}, {"k": "fill", "q": "رتّب العالم مندليف العناصر في الجدول الدوري حسب تزايد أعدادها {} .", "a": "الكتلية", "src": ["تبوك", "الجوف"], "cat": "acc", "topic": "الذرة والعناصر والجدول الدوري", "day": 1}, {"k": "mcq", "q": "أي مما يأتي يصف العامل الذي لا يتغير في التجربة؟", "o": ["الفرضية", "الثابت", "التابع", "المستقل"], "a": 1, "src": ["حائل (أساسي)", "الأحساء"], "cat": "ear", "topic": "طبيعة العلم", "day": 2}, {"k": "mcq", "q": "ما نوع البحث الذي يجيب عن الأسئلة العلمية باختبار الفرضية؟", "o": ["البحث الوصفي", "البحث التحليلي", "البحث التجريبي", "البحث التقني"], "a": 2, "src": ["حائل (أساسي)", "إضافي ٢", "تبوك"], "cat": "ear", "topic": "طبيعة العلم", "day": 2}, {"k": "mcq", "q": "يُجيب عن الأسئلة العلمية من خلال الملاحظة:", "o": ["بحث تجريبي", "بحث وصفي", "بحث نظري", "حل المشكلات"], "a": 1, "src": ["الجوف", "الشرقية", "جدة", "حائل (أساسي)", "إضافي ١"], "cat": "ear", "topic": "طبيعة العلم", "day": 2}, {"k": "mcq", "q": "عند اختبار تأثير مضادات حيوية مختلفة على نمو البكتيريا في تجربة ما، فإن المضادات الحيوية فيها تمثل:", "o": ["العينة الضابطة", "الفرضية", "العامل الثابت", "المتغير المستقل"], "a": 3, "src": ["تبوك", "إضافي ٢", "جدة"], "cat": "ear", "topic": "طبيعة العلم", "day": 2}, {"k": "mcq", "q": "ما الخطوة الأولى للبحث عن حل مشكلة ما؟", "o": ["اختبار الفرضية", "تحديد المشكلة", "تحليل البيانات", "استخلاص النتائج"], "a": 1, "src": ["إضافي ١", "حائل (أساسي)"], "cat": "ear", "topic": "طبيعة العلم", "day": 2}, {"k": "fill", "q": "تطبيق العلم لصناعة منتجات أو أدوات يمكن أن يستخدمها الناس. ( {} )", "a": "التقنية", "src": ["الأحساء", "تبوك"], "cat": "ear", "topic": "طبيعة العلم", "day": 2}, {"k": "fill", "q": "توقع أو عبارة قابلة للاختبار. ( {} )", "a": "الفرضية", "src": ["إضافي ١", "حائل (أساسي)"], "cat": "ear", "topic": "طبيعة العلم", "day": 2}, {"k": "open", "q": "ما أهمية تكرار التجربة أكثر من مرة؟", "a": "للتأكد من صحة النتائج ودقتها.", "src": ["حائل (مدمج)", "تبوك", "الأحساء"], "cat": "ear", "topic": "طبيعة العلم", "day": 2}, {"k": "mcq", "q": "ما الحمض النووي الذي يحمل الشفرة الوراثية من النواة إلى الرايبوسومات؟", "o": ["DNA", "RNA", "البروتين", "الجين"], "a": 1, "src": ["الشرقية", "الأحساء", "حائل (أساسي)", "حائل (مدمج)", "جدة", "إضافي ١"], "cat": "bag", "topic": "الخلية", "day": 2}, {"k": "correct", "q": "mRNA يُسمّى __الناقل__ ويلعب دورًا مهمًّا في بناء البروتينات.", "a": "الرسول", "src": ["الشرقية", "الجوف", "حائل (مدمج)"], "cat": "bag", "topic": "الخلية", "day": 2}, {"k": "mcq", "q": "يتكون الحمض النووي RNA من القواعد النيتروجينية التالية ما عدا:", "o": ["الأدنين", "الجوانين", "السايتوسين", "الثايمين"], "a": 3, "src": ["إضافي ١", "تبوك", "الجوف"], "cat": "bag", "topic": "الخلية", "day": 2}, {"k": "mcq", "q": "تتضاعف الكروموسومات خلال دورة الخلية في الطور:", "o": ["البيني", "الاستوائي", "الانفصالي", "النهائي"], "a": 0, "src": ["حائل (أساسي)", "الأحساء", "حائل (مدمج)", "الشرقية"], "cat": "bag", "topic": "الخلية", "day": 2}, {"k": "mcq", "q": "تصطف أزواج الكروماتيدات في وسط الخلية في الطور:", "o": ["البيني", "الاستوائي", "الانفصالي", "النهائي"], "a": 1, "src": ["إضافي ١", "إضافي ٢", "الجوف"], "cat": "bag", "topic": "الخلية", "day": 2}, {"k": "correct", "q": "تنفصل الكروموسومات بعضها عن بعض خلال الانقسام المتساوي في __الطور الاستوائي__.", "a": "الطور الانفصالي", "src": ["حائل (أساسي)", "حائل (مدمج)"], "cat": "bag", "topic": "الخلية", "day": 2}, {"k": "open", "q": "لماذا يُعدّ اختفاء الغلاف النووي مهمًّا خلال عملية الانقسام المتساوي؟", "a": "حتى تتمكن الخيوط المغزلية من الاتصال بالكروموسومات وفصل الكروماتيدات وتوزيعها بالتساوي؛ ولو لم يختفِ لما استطاعت الكروموسومات التحرك نحو أطراف الخلية.", "src": ["الأحساء", "الجوف"], "cat": "bag", "topic": "الخلية", "day": 2}, {"k": "mcq", "q": "إذا كانت خلية الزيتون ثنائية المجموعة الكروموسومية تحتوي على ٤٦ كروموسومًا، فإن عدد الكروموسومات في حبة اللقاح يساوي:", "o": ["١٢", "٢٣", "٤٦", "٩٢"], "a": 1, "src": ["الجوف", "حائل (مدمج)", "إضافي ١"], "cat": "bag", "topic": "الخلية", "day": 2}, {"k": "table", "q": "قارن بين الانقسام المتساوي والانقسام المنصف حسب الجدول التالي:", "cols": ["الانقسام المتساوي", "الانقسام المنصف (الاختزالي)"], "rows": [["أين يحدث", "في الخلايا الجسمية", "في الخلايا الجنسية (الأعضاء التناسلية)"], ["الهدف منه", "النمو وتعويض الخلايا التالفة", "تكوين الخلايا الجنسية (الأمشاج)"], ["عدد الكروموسومات في كل خلية", "مماثل لعددها في الخلية الأم (2n)", "نصف عددها في الخلية الأم (n)"]], "src": ["إضافي ٢", "حائل (مدمج)"], "cat": "bag", "topic": "الخلية", "day": 2}, {"k": "mcq", "q": "ما اسم العملية التي تستعمل فيها الخلية الطاقة لنقل المواد؟", "o": ["الانتشار", "النقل النشط", "الخاصية الأسموزية", "النقل السلبي"], "a": 1, "src": ["الأحساء", "حائل (أساسي)", "الجوف", "إضافي ٢"], "cat": "bag", "topic": "الخلية", "day": 2}, {"k": "mcq", "q": "ماذا يحدث عندما يتساوى عدد الجزيئات في مادة ما في مكانين؟", "o": ["اتزان", "تخمر", "أيض", "تنفس خلوي"], "a": 0, "src": ["إضافي ١", "حائل (أساسي)", "حائل (مدمج)"], "cat": "bag", "topic": "الخلية", "day": 2}, {"k": "mcq", "q": "نستطيع إدخال المواد عند إحاطتها بالغشاء البلازمي تسمى:", "o": ["البلعمة", "النقل السلبي", "الإخراج الخلوي", "الخاصية الأسموزية"], "a": 0, "src": ["حائل (مدمج)", "تبوك", "إضافي ٢"], "cat": "bag", "topic": "الخلية", "day": 2}, {"k": "fill", "q": "تسمى عملية انتشار الماء عبر الغشاء البلازمي {} .", "a": "الخاصية الأسموزية", "src": ["تبوك", "الأحساء", "حائل (أساسي)"], "cat": "bag", "topic": "الخلية", "day": 2}, {"k": "mcq", "q": "ماذا تسمى المخلوقات القادرة على صنع غذائها بنفسها؟", "o": ["المنتجات", "المحللات", "المستهلكات", "آكلات الأعشاب"], "a": 0, "src": ["الأحساء", "حائل (أساسي)", "إضافي ١"], "cat": "bag", "topic": "الخلية", "day": 2}, {"k": "open", "q": "ماذا تتوقع أن يحدث للمستهلكات في بحيرة إذا ماتت جميع المنتجات فيها؟", "a": "ستموت المستهلكات؛ لأنها تعتمد على المنتجات في غذائها.", "src": ["حائل (أساسي)", "حائل (مدمج)"], "cat": "bag", "topic": "الخلية", "day": 2}, {"k": "fill", "q": "عملية يتم من خلالها الحصول على بعض الطاقة المخزنة في جزيئات السكر دون وجود الأكسجين. ( {} )", "a": "التخمر", "src": ["الأحساء", "الشرقية", "حائل (أساسي)", "حائل (مدمج)"], "cat": "bag", "topic": "الخلية", "day": 2}, {"k": "table", "q": "قارن بين البناء الضوئي والتنفس الخلوي حسب الجدول التالي:", "cols": ["البناء الضوئي", "التنفس الخلوي"], "rows": [["مصدر الطاقة", "ضوء الشمس", "الغذاء (الجلوكوز)"], ["تحدث في", "البلاستيدات الخضراء", "السيتوبلازم ثم الميتوكندريا"], ["الهدف منه", "صنع الغذاء وتخزين الطاقة", "إطلاق الطاقة المخزنة في الغذاء"]], "src": ["إضافي ٢", "تبوك", "الشرقية", "جدة"], "cat": "bag", "topic": "الخلية", "day": 2}, {"k": "punnett", "q": "ما الطرز الشكلية الظاهرة في الأبناء في مربع بانيت الذي أمامك؟", "grid": [["", "F", "f"], ["F", "FF", "Ff"], ["F", "FF", "Ff"]], "o": ["كل فرد له صفة تختلف عن الآخر", "نصفها سائد ونصفها متنحٍّ", "جميعها متنحية", "جميعها سائدة"], "a": 3, "src": ["الأحساء", "حائل (أساسي)"], "cat": "shoe", "topic": "الوراثة والتكاثر", "day": 2}, {"k": "rabbits", "q": "تسود صفة الفراء أسود اللون (B) على الفراء أبيض اللون (b) لدى الأرانب. إذا تزاوج أرنب فراؤه أسود اللون (Bb) مع أنثى فراؤها أبيض اللون (bb)، أجب على الأسئلة التالية:", "subs": [["استخدم مربع بانيت لتوقّع الطرز الجينية لأفراد الجيل الأول.", "Bb ، Bb ، bb ، bb"], ["ما هي الطرز الشكلية الناتجة؟", "أرانب سوداء (Bb) وأرانب بيضاء (bb)"], ["ما نسبة ظهور أرانب بيضاء اللون في أفراد الجيل الأول؟", "٥٠٪ (٢ من ٤)"]], "src": ["جدة", "تبوك", "إضافي ١"], "cat": "shoe", "topic": "الوراثة والتكاثر", "day": 2}, {"k": "open", "q": "توقّع: هل تنتقل الطفرة التي تحملها خلايا جلد شخص إلى أبنائه؟ فسّر إجابتك.", "a": "لا تنتقل؛ لأنها حدثت في خلايا جسمية وليست في الخلايا الجنسية.", "src": ["حائل (مدمج)", "الشرقية"], "cat": "shoe", "topic": "الوراثة والتكاثر", "day": 2}, {"k": "fill", "q": "أي تغيير دائم في سلسلة DNA المكونة للجين أو الكروموسوم في الخلية. ( {} )", "a": "الطفرة", "src": ["حائل (مدمج)", "حائل (أساسي)"], "cat": "shoe", "topic": "الوراثة والتكاثر", "day": 2}, {"k": "fill", "q": "انتقال الصفات الوراثية من الآباء إلى الأبناء. ( {} )", "a": "الوراثة", "src": ["الشرقية", "حائل (مدمج)", "حائل (أساسي)"], "cat": "shoe", "topic": "الوراثة والتكاثر", "day": 2}, {"k": "asexual", "q": "ما نوع التكاثر اللاجنسي في المخلوقات الحية التالية؟", "rows": [["الهيدرا", "التبرعم"], ["نجم البحر", "التجدد"]], "src": ["إضافي ١", "تبوك", "حائل (أساسي)", "حائل (مدمج)", "إضافي ٢"], "cat": "shoe", "topic": "الوراثة والتكاثر", "day": 2}, {"k": "correct", "q": "تتكاثر البكتيريا لاجنسيًا __بالتبرعم__.", "a": "بالانشطار", "src": ["جدة", "الأحساء"], "cat": "shoe", "topic": "الوراثة والتكاثر", "day": 2}];
+const CATS={dress:{t:'فساتين',topic:'الزلازل والبراكين',bg:'c_dress',sign:[469,86,660,158]},
+ acc:{t:'إكسسوارات',topic:'الذرة والعناصر',bg:'c_acc',sign:[459,62,685,172]},
+ ear:{t:'حلقات',topic:'طبيعة العلم',bg:'c_ear',sign:[517,72,564,143]},
+ bag:{t:'شنط',topic:'الخلية',bg:'c_bag',sign:[411,57,771,197]},
+ shoe:{t:'كعب',topic:'الوراثة والتكاثر',bg:'c_shoe',sign:[392,57,819,221]}};
+const CORDER=['dress','acc','ear','bag','shoe'];
+const ROSTER=['غلاء','ابتهال','نهاد','أمل','أرياف','جنان','عايشة'];
+const LET=['أ','ب','ج','د'];
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let S=null; // game state
+function fresh(){return {players:ROSTER.map((n,i)=>({name:n,doll:i%7,score:0,wear:{}})),qset:0,used:[],cur:null,nextCat:null,buzz:null,out:[],turn:null};}
+function save(){try{localStorage.setItem('boutique_game',JSON.stringify(S))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem('boutique_game'))}catch(e){return null}}
+
+/* ---------- layout scale ---------- */
+function fit(){const st=$('#stage');const s=Math.min(innerWidth/1600,innerHeight/900);st.style.transform='scale('+s+')';}
+addEventListener('resize',fit);fit();
+function fs(){const d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d);
+ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}
+function show(id){$$('.screen').forEach(s=>s.classList.remove('on'));$('#'+id).classList.add('on');}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200);}
+
+/* ---------- sound effects (no music) ---------- */
+let AC=null;function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC;}
+function tone(f,t0,dur,type,vol){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.value=f;
+ g.gain.setValueAtTime(0.0001,a.currentTime+t0);g.gain.exponentialRampToValueAtTime(vol||0.3,a.currentTime+t0+0.01);
+ g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+t0+dur);o.connect(g);g.connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+dur+0.05);}
+function sBell(){tone(1320,0,1.4,'sine',.35);tone(2640,0,0.9,'sine',.12);tone(3960,0,.5,'sine',.06);}
+function sRight(){tone(1568,0,.5,'sine',.22);tone(2093,.12,.7,'sine',.22);for(let i=0;i<6;i++)tone(2600+Math.random()*1800,.25+i*.06,.18,'sine',.06);}
+function sWrong(){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.setValueAtTime(220,a.currentTime);
+ o.frequency.exponentialRampToValueAtTime(110,a.currentTime+.45);g.gain.setValueAtTime(.3,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.5);
+ o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.55);}
+function sSparkle(){for(let i=0;i<8;i++)tone(2200+Math.random()*2400,i*.05,.22,'sine',.07);}
+function sTap(){tone(900,0,.08,'sine',.12);}
+function sApplause(dur){const a=ac();if(!a)return;dur=dur||3;
+ for(let k=0;k<dur*28;k++){const t=a.currentTime+Math.random()*dur;const len=.03;
+  const b=a.createBuffer(1,a.sampleRate*len,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);
+  const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=900+Math.random()*1800;f.Q.value=.8;
+  const g=a.createGain();g.gain.value=.25*(1-Math.abs(t-a.currentTime-dur/2)/dur);s.connect(f);f.connect(g);g.connect(a.destination);s.start(t);}}
+
+/* ---------- doll rendering ---------- */
+function dollEl(p,height){
+ const m=META.dolls[p.doll],sc=height/m.h,w=m.w;
+ const box=document.createElement('div');box.className='doll';box.style.width=(w*sc)+'px';box.style.height=height+'px';
+ const inn=document.createElement('div');inn.className='in';inn.style.width=w+'px';inn.style.height=m.h+'px';inn.style.transform='scale('+sc+')';box.appendChild(inn);
+ const add=(src,x,y,wd,ht,extra)=>{const i=new Image();i.src='img/'+src;i.style.left=x+'px';i.style.top=y+'px';i.style.width=wd+'px';if(ht)i.style.height=ht+'px';if(extra)i.style.transform=extra;inn.appendChild(i);return i;};
+ add(m.f,0,0,w,m.h);
+ const W=p.wear||{},cx=m.w/2,F=m.face;
+ if(W.shoe!=null){const it=META.shoe[W.shoe];const sw=m.w*0.62,sh=sw*it.h/it.w;add(it.f,cx-sw/2,m.h-sh+6,sw,sh);}
+ if(W.dress!=null){const it=META.dress[W.dress];const top=m.collar-14,bot=m.hem+14,h=bot-top,dw=h*it.w/it.h;add(it.f,cx-dw/2,top,dw,h);add('hair'+p.doll+'.webp',0,0,w,m.h);}
+ if(W.ear!=null){const it=META.ear[W.ear];const ew=Math.max(18,(F.x1-F.x0)*0.24),eh=ew*it.sh/it.sw,ey=F.y+6;
+  add(it.single,F.x0-ew*0.75,ey,ew,eh);add(it.single,F.x1-ew*0.25,ey,ew,eh,'scaleX(-1)');}
+ if(W.acc!=null){const i=W.acc,it=META.acc[i],fw=F.x1-F.x0;
+  if(i===0){const aw=fw*0.95;add(it.f,cx-aw/2,m.collar-4,aw,aw*it.h/it.w*0.55);}
+  else if(i===1||i===5){const aw=46;add(it.f,m.hl.x-aw/2,m.hl.y-34,aw,aw*it.h/it.w);}
+  else if(i===2){const aw=fw*0.62;add(it.f,F.x1-aw*0.55,F.top+8,aw,aw*it.h/it.w,'rotate(-25deg)');}
+  else if(i===3){const aw=fw*1.05;const ah=aw*it.h/it.w;add(it.f,cx-aw/2,F.top-ah*0.72,aw,ah);}
+  else if(i===4){const aw=fw*0.9;const ah=aw*it.h/it.w;add(it.f,F.x0-aw*0.45,F.top-ah*0.55,aw,ah,'rotate(-15deg)');}}
+ if(W.bag!=null){const it=META.bag[W.bag];const bw=m.w*0.42,bh=bw*it.h/it.w;add(it.f,m.hr.x-bw*0.5,m.hr.y-bh*0.18,bw,bh);}
+ return box;}
+
+/* ---------- setup ---------- */
+function renderSetup(){const L=$('#plist');L.innerHTML='';
+ L.style.gridTemplateColumns='repeat('+Math.max(S.players.length,4)+',1fr)';
+ S.players.forEach((p,i)=>{const c=document.createElement('div');c.className='pcard';
+  c.innerHTML='<button class="x" title="حذف">×</button><div class="head"><img src="img/head'+p.doll+'.webp"></div><input value="'+p.name.replace(/"/g,'')+'"><div class="hint">انقري الدمية لتغييرها</div>';
+  c.querySelector('.head').onclick=()=>{p.doll=(p.doll+1)%META.dolls.length;sTap();renderSetup();};
+  c.querySelector('input').oninput=e=>{p.name=e.target.value;save();};
+  c.querySelector('.x').onclick=()=>{if(S.players.length<=2)return toast('أقل عدد لاعبتان');S.players.splice(i,1);renderSetup();};
+  L.appendChild(c);});save();}
+$('#addp').onclick=()=>{if(S.players.length>=8)return toast('أكبر عدد ٨ لاعبات');S.players.push({name:'لاعبة '+AR(S.players.length+1),doll:S.players.length%7,score:0,wear:{}});renderSetup();};
+$$('#qset button').forEach(b=>b.onclick=()=>{$$('#qset button').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.qset=+b.dataset.v;save();});
+$('#go').onclick=()=>{ac();sBell();S.players.forEach(p=>{p.name=(p.name||'').trim()||'لاعبة';p.score=0;p.wear={};});S.used=[];S.nextCat=null;nextQ();};
+$('#fs0').onclick=fs;$('#fsbtn').onclick=fs;
+$('#resume').onclick=()=>{ac();if(S.cur!=null)showQ();else nextQ();};
+
+/* ---------- questions ---------- */
+function pool(cat){return QS.map((q,i)=>i).filter(i=>!S.used.includes(i)&&(S.qset===0||QS[i].day===S.qset)&&(!cat||QS[i].cat===cat));}
+function nextQ(){let p=pool(S.nextCat);if(!p.length)p=pool(null);
+ if(!p.length){toast('انتهت الأسئلة!');return endGame();}
+ const i=p[Math.floor(Math.random()*p.length)];S.used.push(i);S.cur=i;S.buzz=null;S.out=[];S.revealed=false;save();showQ();}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function fmt(s){return esc(s).replace(/__(.+?)__/g,'<u class="ul">$1</u>').replace(/\b(mRNA|tRNA|RNA|DNA|Li|Na|K|Cs)\b/g,'<span class="lat">$1</span>');}
+function grid(g){return '<table class="pun">'+g.map((r,ri)=>'<tr>'+r.map((v,ci)=>'<td class="'+(ri===0||ci===0?'hd':'')+'">'+esc(v)+'</td>').join('')+'</tr>').join('')+'</table>';}
+function qHTML(q){const k=q.k;
+ if(k==='fill'){const p=q.q.split('{}');return fmt(p[0])+'<span class="blank"></span>'+fmt(p[1]);}
+ if(k==='correct')return '<div style="font-size:.75em;color:#b0306a">صوّبي ما تحته خط:</div>'+fmt(q.q);
+ if(k==='punnett')return fmt(q.q)+grid(q.grid);
+ if(k==='key')return fmt(q.q)+'<div class="ekey"><div class="ebox"><div>8</div><div class="sym">O</div><div style="font-family:Almarai;font-size:18px">أكسجين</div><div>15.999</div></div><div class="arr">→ (١)<br>→ (٢)<br>→ (٣)<br>→ (٤)</div></div>';
+ if(k==='rabbits')return '<div style="font-size:.8em">'+fmt(q.q)+'</div><div style="font-size:.72em;text-align:right">'+q.subs.map((s,i)=>AR(i+1)+'- '+fmt(s[0])).join('<br>')+'</div>';
+ if(k==='table')return fmt(q.q)+'<table><tr><th>وجه المقارنة</th>'+q.cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>'+q.rows.map(r=>'<tr><td>'+esc(r[0])+'</td><td></td><td></td></tr>').join('')+'</table>';
+ if(k==='asexual')return fmt(q.q)+'<table><tr><th>المخلوق الحي</th><th>نوع التكاثر اللاجنسي</th></tr>'+q.rows.map(r=>'<tr><td>'+esc(r[0])+'</td><td style="min-width:200px"></td></tr>').join('')+'</table>';
+ return fmt(q.q);}
+function ansHTML(q){const k=q.k;
+ if(k==='mcq'||k==='punnett')return LET[q.a]+') '+fmt(q.o[q.a]);
+ if(k==='key')return q.a.map((a,i)=>'('+AR(i+1)+') '+esc(a)).join('<br>');
+ if(k==='rabbits')return q.subs.map((s,i)=>AR(i+1)+'- '+fmt(s[1])).join('<br>');
+ if(k==='table')return q.rows.map(r=>esc(r[0])+': '+esc(r[1])+' / '+esc(r[2])).join('<br>');
+ if(k==='asexual')return q.rows.map(r=>esc(r[0])+': '+esc(r[1])).join('<br>');
+ return fmt(q.a);}
+function fitText(el,max,min){let s=max;el.style.fontSize=s+'px';while((el.scrollHeight>el.clientHeight+2||el.scrollWidth>el.clientWidth+2)&&s>min){s-=2;el.style.fontSize=s+'px';}}
+function showQ(){const q=QS[S.cur];show('s-q');
+ const t=$('#qtext');t.innerHTML=qHTML(q);t.style.fontSize='';fitText(t,q.k==='rabbits'||q.k==='table'?40:50,20);
+ const isM=q.k==='mcq'||q.k==='punnett';
+ $$('.opt').forEach((o,i)=>{o.className='opt';o.style.display=isM?'flex':'none';if(isM){o.innerHTML='<span class="let">'+LET[i]+'</span><span class="ot">'+fmt(q.o[i])+'</span>';const ot=o.querySelector('.ot');ot.style.fontSize='34px';
+   requestAnimationFrame(()=>{let s=34;while(o.scrollHeight>o.clientHeight+2&&s>18){s-=2;ot.style.fontSize=s+'px';}});}});
+ $('#ansbox').style.display='none';$('#ansbox').innerHTML=ansHTML(q);
+ $('#qmeta').textContent='ركن '+CATS[q.cat].t+' • '+q.topic+' • السؤال '+AR(S.used.length);
+ $('#judge').style.display='none';$('#reveal').style.display='';
+ renderChips();updBuzz();}
+function renderChips(){const P=$('#players');P.innerHTML='';const n=S.players.length,h=Math.min(84,Math.floor((630-(n-1)*6)/n));
+ S.players.forEach((p,i)=>{const c=document.createElement('div');c.className='chip'+(S.buzz===i?' active':'')+(S.out.includes(i)?' out':'');c.style.height=h+'px';
+  const cnt=Object.keys(p.wear).length;
+  c.innerHTML='<img src="img/head'+p.doll+'.webp" style="height:'+(h-8)+'px;width:'+(h-8)+'px"><div class="nm">'+esc(p.name)+'</div><div class="sc">'+AR(p.score)+'</div><div class="its">'+(cnt?'👗 '+AR(cnt)+' من ٥':'')+'</div>';
+  c.onclick=()=>{if(S.revealed)return;S.buzz=i;sBell();save();renderChips();updBuzz();};P.appendChild(c);});}
+function updBuzz(){const q=QS[S.cur],l=$('#buzzlabel');const isM=q.k==='mcq'||q.k==='punnett';
+ if(S.buzz==null){l.style.display='block';l.textContent='من ضغطت الجرس أولًا؟ لننقر اسمها في القائمة';$('#judge').style.display='none';}
+ else{l.style.display='block';l.textContent='تجيب الآن: '+S.players[S.buzz].name;if(!isM)$('#judge').style.display='flex';}}
+$$('.opt').forEach(o=>o.onclick=()=>{const q=QS[S.cur];if(S.revealed)return;if(S.buzz==null){toast('لنحدد أولًا من ضغطت الجرس');return;}
+ const i=+o.dataset.i;if(i===q.a){o.classList.add('right');$$('.opt').forEach((x,j)=>{if(j!==i)x.classList.add('dim')});win();}
+ else{o.classList.add('wrong');setTimeout(()=>o.classList.remove('wrong'),450);lose();}});
+$('#jyes').onclick=()=>{if(S.buzz==null)return;$('#ansbox').style.display='flex';fitText($('#ansbox'),36,18);win();};
+$('#jno').onclick=()=>{if(S.buzz==null)return;lose();};
+function win(){S.revealed=true;sRight();const p=S.players[S.buzz];p.score++;S.turn=S.buzz;save();renderChips();setTimeout(showOK,1500);}
+function lose(){sWrong();toast('إجابة غير صحيحة، لنعطِ الفرصة لغيرها');S.out.push(S.buzz);S.buzz=null;save();
+ if(S.out.length>=S.players.length){setTimeout(()=>$('#reveal').click(),800);}renderChips();updBuzz();}
+$('#reveal').onclick=()=>{const q=QS[S.cur];S.revealed=true;save();
+ if(q.k==='mcq'||q.k==='punnett'){$$('.opt').forEach((o,i)=>o.classList.add(i===q.a?'right':'dim'));}
+ else{$('#ansbox').style.display='flex';fitText($('#ansbox'),36,18);}
+ $('#judge').style.display='none';$('#reveal').style.display='none';$('#buzzlabel').textContent='لننتقل إلى سؤال آخر';};
+$('#skip').onclick=()=>{S.nextCat=null;sTap();nextQ();};
+$('#endbtn').onclick=()=>{$('#modal').style.display='flex';};$('#myes').onclick=()=>{$('#modal').style.display='none';endGame();};$('#mno').onclick=()=>{$('#modal').style.display='none';};
+
+/* ---------- correct + corners ---------- */
+function showOK(){const p=S.players[S.turn];show('s-ok');$('#cmsg').textContent='أحسنتِ يا '+p.name+'! إجابة صحيحة';
+ const C=$('#cats');C.innerHTML='';
+ CORDER.forEach(k=>{const c=document.createElement('div');c.className='cat';const it=META[k][0];
+  c.innerHTML=(p.wear[k]!=null?'<div class="ok">✓ لديها</div>':'')+'<img src="img/'+META[k][p.wear[k]!=null?p.wear[k]:0].f+'"><div><div class="t">'+CATS[k].t+'</div><div class="s">أسئلة: '+CATS[k].topic+'</div></div>';
+  c.onclick=()=>{sTap();openCorner(k);};C.appendChild(c);});}
+let sel=null,curCat=null;
+function openCorner(k){curCat=k;const p=S.players[S.turn];sel=p.wear[k]!=null?p.wear[k]:null;const c=CATS[k];
+ const sc=$('#s-corner');sc.style.backgroundImage='url(img/'+c.bg+'.webp)';show('s-corner');
+ const sg=$('#csign');sg.style.left=c.sign[0]+'px';sg.style.top=c.sign[1]+'px';sg.style.width=c.sign[2]+'px';sg.style.height=c.sign[3]+'px';sg.textContent=c.t;
+ $('#dollname').textContent=p.name;
+ const I=$('#items');I.innerHTML='';META[k].forEach((it,i)=>{const d=document.createElement('div');d.className='item'+(sel===i?' sel':'');
+  d.innerHTML='<img src="img/'+it.f+'"><span>'+it.n+'</span>';d.onclick=()=>{sel=i;sSparkle();$$('.item').forEach((x,j)=>x.classList.toggle('sel',j===i));drawCornerDoll(true);};I.appendChild(d);});
+ drawCornerDoll(false);}
+function drawCornerDoll(fx){const p=S.players[S.turn];const tmp={doll:p.doll,wear:Object.assign({},p.wear)};if(sel!=null)tmp.wear[curCat]=sel;
+ const slot=$('#dollslot');slot.innerHTML='';slot.appendChild(dollEl(tmp,640));$('#confirm').disabled=(sel==null);
+ if(fx){for(let i=0;i<6;i++){const s=document.createElement('div');s.className='sparkle';s.textContent='✨';s.style.left=(60+Math.random()*260)+'px';s.style.top=(150+Math.random()*500)+'px';$('#s-corner').appendChild(s);setTimeout(()=>s.remove(),900);}}}
+$('#confirm').onclick=()=>{const p=S.players[S.turn];p.wear[curCat]=sel;S.nextCat=curCat;sBell();save();
+ if(Object.keys(p.wear).length>=5){toast('اكتملت إطلالة '+p.name+'!');setTimeout(endGame,1200);}else nextQ();};
+$('#cback').onclick=()=>{sTap();showOK();};
+
+/* ---------- winner ---------- */
+function endGame(){show('s-win');const P=S.players.map((p,i)=>({p,i,n:Object.keys(p.wear).length}));
+ P.sort((a,b)=>b.p.score-a.p.score||b.n-a.n);
+ const top=P[0];const ties=P.filter(x=>x.p.score===top.p.score&&x.n===top.n);
+ $('#wtitle').textContent=ties.length>1?'الفائزات: '+ties.map(x=>x.p.name).join(' و'):'الفائزة: '+top.p.name;
+ const W=$('#wdolls');W.innerHTML='';
+ const others=P.slice(1);const slotsL=[],slotsR=[];others.forEach((o,k)=>(k%2?slotsL:slotsR).push(o));
+ const place=(o,x,bottom,h,win)=>{const d=document.createElement('div');d.className='wd'+(win?' win':'');const el=dollEl(o.p,h);d.appendChild(el);
+  const tg=document.createElement('div');tg.className='tag';tg.textContent=o.p.name+' • '+AR(o.p.score);d.appendChild(tg);
+  d.style.left=x+'px';d.style.top=(bottom-h)+'px';W.appendChild(d);requestAnimationFrame(()=>{d.style.left=(x-d.offsetWidth/2)+'px';});};
+ place(top,800,690,440,true);
+ const sp=Math.min(150,560/Math.max(1,Math.max(slotsL.length,slotsR.length)));
+ slotsR.forEach((o,k)=>place(o,1010+k*sp+ (k*10),820,300,false));
+ slotsL.forEach((o,k)=>place(o,590-k*sp-(k*10),820,300,false));
+ sApplause(3.5);for(let i=0;i<90;i++){const c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*1600+'px';
+  c.style.background=['#f29ab6','#e9b84a','#fff3d6','#c9a7e8','#9fdcc0'][i%5];c.style.animationDuration=(2.5+Math.random()*2.5)+'s';c.style.animationDelay=(Math.random()*1.5)+'s';W.appendChild(c);}
+ save();}
+$('#again').onclick=()=>{const keep=S.players.map(p=>({name:p.name,doll:p.doll,score:0,wear:{}}));S=fresh();S.players=keep;S.cur=null;save();renderSetup();$('#resume').style.display='none';show('s-start');};
+$('#wback').onclick=()=>{if(S.cur!=null)showQ();};
+
+/* ---------- init ---------- */
+const old=load();
+if(old&&old.players&&old.players.length){S=old;if(S.used&&S.used.length)$('#resume').style.display='';}
+else S=fresh();
+if(!S.out)S.out=[];
+$$('#qset button').forEach(b=>b.classList.toggle('on',+b.dataset.v===S.qset));
+renderSetup();
+</script>
+</body>
+</html>
