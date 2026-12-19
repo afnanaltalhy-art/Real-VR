@@ -86,6 +86,14 @@ body.notest .screen.on{animation:none}
 .lat{font-family:Arial,sans-serif;direction:ltr;unicode-bidi:isolate}
 u.ul{text-decoration-thickness:3px;text-underline-offset:6px;color:#b0306a}
 .blank{display:inline-block;min-width:150px;border-bottom:3px dotted #b0306a;margin:0 8px}
+.blank.bk{min-width:170px;min-height:1.2em;cursor:pointer;color:#2f6fae;border-bottom:3px dashed #b0306a;padding:0 10px;border-radius:8px;display:inline-block;vertical-align:baseline;line-height:1.2}
+.blank.bk.full{background:rgba(255,244,214,.9);border-bottom-style:solid}
+.blank.bk.good{background:rgba(95,193,138,.35);color:#1f6e45;border-bottom-color:#2f9a62}
+.blank.bk.bad{background:rgba(240,127,127,.35);color:#962f2f}
+.arr.kl{font-size:28px;line-height:1.8;text-align:right}
+.opt.word{border-radius:60px}
+.qt td.tv{color:#1f6e45;font-weight:800;min-width:220px}
+#ansbox.oral{background:rgba(255,248,240,.9);border-color:#e9b84a}
 /* correct */
 #cmsg{left:200px;top:24px;width:1200px;height:130px;font-size:60px;color:#2f8a57;text-shadow:0 3px 0 #fff}
 #cats{left:60px;top:705px;width:1480px;height:180px;display:flex;gap:16px;justify-content:center;align-items:stretch}
@@ -204,7 +212,6 @@ const CORDER=['dress','acc','ear','bag','shoe'];
 const ROSTER=['غلاء','ابتهال','نهاد','أمل','أرياف','جنان','عايشة'];
 const LET=['أ','ب','ج','د'];
 const AI=q=>q.oa!=null?q.oa:q.a;
-const HASO=q=>Array.isArray(q.o);
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let S=null; // game state
@@ -286,30 +293,39 @@ function nextQ(){let p=pool(S.nextCat);if(!p.length)p=pool(null);
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function fmt(s){return esc(s).replace(/__(.+?)__/g,'<u class="ul">$1</u>').replace(/\b(mRNA|tRNA|RNA|DNA|Li|Na|K|Cs|BB|Bb|bb|2n)\b/g,'<span class="lat">$1</span>');}
 function grid(g){return '<table class="pun">'+g.map((r,ri)=>'<tr>'+r.map((v,ci)=>'<td class="'+(ri===0||ci===0?'hd':'')+'">'+esc(v)+'</td>').join('')+'</tr>').join('')+'</table>';}
+const KEYBANK=['رمز العنصر','الكتلة الذرية','العدد الذري','اسم العنصر'];
+const ASXBANK=['التجدد','الانشطار','التبرعم','الأبواغ'];
+function mode(q){if(q.k==='mcq'||q.k==='punnett')return 'mcq';if(['fill','correct','key','asexual'].includes(q.k))return 'bank';return 'oral';}
+function bankWords(q){return q.k==='key'?KEYBANK:q.k==='asexual'?ASXBANK:q.o;}
+function bankAns(q){return q.k==='key'?q.a:q.k==='asexual'?q.rows.map(r=>r[1]):[q.o[q.oa]];}
+function bl(i){const f=(S.fills||[])[i];return '<span class="blank bk'+(f?' full':'')+'" data-b="'+i+'">'+(f?esc(f):'')+'</span>';}
 function qHTML(q){return '<div style="width:100%">'+qHTML0(q)+'</div>';}
 function qHTML0(q){const k=q.k;
- if(k==='fill'){const p=q.q.split('{}');return fmt(p[0])+'<span class="blank"></span>'+fmt(p[1]);}
- if(k==='correct')return '<div style="font-size:.75em;color:#b0306a">صوّبي ما تحته خط:</div>'+fmt(q.q);
+ if(k==='fill'){const p=q.q.split('{}');return fmt(p[0])+bl(0)+fmt(p[1]);}
+ if(k==='correct')return '<div style="font-size:.7em;color:#b0306a">صوّبي ما تحته خط:</div>'+fmt(q.q)+'<div style="font-size:.85em;margin-top:8px">التصويب: '+bl(0)+'</div>';
  if(k==='punnett')return fmt(q.q)+grid(q.grid);
- if(k==='key')return fmt(q.q)+'<div class="ekey"><div class="ebox"><div>8</div><div class="sym">O</div><div style="font-family:Almarai;font-size:18px">أكسجين</div><div>15.999</div></div><div class="arr">→ (١)<br>→ (٢)<br>→ (٣)<br>→ (٤)</div></div>';
- if(k==='rabbits')return '<div style="font-size:.8em">'+fmt(q.q)+'</div><div style="font-size:.72em;text-align:right">'+q.subs.map((s,i)=>AR(i+1)+'- '+fmt(s[0])).join('<br>')+'</div>';
- if(k==='table')return fmt(q.q)+'<table><tr><th>وجه المقارنة</th>'+q.cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>'+q.rows.map(r=>'<tr><td>'+esc(r[0])+'</td><td></td><td></td></tr>').join('')+'</table>';
- if(k==='asexual')return fmt(q.q)+'<table><tr><th>المخلوق الحي</th><th>نوع التكاثر اللاجنسي</th></tr>'+q.rows.map(r=>'<tr><td>'+esc(r[0])+'</td><td style="min-width:200px"></td></tr>').join('')+'</table>';
+ if(k==='key')return fmt(q.q)+'<div class="ekey"><div class="ebox"><div>8</div><div class="sym">O</div><div style="font-family:Almarai;font-size:18px">أكسجين</div><div>15.999</div></div><div class="arr kl">'+[0,1,2,3].map(i=>'→ ('+AR(i+1)+') '+bl(i)).join('<br>')+'</div></div>';
+ if(k==='rabbits'){const rv=S.revealed;return '<div style="font-size:.8em">'+fmt(q.q)+'</div><div style="display:flex;gap:18px;align-items:center;justify-content:center"><div style="font-size:.7em;text-align:right">'+q.subs.map((s,i)=>AR(i+1)+'- '+fmt(s[0])).join('<br>')+'</div>'+grid(rv?[['','B','b'],['b','Bb','bb'],['b','Bb','bb']]:[['','B','b'],['b','',''],['b','','']])+'</div>';}
+ if(k==='table'){const rv=S.revealed;return fmt(q.q)+'<table><tr><th>وجه المقارنة</th>'+q.cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>'+q.rows.map(r=>'<tr><td>'+esc(r[0])+'</td><td class="tv">'+(rv?esc(r[1]):'')+'</td><td class="tv">'+(rv?esc(r[2]):'')+'</td></tr>').join('')+'</table>';}
+ if(k==='asexual')return fmt(q.q)+'<table><tr><th>المخلوق الحي</th><th>نوع التكاثر اللاجنسي</th></tr>'+q.rows.map((r,i)=>'<tr><td>'+esc(r[0])+'</td><td style="min-width:220px">'+bl(i)+'</td></tr>').join('')+'</table>';
  return fmt(q.q);}
 function ansHTML(q){const k=q.k;
- if(HASO(q))return LET[AI(q)]+') '+fmt(q.o[AI(q)]);
- if(k==='key')return q.a.map((a,i)=>'('+AR(i+1)+') '+esc(a)).join('<br>');
+ if(mode(q)==='mcq')return LET[q.a]+') '+fmt(q.o[q.a]);
  if(k==='rabbits')return q.subs.map((s,i)=>AR(i+1)+'- '+fmt(s[1])).join('<br>');
- if(k==='table')return q.rows.map(r=>esc(r[0])+': '+esc(r[1])+' / '+esc(r[2])).join('<br>');
- if(k==='asexual')return q.rows.map(r=>esc(r[0])+': '+esc(r[1])).join('<br>');
- return fmt(q.a);}
+ return fmt(String(q.a));}
 function fitText(el,max,min){let s=max;el.style.fontSize=s+'px';while((el.scrollHeight>el.clientHeight+2||el.scrollWidth>el.clientWidth+2)&&s>min){s-=2;el.style.fontSize=s+'px';}}
-function showQ(){const q=QS[S.cur];show('s-q');
- const t=$('#qtext');t.innerHTML=qHTML(q);t.style.fontSize='';fitText(t,q.k==='rabbits'||q.k==='table'?40:50,20);
- const isM=HASO(q);
- $$('.opt').forEach((o,i)=>{o.className='opt';o.style.display=isM?'flex':'none';if(isM){o.innerHTML='<span class="let">'+LET[i]+'</span><span class="ot">'+fmt(q.o[i])+'</span>';const ot=o.querySelector('.ot');ot.style.fontSize='34px';
+function drawQ(){const q=QS[S.cur],t=$('#qtext');t.innerHTML=qHTML(q);fitText(t,q.k==='rabbits'||q.k==='table'?40:50,20);
+ $$('#qtext .bk').forEach(b=>b.onclick=()=>{if(S.revealed||S.checking)return;const i=+b.dataset.b;if(S.fills[i]){S.fills[i]=null;sTap();drawQ();drawBank();}});}
+function drawBank(){const q=QS[S.cur];$$('.opt').forEach((o,i)=>{const w=bankWords(q)[i];const used=(S.fills||[]).includes(w);o.classList.toggle('dim',used&&!S.revealed);});}
+function showQ(){const q=QS[S.cur];show('s-q');const m=mode(q);
+ if(!S.fills||S.fillsFor!==S.cur){S.fills=m==='bank'?bankAns(q).map(()=>null):[];S.fillsFor=S.cur;}
+ S.checking=false;drawQ();
+ $$('.opt').forEach((o,i)=>{o.className='opt'+(m==='bank'?' word':'');o.style.display=m==='oral'?'none':'flex';
+  if(m!=='oral'){const txt=m==='mcq'?q.o[i]:bankWords(q)[i];o.innerHTML=(m==='mcq'?'<span class="let">'+LET[i]+'</span>':'')+'<span class="ot">'+fmt(txt)+'</span>';const ot=o.querySelector('.ot');ot.style.fontSize='34px';
    requestAnimationFrame(()=>{let s=34;while(o.scrollHeight>o.clientHeight+2&&s>18){s-=2;ot.style.fontSize=s+'px';}});}});
- $('#ansbox').style.display='none';$('#ansbox').innerHTML=ansHTML(q);
+ if(m==='bank')drawBank();
+ const ab=$('#ansbox');ab.innerHTML=m==='oral'?'<div style="color:#8a2d4d">🗣️ سؤال شفهي<br><span style="font-size:.75em;color:#6b2a3c">لتُجب الطالبة بصوتها، ثم لنحكم على إجابتها</span></div>':'<div>'+ansHTML(q)+'</div>';
+ ab.style.display=m==='oral'?'flex':'none';ab.classList.toggle('oral',m==='oral');if(m==='oral')fitText(ab,40,20);
  $('#qmeta').textContent='ركن '+CATS[q.cat].t+' • السؤال '+AR(S.used.length);
  $('#judge').style.display='none';$('#reveal').style.display='';
  renderChips();updBuzz();}
@@ -317,21 +333,29 @@ function renderChips(){const P=$('#players');P.innerHTML='';const n=S.players.le
  S.players.forEach((p,i)=>{const c=document.createElement('div');c.className='chip'+(S.buzz===i?' active':'')+(S.out.includes(i)?' out':'');c.style.height=h+'px';
   const cnt=Object.keys(p.wear).length;
   c.innerHTML='<img src="img/head'+p.doll+'.webp" style="height:'+(h-8)+'px;width:'+(h-8)+'px"><div class="nm">'+esc(p.name)+'</div><div class="sc">'+AR(p.score)+'</div><div class="its">'+(cnt?'👗 '+AR(cnt)+' من ٥':'')+'</div>';
-  c.onclick=()=>{if(S.revealed)return;S.buzz=i;sBell();save();renderChips();updBuzz();};P.appendChild(c);});}
-function updBuzz(){const q=QS[S.cur],l=$('#buzzlabel');const isM=HASO(q);
+  c.onclick=()=>{if(S.revealed||S.checking)return;S.buzz=i;sBell();save();renderChips();updBuzz();};P.appendChild(c);});}
+function updBuzz(){const q=QS[S.cur],l=$('#buzzlabel');const m=mode(q);
  if(S.buzz==null){l.style.display='block';l.textContent='من ضغطت الجرس أولًا؟ لننقر اسمها في القائمة';$('#judge').style.display='none';}
- else{l.style.display='block';l.textContent='تجيب الآن: '+S.players[S.buzz].name;if(!isM)$('#judge').style.display='flex';}}
-$$('.opt').forEach(o=>o.onclick=()=>{const q=QS[S.cur];if(S.revealed)return;if(S.buzz==null){toast('لنحدد أولًا من ضغطت الجرس');return;}
- const i=+o.dataset.i;if(i===AI(q)){o.classList.add('right');$$('.opt').forEach((x,j)=>{if(j!==i)x.classList.add('dim')});win();}
- else{o.classList.add('wrong');setTimeout(()=>o.classList.remove('wrong'),450);lose();}});
-$('#jyes').onclick=()=>{if(S.buzz==null)return;$('#ansbox').style.display='flex';fitText($('#ansbox'),36,18);win();};
+ else{l.style.display='block';l.textContent='تجيب الآن: '+S.players[S.buzz].name+(m==='bank'?' — لننقر الكلمة المناسبة':'');if(m==='oral')$('#judge').style.display='flex';}}
+$$('.opt').forEach(o=>o.onclick=()=>{const q=QS[S.cur];if(S.revealed||S.checking)return;if(S.buzz==null){toast('لنحدد أولًا من ضغطت الجرس');return;}
+ const i=+o.dataset.i,m=mode(q);
+ if(m==='mcq'){if(i===q.a){o.classList.add('right');$$('.opt').forEach((x,j)=>{if(j!==i)x.classList.add('dim')});win();}
+  else{o.classList.add('wrong');setTimeout(()=>o.classList.remove('wrong'),450);lose();}return;}
+ const w=bankWords(q)[i];if(S.fills.includes(w))return;const e=S.fills.indexOf(null);if(e<0)return;S.fills[e]=w;sTap();drawQ();drawBank();
+ if(S.fills.indexOf(null)<0){S.checking=true;const ans=bankAns(q);const ok=ans.every((a,j)=>a===S.fills[j]);
+  setTimeout(()=>{$$('#qtext .bk').forEach((b,j)=>b.classList.add(S.fills[j]===ans[j]?'good':'bad'));
+   if(ok){S.checking=false;win();}else{lose();setTimeout(()=>{S.fills=ans.map(()=>null);S.checking=false;if(!S.revealed){drawQ();drawBank();}},1100);}},350);}});
+$('#jyes').onclick=()=>{if(S.buzz==null)return;revealAns();win();};
 $('#jno').onclick=()=>{if(S.buzz==null)return;lose();};
-function win(){S.revealed=true;sCheer();const p=S.players[S.buzz];p.score++;S.turn=S.buzz;save();renderChips();setTimeout(showOK,1500);}
+function win(){S.revealed=true;sCheer();const p=S.players[S.buzz];p.score++;S.turn=S.buzz;save();renderChips();setTimeout(showOK,1700);}
 function lose(){sWrong();toast('إجابة غير صحيحة، لنعطِ الفرصة لغيرها');S.out.push(S.buzz);S.buzz=null;save();
- if(S.out.length>=S.players.length){setTimeout(()=>$('#reveal').click(),800);}renderChips();updBuzz();}
-$('#reveal').onclick=()=>{const q=QS[S.cur];S.revealed=true;save();
- if(HASO(q)){$$('.opt').forEach((o,i)=>o.classList.add(i===AI(q)?'right':'dim'));}
- else{$('#ansbox').style.display='flex';fitText($('#ansbox'),36,18);}
+ if(S.out.length>=S.players.length){setTimeout(()=>$('#reveal').click(),1300);}renderChips();updBuzz();}
+function revealAns(){const q=QS[S.cur],m=mode(q);S.revealed=true;
+ if(m==='mcq'){$$('.opt').forEach((o,i)=>o.classList.add(i===q.a?'right':'dim'));}
+ else if(m==='bank'){S.fills=bankAns(q).slice();drawQ();$$('#qtext .bk').forEach(b=>b.classList.add('good'));$$('.opt').forEach((o,i)=>o.classList.toggle('dim',!S.fills.includes(bankWords(q)[i])));}
+ else{drawQ();const ab=$('#ansbox');ab.classList.remove('oral');
+  ab.innerHTML='<div>'+(q.k==='table'?'✓ الإجابة مكتوبة في الجدول أعلاه':ansHTML(q))+'</div>';ab.style.display='flex';fitText(ab,36,18);}}
+$('#reveal').onclick=()=>{revealAns();save();
  $('#judge').style.display='none';$('#reveal').style.display='none';$('#buzzlabel').textContent='لننتقل إلى سؤال آخر';};
 $('#skip').onclick=()=>{S.nextCat=null;sTap();nextQ();};
 $('#endbtn').onclick=()=>{$('#modal').style.display='flex';};$('#myes').onclick=()=>{$('#modal').style.display='none';endGame();};$('#mno').onclick=()=>{$('#modal').style.display='none';};
