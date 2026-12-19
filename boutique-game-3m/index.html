@@ -9,16 +9,16 @@
 @font-face{font-family:Almarai;src:url('fonts/Almarai-Regular.ttf') format('truetype');font-weight:400}
 @font-face{font-family:Almarai;src:url('fonts/Almarai-Bold.ttf') format('truetype');font-weight:700 800}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-html,body{margin:0;height:100%;background:#2b1a22;overflow:hidden;font-family:Almarai,sans-serif}
-#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-#stage{position:relative;width:1600px;height:900px;transform-origin:center center;overflow:hidden;background:#f6dfe3}
+html,body{margin:0;height:100%;background:#f3d2da;overflow:hidden;font-family:Almarai,sans-serif}
+#wrap{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;flex:none;width:1600px;height:900px;transform-origin:center center;overflow:hidden;background:#f6dfe3}
 .screen{position:absolute;inset:0;display:none;background-size:cover;background-position:center}
 .screen.on{display:block;animation:fadein .35s ease}
 body.notest .screen.on{animation:none}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 .abs{position:absolute}
 .plaque-text{display:flex;align-items:center;justify-content:center;text-align:center;color:#6b2a3c;font-weight:800;line-height:1.35;padding:10px 26px}
-.btn{position:absolute;border:none;cursor:pointer;font-family:inherit;font-weight:800;color:#fff;
+.btn{position:absolute;white-space:nowrap;border:none;cursor:pointer;font-family:inherit;font-weight:800;color:#fff;
  background:linear-gradient(180deg,#e9b84a,#c8902a);border:3px solid #fff3d6;border-radius:40px;
  box-shadow:0 6px 0 #9c6a18,0 10px 22px rgba(120,60,20,.35);padding:10px 34px;font-size:32px;transition:transform .1s}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #9c6a18}
@@ -210,7 +210,7 @@ function save(){try{localStorage.setItem('boutique_game',JSON.stringify(S))}catc
 function load(){try{return JSON.parse(localStorage.getItem('boutique_game'))}catch(e){return null}}
 
 /* ---------- layout scale ---------- */
-function fit(){const st=$('#stage');const s=Math.min(innerWidth/1600,innerHeight/900);st.style.transform='scale('+s+')';}
+function fit(){const st=$('#stage');const s=Math.min(innerWidth/1600,innerHeight/900);st.style.transform='translate(-50%,-50%) scale('+s+')';}
 addEventListener('resize',fit);fit();
 function fs(){const d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d);
  try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}
@@ -302,7 +302,7 @@ function showQ(){const q=QS[S.cur];show('s-q');
  $$('.opt').forEach((o,i)=>{o.className='opt';o.style.display=isM?'flex':'none';if(isM){o.innerHTML='<span class="let">'+LET[i]+'</span><span class="ot">'+fmt(q.o[i])+'</span>';const ot=o.querySelector('.ot');ot.style.fontSize='34px';
    requestAnimationFrame(()=>{let s=34;while(o.scrollHeight>o.clientHeight+2&&s>18){s-=2;ot.style.fontSize=s+'px';}});}});
  $('#ansbox').style.display='none';$('#ansbox').innerHTML=ansHTML(q);
- $('#qmeta').textContent='ركن '+CATS[q.cat].t+' • '+q.topic+' • السؤال '+AR(S.used.length);
+ $('#qmeta').textContent='ركن '+CATS[q.cat].t+' • السؤال '+AR(S.used.length);
  $('#judge').style.display='none';$('#reveal').style.display='';
  renderChips();updBuzz();}
 function renderChips(){const P=$('#players');P.innerHTML='';const n=S.players.length,h=Math.min(84,Math.floor((630-(n-1)*6)/n));
