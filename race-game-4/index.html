@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سباق نجمات العلوم 🏁 — علوم رابع ابتدائي</title>
+<style>
+@font-face{font-family:A;src:url(fonts/Almarai-Regular.ttf)}
+@font-face{font-family:A;src:url(fonts/Almarai-Bold.ttf);font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#f3d2da;font-family:A,sans-serif;user-select:none}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;overflow:hidden;border-radius:6px}
+.scr{position:absolute;inset:0;display:none;background-size:cover;background-position:center}
+.scr.on{display:block}
+button{font-family:A;cursor:pointer;border:none}
+.btn{background:linear-gradient(#c2457a,#8a2d55);color:#fff;font-weight:700;font-size:26px;padding:12px 30px;border-radius:40px;border:3px solid #f5d27a;box-shadow:0 6px 0 #5c1c38,0 10px 20px rgba(0,0,0,.2);white-space:nowrap}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #5c1c38}
+.btn.gold{background:linear-gradient(#ffd86b,#e2a52a);color:#5c3500;border-color:#fff3c4;box-shadow:0 6px 0 #9a6a10}
+.btn.green{background:linear-gradient(#4cc27a,#22894c);box-shadow:0 6px 0 #135c31}
+.btn.sm{font-size:20px;padding:8px 20px}
+.glass{background:rgba(255,250,244,.9);border:4px solid #f2c45a;border-radius:28px;box-shadow:0 12px 30px rgba(120,40,70,.25)}
+/* start */
+#s-start{background-image:url(img/start.webp)}
+#s-start .title{position:absolute;left:580px;top:170px;width:680px;height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#8a2d55;text-align:center}
+#s-start .title b{font-size:64px;line-height:1.1;text-shadow:0 3px 0 #fff}
+#s-start .title span{font-size:26px;color:#a3466e;margin-top:6px}
+#setup{position:absolute;left:470px;top:318px;width:1110px;height:478px;padding:16px 24px}
+#setup h3{font-size:24px;color:#8a2d55;margin-bottom:10px}
+#names{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#names .nm{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #f0b8cc;border-radius:16px;padding:6px 8px}
+#names img{width:46px;height:46px;border-radius:50%;background:#fde3ec;object-fit:cover;object-position:top}
+#names input{border:none;font-family:A;font-size:22px;font-weight:700;color:#5c1c38;width:100%;background:transparent;outline:none}
+#names .x{background:#f6d4df;color:#8a2d55;border-radius:50%;width:30px;height:30px;font-size:18px;flex:none}
+.row{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap}
+.row label{font-size:22px;font-weight:700;color:#5c1c38}
+.seg{display:flex;background:#fde3ec;border-radius:30px;padding:4px;gap:4px}
+.seg button{font-size:20px;padding:6px 16px;border-radius:24px;background:transparent;color:#8a2d55;font-weight:700}
+.seg button.on{background:#c2457a;color:#fff}
+#go{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:34px;padding:14px 60px}
+#rules{position:absolute;left:24px;top:330px;width:420px;padding:18px 20px;font-size:21px;line-height:1.75;color:#5c1c38}
+#rules b{color:#c2457a}
+/* race */
+#s-race{background-image:url(img/winner.webp)}
+#qcard{position:absolute;left:252px;top:14px;width:1110px;height:372px;padding:14px 24px 16px}
+#qtop{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+#qnum{background:#8a2d55;color:#fff;font-weight:700;font-size:20px;padding:4px 16px;border-radius:20px}
+#qtag{background:#fde3ec;color:#8a2d55;font-weight:700;font-size:18px;padding:4px 14px;border-radius:20px}
+#gold{display:none;background:linear-gradient(#ffe27a,#f0b429);color:#5c3500;font-weight:700;font-size:20px;padding:4px 14px;border-radius:20px;animation:pulse 1s infinite}
+#timer{margin-inline-start:auto;font-size:30px;font-weight:700;color:#8a2d55;min-width:70px;text-align:center}
+#tbar{height:10px;border-radius:6px;background:#f6d4df;overflow:hidden;margin-bottom:10px}
+#tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#f06292,#ffb74d);transform-origin:right;transition:transform .25s linear}
+#qtext{font-size:34px;font-weight:700;color:#3e1a2e;line-height:1.45;min-height:98px;display:flex;align-items:center}
+#opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.op{background:#fff;border:3px solid #f0b8cc;border-radius:18px;font-size:24px;font-weight:700;color:#3e1a2e;padding:10px 14px;text-align:right;display:flex;align-items:center;gap:10px;min-height:62px;transition:.15s}
+.op .l{flex:none;width:38px;height:38px;border-radius:50%;background:#c2457a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px}
+.op.ok{background:#dff6e3;border-color:#2e8b3d;color:#1f5e2a}
+.op.ok .l{background:#2e8b3d}
+.op.no{background:#fde0e6;border-color:#c62839;color:#8e1426;animation:shake .4s}
+.op.no .l{background:#c62839}
+.op.dim{opacity:.45}
+#hint{position:absolute;left:0;right:0;bottom:-2px;text-align:center;font-size:20px;font-weight:700;color:#a3466e}
+#qbtns{position:absolute;left:24px;top:14px;width:210px;display:flex;flex-direction:column;gap:10px}
+#topbtns{position:absolute;left:24px;top:132px;display:flex;flex-direction:column;gap:10px;width:210px}#topbtns .btn{width:100%}#qbtns .btn{width:210px}
+#lanes{position:absolute;left:24px;right:24px;top:398px;bottom:14px;display:flex;flex-direction:column;gap:6px}
+.lane{flex:1;position:relative;background:rgba(255,255,255,.72);border:3px solid rgba(242,196,90,.9);border-radius:22px;display:flex;align-items:center;transition:.2s}
+.lane.buzz{background:rgba(255,243,196,.95);border-color:#f0a020;box-shadow:0 0 0 5px rgba(255,200,60,.5)}
+.lane.out{opacity:.5}
+.badge{flex:none;width:250px;height:100%;display:flex;align-items:center;gap:8px;padding:0 10px;cursor:pointer;border-left:3px dashed #f2c45a}
+.badge img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:top;background:#fde3ec;border:3px solid #fff}
+.badge .n{font-size:24px;font-weight:700;color:#5c1c38;line-height:1.1}
+.badge .s{font-size:16px;color:#a3466e;font-weight:700}
+.badge .fire{font-size:22px}
+.track{position:relative;flex:1;height:100%}
+.stone{position:absolute;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#f6c6d6);border:3px solid #eaa4bd;display:flex;align-items:center;justify-content:center;font-size:20px}
+.stone.gift{background:radial-gradient(circle at 35% 35%,#fff,#ffe08a);border-color:#e7b23a}
+.stone.done{background:radial-gradient(circle at 35% 35%,#fff,#a5e3b4);border-color:#5cb87a}
+.fin{position:absolute;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;font-size:44px;display:flex;align-items:center;justify-content:center}
+.tok{position:absolute;top:50%;width:66px;height:66px;margin:-46px 0 0 -33px;transition:left .55s cubic-bezier(.3,1.6,.5,1);z-index:3}
+.tok img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:top;border:3px solid #fff;box-shadow:0 4px 8px rgba(0,0,0,.25);background:#fde3ec}
+.tok.hop{animation:hop .55s}
+.tok .crown{position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:30px;display:none}
+.lane.won .tok .crown{display:block}
+.rank{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:34px;display:none}
+.lane.won .rank{display:block}
+/* popups */
+#pop{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.6);opacity:0;font-size:64px;font-weight:700;color:#fff;text-shadow:0 4px 0 #8a2d55,0 0 20px #c2457a;pointer-events:none;transition:.3s;z-index:20;white-space:nowrap}
+#pop.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#modal{position:absolute;inset:0;background:rgba(80,20,50,.35);display:none;align-items:center;justify-content:center;z-index:30}
+#modal.on{display:flex}
+#modal .box{width:760px;padding:30px 34px;text-align:center}
+#modal h2{font-size:40px;color:#8a2d55;margin-bottom:10px}
+#modal p{font-size:26px;color:#3e1a2e;line-height:1.6;margin-bottom:20px}
+#modal .bb{display:flex;gap:16px;justify-content:center}
+/* podium */
+#s-win{background-image:url(img/winner.webp)}
+#wtitle{position:absolute;left:575px;top:95px;width:455px;height:140px;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:700;color:#8a2d55;text-align:center}
+.pod{position:absolute;bottom:150px;display:flex;flex-direction:column;align-items:center;transform:translateX(-50%)}
+.pod img.d{height:380px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
+.pod .pl{margin-top:-6px;width:230px;border-radius:16px 16px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:700;border:4px solid #fff3c4}
+.pod .pl b{font-size:30px}
+.pod .pl span{font-size:46px}
+#wlist{position:absolute;right:26px;top:260px;width:250px;padding:14px;font-size:22px;font-weight:700;color:#5c1c38;line-height:1.8}
+#wbtns{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);display:flex;gap:16px}
+#conf{position:absolute;inset:0;pointer-events:none;z-index:25}
+@keyframes hop{0%{transform:translateY(0)}40%{transform:translateY(-34px) scale(1.12)}100%{transform:translateY(0)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes pulse{50%{transform:scale(1.08)}}
+#rot{display:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- START -->
+  <div class="scr on" id="s-start">
+    <div class="title"><b>سباق نجمات العلوم 🏁</b><span>علوم رابع ابتدائي • مراجعة الاختبار النهائي • ٣٠ سؤالًا</span></div>
+    <div id="rules" class="glass">
+      <b>كيف نتسابق؟</b><br>
+      ✋ ترفع الطالبة يدها، فننقر اسمها.<br>
+      ✅ إجابة صحيحة = خطوة للأمام<br>
+      ⚡ إجابة في أول ٥ ثوانٍ = خطوة إضافية<br>
+      ⭐ كل خامس سؤال ذهبي = خطوتان<br>
+      🔥 ٣ إجابات متتالية = قفزة مكافأة<br>
+      🎁 حجر الهدية يقفز بكِ خطوة<br>
+      ✗ الإجابة الخاطئة تنقل الفرصة لغيرها
+    </div>
+    <div id="setup" class="glass">
+      <h3>المتسابقات (يمكن تعديل الأسماء)</h3>
+      <div id="names"></div>
+      <div class="row"><button class="btn sm" id="addp">＋ متسابقة</button></div>
+      <div class="row"><label>طول السباق:</label>
+        <div class="seg" id="lenseg"><button data-v="6">٦ خطوات</button><button data-v="8" class="on">٨ خطوات</button><button data-v="10">١٠ خطوات</button></div>
+        <label style="margin-inline-start:20px">وقت السؤال:</label>
+        <div class="seg" id="timeseg"><button data-v="15">١٥ ث</button><button data-v="20" class="on">٢٠ ث</button><button data-v="30">٣٠ ث</button></div>
+      </div>
+    </div>
+    <button class="btn gold" id="go">🏁 لنبدأ السباق</button>
+  </div>
+
+  <!-- RACE -->
+  <div class="scr" id="s-race">
+    <div id="qbtns">
+      <button class="btn sm" id="endbtn">⏹ إنهاء</button>
+      <button class="btn sm" id="fsbtn">⛶ ملء الشاشة</button>
+    </div>
+    <div id="qcard" class="glass">
+      <div id="qtop"><span id="qnum"></span><span id="qtag"></span><span id="gold">⭐ سؤال ذهبي: خطوتان</span><span id="timer"></span></div>
+      <div id="tbar"><i></i></div>
+      <div id="qtext"></div>
+      <div id="opts"></div>
+      <div id="hint"></div>
+    </div>
+    <div id="topbtns">
+      <button class="btn sm green" id="startq">▶ ابدئي الوقت</button>
+      <button class="btn sm" id="reveal">👁 الإجابة</button>
+      <button class="btn sm gold" id="next">التالي ◀</button>
+    </div>
+    <div id="lanes"></div>
+    <div id="pop"></div>
+  </div>
+
+  <!-- WIN -->
+  <div class="scr" id="s-win">
+    <div id="wtitle">🏆 بطلات السباق</div>
+    <div id="pods"></div>
+    <div id="wlist" class="glass"></div>
+    <div id="wbtns"><button class="btn gold" id="again">🔁 سباق جديد</button></div>
+  </div>
+  <canvas id="conf" width="1600" height="900"></canvas>
+  <div id="modal"><div class="box glass"><h2 id="mt"></h2><p id="mp"></p><div class="bb" id="mb"></div></div></div>
+</div>
+<script>
+const QS=[{"k": "mcq", "t": "الخلايا", "q": "تُعدّ المهارات الفنية للاعب كرة السلة من الصفات:", "o": ["الموروثة", "المكتسبة", "الغريزية", "المتنحية"], "a": 1, "src": "أ"}, {"k": "term", "t": "الخلايا", "q": "أصغر وحدة في بناء المخلوقات الحية.", "o": ["الخلية", "الجين", "النسيج"], "a": 0, "src": "أ"}, {"k": "mcq", "t": "الخلايا", "q": "أيّ الممالك التالية يصنع جميع أفرادها غذاءهم بأنفسهم؟", "o": ["الطلائعيات", "البكتيريا", "النباتات", "البدائيات"], "a": 2, "src": "أ"}, {"k": "mcq", "t": "الخلايا", "q": "فيمَ يختلف المشروم عن النباتات؟", "o": ["لا يستطيع صنع غذائه بنفسه", "لا يستطيع الانتقال من مكان إلى آخر", "يحتوي على جدار خلوي", "تحتوي خلاياه على أنوية"], "a": 0, "src": "ب"}, {"k": "term", "t": "الخلايا", "q": "المادة المسؤولة عن نقل الصفات الوراثية من الآباء إلى الأبناء.", "o": ["الخلية", "الجين", "النسيج"], "a": 1, "src": "أ"}, {"k": "mcq", "t": "الخلايا", "q": "أيّ ممالك المخلوقات الحية تحوي مخلوقات حية وحيدة الخلية وأخرى عديدة الخلايا؟", "o": ["البكتيريا", "الطلائعيات", "النباتات", "الحيوانات"], "a": 1, "src": "ب"}, {"k": "mcq", "t": "الحيوانات", "q": "من الفقاريات:", "o": ["الحلزون", "السمك", "دودة الأرض", "الحبار"], "a": 1, "src": "أ"}, {"k": "mcq", "t": "الحيوانات", "q": "يُعدّ ...... من الرخويات الوحيدة التي تستطيع العيش على اليابسة:", "o": ["الحلزون", "المحار", "الأخطبوط", "نجم البحر"], "a": 0, "src": "ب"}, {"k": "mcq", "t": "الحيوانات", "q": "أيّ الحيوانات التالية من اللافقاريات؟", "o": ["النسر", "الثعبان", "الروبيان", "السمكة"], "a": 2, "src": "ب"}, {"k": "mcq", "t": "الحيوانات", "q": "أيّ الصفات التالية تُعدّ صفة مشتركة بين كلٍّ من الأسماك والثعابين والضفادع؟", "o": ["ثابتة درجة الحرارة", "متغيرة درجة الحرارة", "حيوانات لافقارية", "تتنفس بالرئتين"], "a": 1, "src": "ب"}, {"k": "tf", "t": "الحيوانات", "q": "تُسمّى الطيور والثدييات الحيوانات الثابتة درجة الحرارة.", "o": ["صح", "خطأ"], "a": 0, "src": "أ"}, {"k": "tf", "t": "الحيوانات", "q": "الزواحف حيوانات تتنفس عن طريق الجلد.", "o": ["صح", "خطأ"], "a": 1, "src": "ب"}, {"k": "term", "t": "الحيوانات", "q": "نسيج قوي يحرّك العظام.", "o": ["الجهاز الدوراني", "الجهاز العصبي", "العضلات", "الجهاز الهيكلي"], "a": 2, "src": "أ"}, {"k": "mcq", "t": "الحيوانات", "q": "وظيفة الجهاز الإخراجي:", "o": ["نقل الأكسجين", "دعم العضلات", "تحليل الطعام", "تخليص الجسم من الفضلات"], "a": 3, "src": "ب"}, {"k": "mcq", "t": "الحيوانات", "q": "الجهاز الذي ينقل الرسائل هو الجهاز:", "o": ["العضلي", "الدوراني", "العصبي", "التنفسي"], "a": 2, "src": "ب"}, {"k": "mcq", "t": "الأنظمة البيئية", "q": "حسب مستويات التنظيم في النظام البيئي، قطيع من الأغنام يمكن تسميته:", "o": ["منظمة حيوية", "جماعة حيوية", "مجتمع حيوي"], "a": 1, "src": "أ"}, {"k": "mcq", "t": "الأنظمة البيئية", "q": "المخلوقات الحية التي لا تستطيع صنع غذائها بنفسها تُسمّى:", "o": ["المنتجات", "المستهلكات", "الأعشاب"], "a": 1, "src": "ب"}, {"k": "tf", "t": "الأنظمة البيئية", "q": "المفترس هو الحيوان الذي يتم اصطياده.", "o": ["صح", "خطأ"], "a": 1, "src": "ب"}, {"k": "tf", "t": "الأنظمة البيئية", "q": "تحصل المخلوقات الحية في قمة هرم الطاقة على أقل كمية من الطاقة.", "o": ["صح", "خطأ"], "a": 0, "src": "ب"}, {"k": "term", "t": "الأنظمة البيئية", "q": "مخلوقات تقوم بتحليل المواد الميتة للحصول على الطاقة.", "o": ["المنتجات", "المحللات", "المستهلكات"], "a": 1, "src": "أ"}, {"k": "term", "t": "الأنظمة البيئية", "q": "اختفاء أفراد النوع كلها.", "o": ["التلوث", "الانقراض", "التكيف"], "a": 1, "src": "أ"}, {"k": "term", "t": "الأنظمة البيئية", "q": "المكان الذي يعيش فيه المخلوق الحي ويحصل منه على الغذاء.", "o": ["النظام البيئي", "الموطن", "الصحراء", "المنطقة الحيوية"], "a": 1, "src": "ب"}, {"k": "mcq", "t": "الأمراض والصحة", "q": "درجة حرارة جسم الإنسان الطبيعية:", "o": ["39 °س", "27 °س", "37 °س", "29 °س"], "a": 2, "src": "أ"}, {"k": "mcq", "t": "الأمراض والصحة", "q": "أيّ النصائح التالية ترجّحين أن تقدّميها لمريض الزكام؟", "o": ["أن يمارس حياته بشكل طبيعي", "أن يكثر من تناول البرتقال الغني بفيتامين C", "أن يذهب إلى العمل", "أن يتجنب شرب السوائل"], "a": 1, "src": "أ"}, {"k": "mcq", "t": "الأمراض والصحة", "q": "ما الحل الذي تقترحينه للحد من انتشار الأمراض الوراثية في المملكة؟", "o": ["زيارة الطبيب باستمرار", "الفحص المبكر قبل الزواج", "تناول الفيتامينات", "الغذاء المتوازن"], "a": 1, "src": "ب"}, {"k": "mcq", "t": "الأمراض والصحة", "q": "عندما يُصاب أحد أفراد أسرتك بمرض معدٍ، فما أهم إجراء يمكن القيام به داخل الأسرة؟", "o": ["عزل المريض حتى يتعافى", "ترك المريض وعدم متابعته", "زيادة جرعة الدواء", "إيقاف الدواء بعد زوال الأعراض"], "a": 0, "src": "ب"}, {"k": "mcq", "t": "الغذاء", "q": "للمحافظة على صحة الجسم لا بد من تجنّب الإكثار من شرب ...... والقيام بـ ......", "o": ["المنبهات – التمارين الرياضية", "الماء – التمارين الرياضية", "التمارين الرياضية – التغذية الجيدة", "الماء – التغذية الجيدة"], "a": 0, "src": "أ"}, {"k": "mcq", "t": "الغذاء", "q": "يستفيد جسمك من الطاقة الموجودة في المواد الغذائية بسبب أنه:", "o": ["يحتوي على الماء", "يحوّلها إلى طاقة عن طريق التنفس", "يقوم بعملية البناء الضوئي", "يمتص أشعة الشمس"], "a": 1, "src": "أ"}, {"k": "mcq", "t": "الغذاء", "q": "مواد غذائية يؤدي الإكثار منها إلى الإصابة بالسمنة:", "o": ["الفيتامينات والبروتينات", "الدهون والكربوهيدرات", "الأملاح المعدنية والفيتامينات", "البروتينات والأملاح المعدنية"], "a": 1, "src": "ب"}, {"k": "mcq", "t": "الغذاء", "q": "يُعدّ الحديد من المعادن المهمة التي تدخل في تركيب الدم، وهو ينتمي إلى مجموعة:", "o": ["الفيتامينات", "الأملاح", "الألياف", "الدهون"], "a": 1, "src": "ب"}];
+const DEF=['نورة','جوري سيف','جوري ناصر','ترف','غلا','فاطمة'];
+const AR=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const LET=['أ','ب','جـ','د'];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let S=null;
+const KEY='race_r4_v1';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);$('#stage').style.transform='translate(-50%,-50%) scale('+s+')'}
+addEventListener('resize',fit);fit();
+function show(id){$$('.scr').forEach(e=>e.classList.toggle('on',e.id===id))}
+/* ---------- audio (no music) ---------- */
+let AC=null,BUF={};
+function ac(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();['wow','clap'].forEach(n=>fetch('snd/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(d=>BUF[n]=d).catch(()=>{}))}if(AC.state==='suspended')AC.resume();return AC}
+function tone(f,d,type='sine',v=.25,t0=0,f2){const a=ac(),o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,a.currentTime+t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,a.currentTime+t0+d);g.gain.setValueAtTime(v,a.currentTime+t0);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t0+d);o.connect(g).connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+d+.05)}
+function play(n,v=.8,delay=0){const a=ac();if(!BUF[n])return;const s=a.createBufferSource(),g=a.createGain();g.gain.value=v;s.buffer=BUF[n];s.connect(g).connect(a.destination);s.start(a.currentTime+delay)}
+const sBuzz=()=>{tone(660,.12,'square',.12);tone(880,.15,'square',.12,.1)};
+const sTick=()=>tone(1200,.05,'sine',.08);
+const sWrong=()=>{tone(220,.25,'sine',.25);tone(170,.3,'sine',.25,.2)};
+const sHop=()=>tone(500,.18,'sine',.2,0,900);
+const sGift=()=>{[784,988,1175].forEach((f,i)=>tone(f,.15,'triangle',.18,i*.09))};
+const sOk=()=>{play('wow',.9);play('clap',.7,.35)};
+/* ---------- setup ---------- */
+let SET={names:DEF.slice(),len:8,time:20};
+function drawNames(){const w=$('#names');w.innerHTML='';SET.names.forEach((n,i)=>{const d=document.createElement('div');d.className='nm';d.innerHTML='<img src="img/head'+(i%6)+'.webp"><input value="'+n.replace(/"/g,'')+'" maxlength="14"><button class="x">✕</button>';d.querySelector('input').oninput=e=>SET.names[i]=e.target.value;d.querySelector('.x').onclick=()=>{if(SET.names.length>2){SET.names.splice(i,1);drawNames()}};w.appendChild(d)})}
+drawNames();
+$('#addp').onclick=()=>{if(SET.names.length<8){SET.names.push('متسابقة '+AR(SET.names.length+1));drawNames()}};
+function seg(id,k){$$('#'+id+' button').forEach(b=>b.onclick=()=>{$$('#'+id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');SET[k]=+b.dataset.v})}
+seg('lenseg','len');seg('timeseg','time');
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+$('#go').onclick=()=>{ac();const names=SET.names.map(s=>s.trim()).filter(Boolean);if(names.length<2)return;
+  S={len:SET.len,time:SET.time,players:names.map((n,i)=>({n,h:i%6,pos:0,streak:0,ok:0,fin:0})),order:shuffle(QS.map((_,i)=>i)),qi:0,finished:0,opt:{}};
+  S.order.forEach(i=>{const q=QS[i];S.opt[i]=q.k==='tf'?[0,1]:shuffle(q.o.map((_,j)=>j))});
+  S.gifts=giftStones(S.len);save();startRace()};
+function giftStones(L){return L>=10?[3,7]:L>=8?[3,6]:[3]}
+/* ---------- race ---------- */
+let Q=null,T=null,tLeft=0,tStart=0,buzz=-1,locked=false,outs=new Set(),running=false;
+function startRace(){show('s-race');buildLanes();showQ()}
+function buildLanes(){const L=$('#lanes');L.innerHTML='';S.players.forEach((p,i)=>{const d=document.createElement('div');d.className='lane'+(p.fin?' won':'');d.dataset.i=i;
+  let st='';for(let k=1;k<=S.len;k++){st+='<div class="stone'+(S.gifts.includes(k)?' gift':'')+'" data-k="'+k+'" style="left:'+xOf(k)+'%">'+(S.gifts.includes(k)?'🎁':AR(k))+'</div>'}
+  d.innerHTML='<div class="badge"><img src="img/head'+p.h+'.webp"><div><div class="n">'+p.n+'</div><div class="s"><span class="sc"></span> <span class="fire"></span></div></div></div><div class="track">'+st+'<div class="fin" style="left:'+xOf(S.len+1)+'%">🏆</div><div class="tok"><span class="crown">👑</span><img src="img/head'+p.h+'.webp"></div></div><div class="rank"></div>';
+  d.querySelector('.badge').onclick=()=>doBuzz(i);L.appendChild(d)});
+  S.players.forEach((p,i)=>place(i,false))}
+function xOf(k){return 96-(k/(S.len+1))*92}
+function place(i,anim){const p=S.players[i],ln=$$('.lane')[i],tk=ln.querySelector('.tok');tk.style.left=xOf(Math.min(p.pos,S.len+1))+'%';if(anim){tk.classList.remove('hop');void tk.offsetWidth;tk.classList.add('hop')}
+  ln.querySelectorAll('.stone').forEach(s=>s.classList.toggle('done',+s.dataset.k<=p.pos));
+  ln.querySelector('.sc').textContent='✓ '+AR(p.ok);ln.querySelector('.fire').textContent=p.streak>=2?'🔥'.repeat(Math.min(p.streak,3)):'';
+  ln.classList.toggle('won',!!p.fin);ln.querySelector('.rank').textContent=p.fin?['🥇','🥈','🥉'][p.fin-1]||'🏅':''}
+function isGold(){return (S.qi+1)%5===0}
+function showQ(){clearInterval(T);running=false;buzz=-1;locked=false;outs=new Set();
+  if(S.qi>=S.order.length){return endGame()}
+  const qi=S.order[S.qi];Q=QS[qi];const ord=S.opt[qi];
+  $('#qnum').textContent='السؤال '+AR(S.qi+1)+' من '+AR(S.order.length);$('#qtag').textContent=Q.t;
+  $('#gold').style.display=isGold()?'inline-block':'none';
+  $('#qtext').textContent=(Q.k==='term'?'ما المصطلح المناسب؟ ':Q.k==='tf'?'صح أم خطأ؟ ':'')+Q.q;
+  const O=$('#opts');O.innerHTML='';O.style.gridTemplateColumns=Q.o.length===2?'1fr 1fr':'1fr 1fr';
+  ord.forEach((oi,j)=>{const b=document.createElement('button');b.className='op';b.dataset.oi=oi;b.innerHTML='<span class="l">'+(Q.k==='tf'?(oi===0?'✓':'✗'):LET[j])+'</span><span>'+Q.o[oi]+'</span>';b.onclick=()=>answer(oi,b);O.appendChild(b)});
+  $('#tbar i').style.transform='scaleX(1)';$('#timer').textContent=AR(S.time);
+  $('#hint').textContent='✋ نقرأ السؤال، ثم ننقر «ابدئي الوقت» — من ترفع يدها أولًا ننقر اسمها';
+  $('#startq').style.display='';$('#reveal').style.display='';$('#next').style.display='none';
+  $$('.lane').forEach(l=>l.classList.remove('buzz','out'));save()}
+function startTimer(){if(running||locked)return;ac();running=true;tStart=Date.now();tLeft=S.time;$('#startq').style.display='none';
+  $('#hint').textContent='✋ من ترفع يدها أولًا؟ ننقر اسمها';
+  T=setInterval(()=>{const el=(Date.now()-tStart)/1000;const left=Math.max(0,S.time-el);$('#tbar i').style.transform='scaleX('+(left/S.time)+')';const s=Math.ceil(left);if(s!==tLeft){tLeft=s;$('#timer').textContent=AR(s);if(s<=5&&s>0)sTick()}
+    if(left<=0){clearInterval(T);running=false;timeUp()}},100)}
+$('#startq').onclick=startTimer;
+function doBuzz(i){if(locked||S.players[i].fin)return;if(outs.has(i))return;if(!running)startTimer();buzz=i;sBuzz();
+  $$('.lane').forEach((l,k)=>l.classList.toggle('buzz',k===i));$('#hint').textContent='🎤 '+S.players[i].n+' تجيب الآن… ننقر إجابتها'}
+function answer(oi,btn){if(locked)return;if(buzz<0){flash('✋ ننقر اسم الطالبة أولًا');return}
+  const p=S.players[buzz];
+  if(oi===Q.a){locked=true;clearInterval(T);running=false;btn.classList.add('ok');$$('.op').forEach(b=>{if(b!==btn)b.classList.add('dim')});sOk();
+    const fast=(Date.now()-tStart)/1000<=5;let steps=isGold()?2:1;let msg='✅ أحسنتِ يا '+p.n;
+    if(fast){steps+=1;msg+=' ⚡'}
+    p.ok++;p.streak++;S.players.forEach((o,k)=>{if(k!==buzz)o.streak=0});
+    let bonus=0;if(p.streak===3){bonus=1;p.streak=0}
+    flash(msg+(isGold()?' ⭐':''));
+    moveBy(buzz,steps,()=>{if(bonus){flash('🔥 ٣ إجابات متتالية! قفزة مكافأة');moveBy(buzz,1,after)}else after()});
+    function after(){$('#hint').textContent='✨ أحسنتِ! ننقر «التالي» للسؤال القادم';$('#reveal').style.display='none';$('#next').style.display='';save()}
+  }else{btn.classList.add('no');btn.disabled=true;sWrong();p.streak=0;outs.add(buzz);const ln=$$('.lane')[buzz];ln.classList.remove('buzz');ln.classList.add('out');
+    flash('✗ لنحاول مرة أخرى');buzz=-1;
+    const left=S.players.map((_,k)=>k).filter(k=>!outs.has(k));
+    if(!left.length||$$('.op:not(:disabled)').length<=1){reveal()}else $('#hint').textContent='🙋 الفرصة لغيرها! من ترفع يدها؟';save()}}
+function moveBy(i,n,cb){const p=S.players[i];let c=0;const step=()=>{if(c>=n||p.pos>S.len){land();return}p.pos++;c++;sHop();place(i,true);setTimeout(step,560)};
+  const land=()=>{if(p.pos>S.len){p.pos=S.len+1}
+    if(p.pos>=S.len+1&&!p.fin){S.finished++;p.fin=S.finished;place(i,false);confetti();play('clap',.9);setTimeout(()=>modal('🏆 '+p.n+' وصلت!','حصلت على المركز '+['الأول 🥇','الثاني 🥈','الثالث 🥉'][p.fin-1]+(p.fin>3?' 🏅':'')+'<br>'+(p.fin===1?'هل نُكمل السباق على بقية المراكز؟':''),[['▶ نُكمل السباق','btn green',()=>{closeM();cb&&cb()}],['🏆 منصة التتويج','btn gold',()=>{closeM();endGame()}]]),700);return}
+    if(S.gifts.includes(p.pos)&&c===n&&!p['g'+p.pos]){p['g'+p.pos]=1;sGift();flash('🎁 حجر الهدية! خطوة إضافية');setTimeout(()=>{p.pos++;sHop();place(i,true);setTimeout(()=>land(),560)},700);return}
+    cb&&cb()};
+  step()}
+function timeUp(){if(locked)return;flash('⏰ انتهى الوقت');reveal()}
+function reveal(){locked=true;clearInterval(T);running=false;$$('.op').forEach(b=>{if(+b.dataset.oi===Q.a)b.classList.add('ok');else b.classList.add('dim')});$$('.lane').forEach(l=>l.classList.remove('buzz'));
+  $('#hint').textContent='👁 هذه الإجابة الصحيحة — ننقر «التالي»';$('#reveal').style.display='none';$('#startq').style.display='none';$('#next').style.display=''}
+$('#reveal').onclick=()=>{if(!locked)reveal()};
+$('#next').onclick=()=>{S.qi++;$$('.lane').forEach(l=>l.classList.remove('out'));showQ()};
+let ft=null;function flash(t){const p=$('#pop');p.textContent=t;p.classList.add('on');clearTimeout(ft);ft=setTimeout(()=>p.classList.remove('on'),1400)}
+function modal(t,p,btns){$('#mt').textContent=t;$('#mp').innerHTML=p;const b=$('#mb');b.innerHTML='';btns.forEach(([l,c,f])=>{const x=document.createElement('button');x.className=c;x.textContent=l;x.onclick=f;b.appendChild(x)});$('#modal').classList.add('on')}
+function closeM(){$('#modal').classList.remove('on')}
+$('#endbtn').onclick=()=>modal('إنهاء السباق؟','نذهب إلى منصة التتويج حسب مواقع المتسابقات الآن.',[['🏆 نعم، التتويج','btn gold',()=>{closeM();endGame()}],['↩ نُكمل','btn',closeM]]);
+$('#fsbtn').onclick=()=>{const d=document.documentElement;if(!document.fullscreenElement)(d.requestFullscreen||d.webkitRequestFullscreen||(()=>{})).call(d);else document.exitFullscreen&&document.exitFullscreen()};
+/* ---------- podium ---------- */
+function ranking(){return S.players.map((p,i)=>({...p,i})).sort((a,b)=>(a.fin&&b.fin)?a.fin-b.fin:a.fin?-1:b.fin?1:(b.pos-a.pos)||(b.ok-a.ok))}
+function endGame(){clearInterval(T);const R=ranking();show('s-win');S.done=1;save();
+  const P=$('#pods');P.innerHTML='';const spots=[[800,200,'#e2a52a','🥇','الأول'],[540,150,'#9aa7b8','🥈','الثاني'],[1060,115,'#c77b3c','🥉','الثالث']];
+  R.slice(0,3).forEach((p,k)=>{const [x,h,c,m,t]=spots[k];const d=document.createElement('div');d.className='pod';d.style.left=x+'px';d.innerHTML='<img class="d" src="img/doll'+p.h+'.webp" style="height:'+(k?260:300)+'px"><div class="pl" style="height:'+h+'px;background:'+c+'"><span>'+m+'</span><b>'+p.n+'</b><div style="font-size:18px">'+t+' • ✓ '+AR(p.ok)+'</div></div>';P.appendChild(d)});
+  $('#wlist').innerHTML='<div style="color:#8a2d55;font-size:24px">الترتيب النهائي</div>'+R.map((p,k)=>AR(k+1)+'. '+p.n+' — ✓ '+AR(p.ok)).join('<br>');
+  sOk();confetti()}
+$('#again').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}S=null;show('s-start')};
+/* ---------- confetti ---------- */
+function confetti(){const c=$('#conf'),x=c.getContext('2d');const P=Array.from({length:160},()=>({x:Math.random()*1600,y:-20-Math.random()*300,v:3+Math.random()*4,r:Math.random()*6.28,s:6+Math.random()*8,c:['#f06292','#ffd54f','#81c784','#64b5f6','#ba68c8'][Math.floor(Math.random()*5)]}));let t=0;
+  (function f(){x.clearRect(0,0,1600,900);P.forEach(p=>{p.y+=p.v;p.x+=Math.sin((t+p.r)*.05)*2;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});t++;if(t<200)requestAnimationFrame(f);else x.clearRect(0,0,1600,900)})()}
+/* ---------- resume ---------- */
+const old=load();
+if(old&&!old.done&&old.players){modal('سباق محفوظ','يوجد سباق لم يكتمل (السؤال '+AR(old.qi+1)+'). هل نُكمله؟',[['▶ نُكمل السباق','btn green',()=>{closeM();S=old;ac();startRace()}],['🆕 سباق جديد','btn',()=>{closeM();try{localStorage.removeItem(KEY)}catch(e){}}]])}
+</script>
+</body>
+</html>
