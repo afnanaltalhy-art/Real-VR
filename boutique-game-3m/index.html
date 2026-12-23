@@ -242,15 +242,15 @@ const CATS={dress:{t:'فساتين',topic:'الزلازل والبراكين',bg
  bag:{t:'شنط',topic:'الخلية',bg:'c_bag',sign:[411,57,771,197]},
  shoe:{t:'كعب',topic:'الوراثة والتكاثر',bg:'c_shoe',sign:[392,57,819,221]}};
 const CORDER=['dress','acc','ear','bag','shoe'];
-const ROSTER=['غلاء','ابتهال','نهاد','أمل','أرياف','جنان','عايشة'];
+const ROSTER=['ابتهال','نهاد','غلاء','أمل','أرياف','عايشة','جنان'];
 const LET=['أ','ب','ج','د'];
 const AI=q=>q.oa!=null?q.oa:q.a;
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let S=null; // game state
 function fresh(){return {players:ROSTER.map((n,i)=>({name:n,doll:i%7,score:0,wear:{}})),qset:'all',used:[],cur:null,nextCat:null,buzz:null,out:[],turn:null};}
-function save(){try{localStorage.setItem('boutique_game',JSON.stringify(S))}catch(e){}}
-function load(){try{return JSON.parse(localStorage.getItem('boutique_game'))}catch(e){return null}}
+function save(){try{localStorage.setItem('boutique_game_v2',JSON.stringify(S))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem('boutique_game_v2'))}catch(e){return null}}
 
 /* ---------- layout scale ---------- */
 function fit(){const st=$('#stage');const s=Math.min(innerWidth/1600,innerHeight/900);st.style.transform='translate(-50%,-50%) scale('+s+')';}
