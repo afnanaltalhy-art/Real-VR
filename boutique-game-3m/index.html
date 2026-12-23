@@ -33,14 +33,15 @@ body.notest .screen.on{animation:none}
 .toast.show{opacity:1}
 /* setup */
 #s-start .title{left:402px;top:38px;width:804px;height:150px;font-size:76px;color:#8a2d4d;text-shadow:0 3px 0 #fff3d6}
-#setup{left:110px;top:250px;width:1380px;height:560px;padding:20px 28px}
-#setup h2{margin:0 0 10px;font-size:34px;color:#8a2d4d;text-align:center}
+#setup{left:110px;top:225px;width:1380px;height:590px;padding:20px 28px}
+#setup h2{margin:0 0 6px;font-size:34px;color:#8a2d4d;text-align:center}
 #plist{display:grid;grid-template-columns:repeat(7,1fr);gap:14px}
 .pcard{min-width:0;background:rgba(255,255,255,.8);border:2px solid #f0c9d4;border-radius:20px;padding:8px 6px 10px;text-align:center;position:relative}
 .pcard .head{height:150px;display:flex;align-items:flex-end;justify-content:center;cursor:pointer}
 .pcard .head img{height:150px;max-width:100%;object-fit:contain;object-position:bottom}
 .pcard input{width:100%;font-family:inherit;font-size:24px;font-weight:700;text-align:center;border:2px solid #f0c9d4;border-radius:12px;padding:6px 2px;color:#6b2a3c;user-select:text;-webkit-user-select:text}
 .pcard .x{position:absolute;top:4px;left:6px;width:30px;height:30px;border-radius:50%;border:none;background:#f3d3dc;color:#8a2d4d;font-size:20px;font-weight:800;cursor:pointer}
+.pcard.solo{grid-column:2/4}.pcard.solo .head,.pcard.solo .head img{height:200px}
 .pcard .hint{font-size:16px;color:#a5788a;margin-top:4px}
 #pick{position:absolute;inset:0;background:rgba(60,20,35,.5);display:none;align-items:center;justify-content:center;z-index:65}
 .pkpanel{width:1480px;padding:22px 20px;text-align:center}
@@ -172,8 +173,9 @@ u.ul{text-decoration-thickness:3px;text-underline-offset:6px;color:#b0306a}
 <div class="screen on" id="s-start" style="background-image:url(img/start.webp)">
   <div class="abs plaque-text title">من أسرع إجابة؟</div>
   <div class="abs glass" id="setup">
-    <h2>لنكتب أسماء اللاعبات ونختر الدمى</h2>
-    <div id="plist"></div>
+    <div class="row" id="moderow" style="margin:0 0 8px"><div class="seg" id="modeset"><button data-v="solo">👤 تحدٍّ فردي</button><button data-v="group">👥 تحدٍّ جماعي</button></div><span id="cntlbl">عدد الأسئلة:</span><div class="seg" id="cntset"><button data-v="10">١٠</button><button data-v="20">٢٠</button><button data-v="30">٣٠</button></div></div>
+    <h2 id="sh2">لنكتب أسماء اللاعبات ونختر الدمى</h2>
+    <div id="plist"></div><datalist id="rost"></datalist>
     <div class="row">
       <span>الأسئلة:</span>
       <div class="seg" id="qset"><button data-v="all" class="on">كل الأسئلة (٣١٦)</button><button data-v="rep">المتكررة (٦٠)</button></div><select id="qtopic" class="qsel"><option value="">— حسب الدرس —</option><option value="cat:ear">طبيعة العلم (٤٠)</option><option value="cat:dress">الزلازل والبراكين (٦١)</option><option value="cat:bag">الخلية (٦٧)</option><option value="cat:shoe">الوراثة والتكاثر (٤٧)</option><option value="cat:acc">الذرة والعناصر والجدول الدوري (١٠١)</option></select><select id="qsrc" class="qsel"><option value="">— حسب النموذج —</option><option value="src:الشرقية">الشرقية (٤٨)</option><option value="src:جدة">جدة (٤٧)</option><option value="src:الأحساء">الأحساء (٤٥)</option><option value="src:تبوك">تبوك (٥٦)</option><option value="src:حائل (أساسي)">حائل (أساسي) (٤٨)</option><option value="src:حائل (المدمج)">حائل (المدمج) (٣١)</option><option value="src:حائل (مدمج)">حائل (مدمج) (٢٥)</option><option value="src:الجوف">الجوف (٤٧)</option><option value="src:إضافي ١">إضافي ١ (٤٦)</option><option value="src:إضافي ٢">إضافي ٢ (٢٨)</option><option value="src:الباحة">الباحة (٣٤)</option></select>
@@ -234,7 +236,7 @@ u.ul{text-decoration-thickness:3px;text-underline-offset:6px;color:#b0306a}
       <button class="btn small" id="ctext">📝 النتائج واتساب</button>
       <button class="btn small pink" id="cclose">✕ إغلاق</button></div>
     <div id="cgrid"></div>
-    <div id="cview"><img id="cbig"><div class="cvb"><button class="btn small green" id="csendone">📤 أرسلي شهادتها</button><button class="btn small" id="cdl">⬇ حفظ</button><button class="btn small pink" id="cback">↩ رجوع</button></div></div>
+    <div id="cview"><img id="cbig"><div class="cvb"><button class="btn small green" id="csendone">📤 أرسلي شهادتها</button><button class="btn small" id="cvwa">📝 أرسلي النتيجة واتساب</button><button class="btn small" id="cdl">⬇ حفظ</button><button class="btn small pink" id="cvback">↩ رجوع</button></div></div>
   </div></div>
 </div>
 
@@ -259,9 +261,9 @@ const AI=q=>q.oa!=null?q.oa:q.a;
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let S=null; // game state
-function fresh(){return {players:ROSTER.map((n,i)=>({name:n,doll:i%7,score:0,wear:{}})),qset:'all',used:[],cur:null,nextCat:null,buzz:null,out:[],turn:null};}
-function save(){try{localStorage.setItem('boutique_game_v2',JSON.stringify(S))}catch(e){}}
-function load(){try{return JSON.parse(localStorage.getItem('boutique_game_v2'))}catch(e){return null}}
+function fresh(){const me={name:'',doll:0,score:0,wear:{}};return {solo:true,limit:20,me,group:ROSTER.map((n,i)=>({name:n,doll:i%7,score:0,wear:{}})),players:[me],qset:'all',used:[],cur:null,nextCat:null,buzz:null,out:[],turn:null};}
+function save(){try{localStorage.setItem('boutique_game_v3',JSON.stringify(S))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem('boutique_game_v3'))}catch(e){return null}}
 
 /* ---------- layout scale ---------- */
 function fit(){const st=$('#stage');const s=Math.min(innerWidth/1600,innerHeight/900);st.style.transform='translate(-50%,-50%) scale('+s+')';}
@@ -319,32 +321,40 @@ function dollEl(p,height){
  return box;}
 
 /* ---------- setup ---------- */
+function setMode(v){if(S.solo)S.me=S.players[0]||S.me;else S.group=S.players;S.solo=v==='solo';S.players=S.solo?[S.me]:S.group;renderSetup();}
 function renderSetup(){const L=$('#plist');L.innerHTML='';
+ $$('#modeset button').forEach(b=>b.classList.toggle('on',(b.dataset.v==='solo')===!!S.solo));$$('#cntset button').forEach(b=>b.classList.toggle('on',+b.dataset.v===S.limit));
+ $('#cntset').style.display=$('#cntlbl').style.display=S.solo?'':'none';$('#addp').style.display=S.solo?'none':'';
+ $('#sh2').textContent=S.solo?'لنكتب اسمنا ونختر شخصيتنا':'لنكتب أسماء اللاعبات ونختر الدمى';
  L.style.gridTemplateColumns='repeat('+Math.max(S.players.length,4)+',1fr)';
  S.players.forEach((p,i)=>{const c=document.createElement('div');c.className='pcard';
-  c.innerHTML='<button class="x" title="حذف">×</button><div class="head"><img src="img/head'+p.doll+'.webp"></div><input value="'+p.name.replace(/"/g,'')+'"><div class="hint">لننقر الدمية لنختار الشخصية</div>';
+  if(S.solo)c.className='pcard solo';
+  c.innerHTML=(S.solo?'':'<button class="x" title="حذف">×</button>')+'<div class="head"><img src="img/head'+p.doll+'.webp"></div><input placeholder="اكتبي اسمك هنا"'+(S.solo?' list="rost"':'')+' value="'+p.name.replace(/"/g,'')+'"><div class="hint">لننقر الدمية لنختار الشخصية</div>';
   c.querySelector('.head').onclick=()=>openPick(i);
   c.querySelector('input').oninput=e=>{p.name=e.target.value;save();};
-  c.querySelector('.x').onclick=()=>{if(S.players.length<=2)return toast('أقل عدد لاعبتان');S.players.splice(i,1);renderSetup();};
+  if(!S.solo)c.querySelector('.x').onclick=()=>{if(S.players.length<=2)return toast('أقل عدد لاعبتان');S.players.splice(i,1);renderSetup();};
   L.appendChild(c);});save();}
-function openPick(i){const p=S.players[i];sTap();$('#pkt').textContent='لتختر '+((p.name||'').trim()||'اللاعبة')+' شخصيتها 👗';
- const R=$('#pkrow');R.innerHTML='';META.dolls.forEach((m,d)=>{const owners=S.players.filter((q,j)=>j!==i&&q.doll===d).map(q=>q.name);
+function openPick(i){const p=S.players[i];sTap();$('#pkt').textContent=S.solo?'لنختر شخصيتنا 👗':'لتختر '+((p.name||'').trim()||'اللاعبة')+' شخصيتها 👗';
+ const R=$('#pkrow');R.innerHTML='';META.dolls.forEach((m,d)=>{const owners=S.solo?[]:S.players.filter((q,j)=>j!==i&&q.doll===d).map(q=>q.name);
   const c=document.createElement('div');c.className='pk'+(p.doll===d?' me':'')+(owners.length?' taken':'');
   c.innerHTML='<img src="img/doll'+d+'.webp"><div class="own">'+esc(p.doll===d?'✔ '+p.name:owners.join('، '))+'</div>';
-  c.onclick=()=>{const j=S.players.findIndex((q,k)=>k!==i&&q.doll===d);if(j>=0)S.players[j].doll=p.doll;p.doll=d;sBell();$('#pick').style.display='none';renderSetup();};
+  c.onclick=()=>{const j=S.solo?-1:S.players.findIndex((q,k)=>k!==i&&q.doll===d);if(j>=0)S.players[j].doll=p.doll;p.doll=d;sBell();$('#pick').style.display='none';renderSetup();};
   R.appendChild(c);});$('#pick').style.display='flex';}
 $('#pkclose').onclick=()=>{$('#pick').style.display='none';};
+$('#rost').innerHTML=ROSTER.map(n=>'<option value="'+n+'">').join('');
+$$('#modeset button').forEach(b=>b.onclick=()=>{sTap();setMode(b.dataset.v);});
+$$('#cntset button').forEach(b=>b.onclick=()=>{sTap();S.limit=+b.dataset.v;renderSetup();});
 $('#addp').onclick=()=>{if(S.players.length>=8)return toast('أكبر عدد ٨ لاعبات');S.players.push({name:'لاعبة '+AR(S.players.length+1),doll:S.players.length%7,score:0,wear:{}});renderSetup();};
 function setQ(v){S.qset=v;$$('#qset button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));$$('.qsel').forEach(x=>{x.classList.toggle('on',x.value===v);if(x.value!==v)x.value='';});save();}
 $$('#qset button').forEach(b=>b.onclick=()=>setQ(b.dataset.v));$$('.qsel').forEach(x=>x.onchange=()=>setQ(x.value||'all'));
-$('#go').onclick=()=>{ac();sBell();S.players.forEach(p=>{p.name=(p.name||'').trim()||'لاعبة';p.score=0;p.wear={};});S.used=[];S.nextCat=null;nextQ();};
+$('#go').onclick=()=>{if(S.solo&&!(S.players[0].name||'').trim()){toast('لنكتب الاسم أولًا');$('#plist input').focus();return;}ac();sBell();S.players.forEach(p=>{p.name=(p.name||'').trim()||'لاعبة';p.score=0;p.wear={};});S.used=[];S.nextCat=null;nextQ();};
 $('#fs0').onclick=fs;$('#fsbtn').onclick=fs;
 $('#resume').onclick=()=>{ac();if(S.cur!=null)showQ();else nextQ();};
 
 /* ---------- questions ---------- */
 function inSet(q){const v=(typeof S.qset==='string')?S.qset:'all';if(v==='all')return true;if(v==='rep')return !!q.rep;if(v.startsWith('cat:'))return q.cat===v.slice(4);if(v.startsWith('src:'))return q.src.includes(v.slice(4));return true;}
-function pool(cat){return QS.map((q,i)=>i).filter(i=>!S.used.includes(i)&&inSet(QS[i])&&(!cat||QS[i].cat===cat));}
-function nextQ(){let p=pool(S.nextCat);if(!p.length)p=pool(null);
+function pool(cat){return QS.map((q,i)=>i).filter(i=>!S.used.includes(i)&&inSet(QS[i])&&(!S.solo||mode(QS[i])!=='oral')&&(!cat||QS[i].cat===cat));}
+function nextQ(){if(S.solo&&S.used.length>=S.limit)return endGame();let p=pool(S.nextCat);if(!p.length)p=pool(null);
  if(!p.length){toast('انتهت الأسئلة!');return endGame();}
  const i=p[Math.floor(Math.random()*p.length)];S.used.push(i);S.cur=i;S.buzz=null;S.out=[];S.revealed=false;save();showQ();}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
@@ -393,7 +403,9 @@ function showQ(){const q=QS[S.cur];show('s-q');const m=mode(q);
  const ab=$('#ansbox');ab.classList.toggle('big',hasFig(q));if(hasFig(q)){ab.innerHTML='<div class="fig">'+figHTML(q)+'<div class="fhint">🗣️ سؤال شفهي — لتُجب الطالبة بصوتها، ثم لنحكم على إجابتها</div></div>';ab.style.display='flex';ab.classList.add('oral');fitText(ab,30,12);}else ab.innerHTML=m==='oral'?'<div style="color:#8a2d4d">🗣️ سؤال شفهي<br><span style="font-size:.75em;color:#6b2a3c">لتُجب الطالبة بصوتها، ثم لنحكم على إجابتها</span></div>':'<div>'+ansHTML(q)+'</div>';
  if(!hasFig(q)){ab.style.display=m==='oral'?'flex':'none';ab.classList.toggle('oral',m==='oral');if(m==='oral')fitText(ab,40,20);}
  $('#qmeta').textContent='ركن '+CATS[q.cat].t+' • السؤال '+AR(S.used.length);
- $('#judge').style.display='none';$('#reveal').style.display='';
+ $('#judge').style.display='none';$('#reveal').style.display=S.solo?'none':'';$('#skip').style.display=S.solo?'none':'';
+ if(S.solo&&!S.revealed&&!S.out.length)S.buzz=0;
+ if(S.solo)$('#qmeta').textContent='ركن '+CATS[q.cat].t+' • السؤال '+AR(S.used.length)+' من '+AR(S.limit);
  renderChips();updBuzz();}
 function renderChips(){const P=$('#players');P.innerHTML='';const n=S.players.length,h=Math.min(84,Math.floor((630-(n-1)*6)/n));
  S.players.forEach((p,i)=>{const c=document.createElement('div');c.className='chip'+(S.buzz===i?' active':'')+(S.out.includes(i)?' out':'');c.style.height=h+'px';
@@ -402,7 +414,7 @@ function renderChips(){const P=$('#players');P.innerHTML='';const n=S.players.le
   c.onclick=()=>{if(S.revealed||S.checking)return;S.buzz=i;sBell();save();renderChips();updBuzz();};P.appendChild(c);});}
 function updBuzz(){const q=QS[S.cur],l=$('#buzzlabel');const m=mode(q);
  if(S.buzz==null){l.style.display='block';l.textContent='من ضغطت الجرس أولًا؟ لننقر اسمها في القائمة';$('#judge').style.display='none';}
- else{l.style.display='block';l.textContent='تجيب الآن: '+S.players[S.buzz].name+(m==='bank'?' — لننقر الكلمة المناسبة':'');if(m==='oral')$('#judge').style.display='flex';}}
+ else{l.style.display='block';l.textContent=(S.solo?'لنختر الإجابة الصحيحة':'تجيب الآن: '+S.players[S.buzz].name)+(m==='bank'?' — لننقر الكلمة المناسبة':'');if(m==='oral')$('#judge').style.display='flex';}}
 $$('.opt').forEach(o=>o.onclick=()=>{const q=QS[S.cur];if(S.revealed||S.checking)return;if(S.buzz==null){toast('لنحدد أولًا من ضغطت الجرس');return;}
  const i=+o.dataset.i,m=mode(q);
  if(m==='mcq'){if(i===q.a){o.classList.add('right');$$('.opt').forEach((x,j)=>{if(j!==i)x.classList.add('dim')});win();}
@@ -414,8 +426,8 @@ $$('.opt').forEach(o=>o.onclick=()=>{const q=QS[S.cur];if(S.revealed||S.checking
 $('#jyes').onclick=()=>{if(S.buzz==null)return;revealAns();win();};
 $('#jno').onclick=()=>{if(S.buzz==null)return;lose();};
 function win(){S.revealed=true;sCheer();const p=S.players[S.buzz];p.score++;S.turn=S.buzz;save();renderChips();setTimeout(showOK,1700);}
-function lose(){sWrong();toast('إجابة غير صحيحة، لنعطِ الفرصة لغيرها');S.out.push(S.buzz);S.buzz=null;save();
- if(S.out.length>=S.players.length){setTimeout(()=>$('#reveal').click(),1300);}renderChips();updBuzz();}
+function lose(){sWrong();toast(S.solo?'إجابة غير صحيحة، هذه هي الإجابة الصحيحة':'إجابة غير صحيحة، لنعطِ الفرصة لغيرها');S.out.push(S.buzz);S.buzz=null;save();
+ if(S.out.length>=S.players.length){setTimeout(()=>$('#reveal').onclick(),S.solo?700:1300);}renderChips();updBuzz();}
 function revealAns(){const q=QS[S.cur],m=mode(q);S.revealed=true;
  if(m==='mcq'){$$('.opt').forEach((o,i)=>o.classList.add(i===q.a?'right':'dim'));}
  else if(m==='bank'){S.fills=bankAns(q).slice();drawQ();$$('#qtext .bk').forEach(b=>b.classList.add('good'));$$('.opt').forEach((o,i)=>o.classList.toggle('dim',!S.fills.includes(bankWords(q)[i])));}
@@ -423,7 +435,7 @@ function revealAns(){const q=QS[S.cur],m=mode(q);S.revealed=true;
  else{drawQ();const ab=$('#ansbox');ab.classList.remove('oral');
   ab.innerHTML='<div>'+(q.k==='table'||q.k==='match'?'✓ الإجابة مكتوبة أعلاه':ansHTML(q))+'</div>';ab.style.display='flex';fitText(ab,36,18);}}
 $('#reveal').onclick=()=>{revealAns();save();
- $('#judge').style.display='none';$('#reveal').style.display='none';$('#buzzlabel').textContent='لننتقل إلى سؤال آخر';};
+ $('#judge').style.display='none';$('#reveal').style.display='none';$('#buzzlabel').textContent='لننتقل إلى سؤال آخر';if(S.solo)$('#skip').style.display='';};
 $('#skip').onclick=()=>{S.nextCat=null;sTap();nextQ();};
 $('#endbtn').onclick=()=>{$('#modal').style.display='flex';};$('#myes').onclick=()=>{$('#modal').style.display='none';endGame();};$('#mno').onclick=()=>{$('#modal').style.display='none';};
 
@@ -445,14 +457,14 @@ function drawCornerDoll(fx){const p=S.players[S.turn];const tmp={doll:p.doll,wea
  const slot=$('#dollslot');slot.innerHTML='';slot.appendChild(dollEl(tmp,640));$('#confirm').disabled=(sel==null);
  if(fx){for(let i=0;i<6;i++){const s=document.createElement('div');s.className='sparkle';s.textContent='✨';s.style.left=(60+Math.random()*260)+'px';s.style.top=(150+Math.random()*500)+'px';$('#s-corner').appendChild(s);setTimeout(()=>s.remove(),900);}}}
 $('#confirm').onclick=()=>{const p=S.players[S.turn];p.wear[curCat]=sel;S.nextCat=curCat;sBell();save();
- if(Object.keys(p.wear).length>=5){toast('اكتملت إطلالة '+p.name+'!');setTimeout(endGame,1200);}else nextQ();};
+ if(!S.solo&&Object.keys(p.wear).length>=5){toast('اكتملت إطلالة '+p.name+'!');setTimeout(endGame,1200);}else nextQ();};
 $('#cback').onclick=()=>{sTap();showOK();};
 
 /* ---------- winner ---------- */
-function endGame(){show('s-win');const P=S.players.map((p,i)=>({p,i,n:Object.keys(p.wear).length}));
+function endGame(){show('s-win');$('#certbtn').textContent=S.solo?'🎓 شهادتي':'🎓 الشهادات';const P=S.players.map((p,i)=>({p,i,n:Object.keys(p.wear).length}));
  P.sort((a,b)=>b.p.score-a.p.score||b.n-a.n);
  const top=P[0];const ties=P.filter(x=>x.p.score===top.p.score&&x.n===top.n);
- $('#wtitle').textContent=ties.length>1?'الفائزات: '+ties.map(x=>x.p.name).join(' و'):'الفائزة: '+top.p.name;
+ $('#wtitle').textContent=S.solo?'أحسنتِ يا '+top.p.name+'! '+AR(top.p.score)+' من '+AR(S.used.length):ties.length>1?'الفائزات: '+ties.map(x=>x.p.name).join(' و'):'الفائزة: '+top.p.name;
  const W=$('#wdolls');W.innerHTML='';
  const others=P.slice(1);const slotsL=[],slotsR=[];others.forEach((o,k)=>(k%2?slotsL:slotsR).push(o));
  const place=(o,x,bottom,h,win)=>{const d=document.createElement('div');d.className='wd'+(win?' win':'');const el=dollEl(o.p,h);d.appendChild(el);
@@ -464,8 +476,8 @@ function endGame(){show('s-win');const P=S.players.map((p,i)=>({p,i,n:Object.key
  slotsL.forEach((o,k)=>place(o,590-k*sp-(k*10),820,300,false));
  play('wow',0,1);play('clap',0.3,1);play('clap',3.6,1);for(let i=0;i<90;i++){const c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*1600+'px';
   c.style.background=['#f29ab6','#e9b84a','#fff3d6','#c9a7e8','#9fdcc0'][i%5];c.style.animationDuration=(2.5+Math.random()*2.5)+'s';c.style.animationDelay=(Math.random()*1.5)+'s';W.appendChild(c);}
- save();}
-$('#again').onclick=()=>{const keep=S.players.map(p=>({name:p.name,doll:p.doll,score:0,wear:{}}));S=fresh();S.players=keep;S.cur=null;save();renderSetup();$('#resume').style.display='none';show('s-start');};
+ save();if(S.solo)setTimeout(()=>$('#certbtn').onclick(),3200);}
+$('#again').onclick=()=>{const keep=S.players.map(p=>({name:p.name,doll:p.doll,score:0,wear:{}}));const o=S;S=fresh();S.solo=o.solo;S.limit=o.limit||20;S.qset=o.qset;if(o.solo){S.me=keep[0];}else{S.group=keep;}S.players=keep;S.cur=null;save();renderSetup();$('#resume').style.display='none';show('s-start');};
 
 /* ---------- certificates ---------- */
 const TEACHER_WA='966533340810';
@@ -529,7 +541,7 @@ async function makeCert(i){await document.fonts.load('800 40px Almarai');await d
  // flourish under name
  g.strokeStyle=gold(cx-320,0,cx+320,0);g.lineWidth=3;g.beginPath();g.moveTo(cx-320,572);g.quadraticCurveTo(cx-160,556,cx-22,572);g.moveTo(cx+22,572);g.quadraticCurveTo(cx+160,556,cx+320,572);g.stroke();
  g.save();g.translate(cx,572);g.rotate(Math.PI/4);g.fillStyle=gold(-10,-10,10,10);g.fillRect(-10,-10,20,20);g.restore();
- g.font='400 30px Almarai';g.fillStyle='#5c2235';g.fillText('لمشاركتها المتميزة في مسابقة «من أسرع إجابة؟»',cx,625);g.fillText('لمراجعة مقرر العلوم، متمنين لها دوام التفوق والنجاح',cx,668);
+ g.font='400 30px Almarai';g.fillStyle='#5c2235';g.fillText(S.solo?'لإنجازها المتميز في تحدي «من أسرع إجابة؟»':'لمشاركتها المتميزة في مسابقة «من أسرع إجابة؟»',cx,625);g.fillText('لمراجعة مقرر العلوم، متمنين لها دوام التفوق والنجاح',cx,668);
  // rosette seal
  const tot=S.used.length,sc=p.score,rk=rankOf(i),bx=cx+215,by=785;
  g.fillStyle='#d0507c';[[-1],[1]].forEach(([d])=>{g.beginPath();g.moveTo(bx+d*20,by+60);g.lineTo(bx+d*50,by+128);g.lineTo(bx+d*34,by+116);g.lineTo(bx+d*22,by+134);g.lineTo(bx+d*-8,by+70);g.closePath();g.fill();});
@@ -540,7 +552,8 @@ async function makeCert(i){await document.fonts.load('800 40px Almarai');await d
  // stats
  g.textAlign='right';const tx=cx+75;g.fillStyle='#5c2235';g.font='700 31px Almarai';
  g.fillText('✅ إجابات صحيحة: '+AR(sc)+' من أصل '+AR(tot)+' سؤالًا',tx,752);
- g.fillText((rk===1?'🥇':rk===2?'🥈':rk===3?'🥉':'⭐')+' المركز '+(RANKS[rk-1]||AR(rk))+' من '+AR(S.players.length)+' طالبات',tx,806);
+ if(S.solo){const pc=tot?Math.round(sc*100/tot):0;g.fillText((pc>=90?'🌟':pc>=75?'⭐':'💪')+' النسبة: '+AR(pc)+'٪ — '+(pc>=90?'ممتاز':pc>=75?'جيد جدًا':pc>=50?'جيد':'نحتاج مزيدًا من المراجعة'),tx,806);}
+ else g.fillText((rk===1?'🥇':rk===2?'🥈':rk===3?'🥉':'⭐')+' المركز '+(RANKS[rk-1]||AR(rk))+' من '+AR(S.players.length)+' طالبات',tx,806);
  const n=Object.keys(p.wear).length;g.font='400 28px Almarai';g.fillText('👗 أكملت إطلالتها بـ '+AR(n)+' من ٥ قطع',tx,858);
  // footer
  g.textAlign='center';g.fillStyle='#6b2a3c';g.font='400 26px Almarai';g.fillText('التاريخ: '+hijri(),cx-300,985);
@@ -554,25 +567,30 @@ async function buildCerts(){const G=$('#cgrid');G.innerHTML='<div style="grid-co
   CERTS.push({i,url:c.toDataURL('image/jpeg',.85),file:new File([blob],'شهادة '+S.players[i].name+'.png',{type:'image/png'})});}
  G.innerHTML='';CERTS.forEach((o,k)=>{const d=document.createElement('div');d.className='ccard';d.innerHTML='<img src="'+o.url+'"><div>'+esc(S.players[o.i].name)+' • '+AR(S.players[o.i].score)+'</div>';d.onclick=()=>openCert(k);G.appendChild(d);});}
 let curCert=0;function openCert(k){curCert=k;$('#cbig').src=CERTS[k].url;$('#cview').style.display='flex';sTap();}
-function resultsText(){const P=S.players.map((p,i)=>({p,i})).sort((a,b)=>b.p.score-a.p.score);
+function resultsText(){if(S.solo){const p=S.players[0],t=S.used.length,pc=t?Math.round(p.score*100/t):0;
+ return '🎓 نتيجة تحدي «من أسرع إجابة؟» — علوم ثالث متوسط\n👤 الطالبة: '+p.name+'\n✅ الدرجة: '+AR(p.score)+' من '+AR(t)+' ('+AR(pc)+'٪)\n📅 '+hijri()+'\n\nد. أفنان الطلحي';}
+ const P=S.players.map((p,i)=>({p,i})).sort((a,b)=>b.p.score-a.p.score);
  return '🎓 نتائج مسابقة «من أسرع إجابة؟» — علوم ثالث متوسط\n📅 '+hijri()+'\n❓ عدد الأسئلة: '+AR(S.used.length)+'\n\n'+P.map((o,k)=>AR(rankOf(o.i))+'- '+o.p.name+': '+AR(o.p.score)+' درجة').join('\n')+'\n\nد. أفنان الطلحي';}
 function waText(){window.open('https://wa.me/'+TEACHER_WA+'?text='+encodeURIComponent(resultsText()),'_blank');}
 async function shareFiles(files,title){
  if(navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,title,text:title});return;}catch(e){if(e&&e.name==='AbortError')return;}}
  files.forEach(f=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();});
- toast('حُفظت الشهادات في جهازك — نرسلها الآن عبر واتساب');setTimeout(waText,900);}
-$('#certbtn').onclick=()=>{sTap();$('#certs').style.display='flex';$('#cview').style.display='none';buildCerts();};
+ toast(S.solo?'حُفظت شهادتك في جهازك — نرسل النتيجة للمعلمة عبر واتساب':'حُفظت الشهادات في جهازك — نرسلها الآن عبر واتساب');setTimeout(waText,900);}
+$('#certbtn').onclick=async()=>{sTap();$('#certs').style.display='flex';$('#cview').style.display='none';
+ $('#csendone').textContent=S.solo?'📤 أرسلي شهادتك للمعلمة':'📤 أرسلي شهادتها';$('#cvback').textContent=S.solo?'✕ إغلاق':'↩ رجوع';
+ $('#cvwa').style.display=S.solo?'':'none';
+ await buildCerts();if(S.solo)openCert(0);};
 $('#cclose').onclick=()=>{$('#certs').style.display='none';};
-$('#cback').onclick=()=>{$('#cview').style.display='none';};
+$('#cvback').onclick=()=>{if(S.solo){$('#certs').style.display='none';return;}$('#cview').style.display='none';};
 $('#csendall').onclick=()=>{if(!CERTS.length)return toast('لحظات… الشهادات تُجهَّز');shareFiles(CERTS.map(o=>o.file),'شهادات مسابقة من أسرع إجابة');};
 $('#csendone').onclick=()=>{const o=CERTS[curCert];shareFiles([o.file],'شهادة '+S.players[o.i].name);};
 $('#cdl').onclick=()=>{const o=CERTS[curCert];const a=document.createElement('a');a.href=URL.createObjectURL(o.file);a.download=o.file.name;a.click();};
-$('#ctext').onclick=waText;
+$('#ctext').onclick=waText;$('#cvwa').onclick=waText;
 $('#wback').onclick=()=>{if(S.cur!=null)showQ();};
 
 /* ---------- init ---------- */
 const old=load();
-if(old&&old.players&&old.players.length){S=old;if(S.used&&S.used.length)$('#resume').style.display='';}
+if(old&&old.players&&old.players.length&&old.group){S=old;if(S.used&&S.used.length)$('#resume').style.display='';}
 else S=fresh();
 if(!S.out)S.out=[];
 if(typeof S.qset!=='string')S.qset='all';setQ(S.qset);
