@@ -138,6 +138,17 @@ u.ul{text-decoration-thickness:3px;text-underline-offset:6px;color:#b0306a}
 .wd .tag{margin-top:-6px;background:rgba(255,248,240,.92);border:2px solid #e9b84a;border-radius:16px;padding:2px 14px;font-size:22px;font-weight:800;color:#6b2a3c;white-space:nowrap}
 .wd.win .tag{font-size:30px;background:#fff4d6}
 #again{left:1290px;top:810px}
+#certs{position:absolute;inset:0;background:rgba(60,20,35,.5);display:none;align-items:center;justify-content:center;z-index:70}
+.cpanel{width:1500px;height:840px;position:relative;padding:18px 24px}
+.ctop{position:relative;height:66px}.ctop .ctitle{position:absolute;right:10px;top:6px;font-size:38px;font-weight:800;color:#6b2a3c}
+.ctop .btn{top:6px}#csendall{left:430px}#ctext{left:150px}#cclose{left:0}
+#cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:12px;height:730px;overflow:auto;align-content:start}
+.ccard{cursor:pointer;text-align:center;font-weight:800;color:#6b2a3c;font-size:22px}
+.ccard img{width:100%;border-radius:10px;box-shadow:0 4px 14px rgba(120,50,70,.3);display:block;margin-bottom:4px}
+#cview{position:absolute;inset:0;background:rgba(255,248,240,.97);border-radius:24px;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#cbig{height:690px;border-radius:12px;box-shadow:0 6px 20px rgba(120,50,70,.35)}
+.cvb{display:flex;gap:18px}.cvb .btn{position:static}
+
 .confetti{position:absolute;top:-30px;width:14px;height:22px;border-radius:3px;animation:fall linear forwards;pointer-events:none}
 @keyframes fall{to{transform:translateY(980px) rotate(720deg)}}
 .sparkle{position:absolute;pointer-events:none;font-size:40px;animation:sp 0.9s ease-out forwards}
@@ -206,6 +217,15 @@ u.ul{text-decoration-thickness:3px;text-underline-offset:6px;color:#b0306a}
   <div class="abs" id="wdolls"></div>
   <button class="btn" id="again">لعبة جديدة</button>
   <button class="btn small pink" id="wback" style="left:20px;top:820px">رجوع للأسئلة</button>
+  <button class="btn" id="certbtn" style="left:20px;top:735px">🎓 الشهادات</button>
+  <div id="certs"><div class="glass cpanel">
+    <div class="ctop"><div class="ctitle">🎓 شهادات الطالبات</div>
+      <button class="btn small green" id="csendall">📤 أرسلي كل الشهادات</button>
+      <button class="btn small" id="ctext">📝 النتائج واتساب</button>
+      <button class="btn small pink" id="cclose">✕ إغلاق</button></div>
+    <div id="cgrid"></div>
+    <div id="cview"><img id="cbig"><div class="cvb"><button class="btn small green" id="csendone">📤 أرسلي شهادتها</button><button class="btn small" id="cdl">⬇ حفظ</button><button class="btn small pink" id="cback">↩ رجوع</button></div></div>
+  </div></div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -263,11 +283,9 @@ function sApplause(dur){const a=ac();if(!a)return;dur=dur||3;
   const g=a.createGain();g.gain.value=.25*(1-Math.abs(t-a.currentTime-dur/2)/dur);s.connect(f);f.connect(g);g.connect(a.destination);s.start(t);}}
 
 /* ---------- doll rendering ---------- */
-function dollEl(p,height){
- const m=META.dolls[p.doll],sc=height/m.h,w=m.w;
- const box=document.createElement('div');box.className='doll';box.style.width=(w*sc)+'px';box.style.height=height+'px';
- const inn=document.createElement('div');inn.className='in';inn.style.width=w+'px';inn.style.height=m.h+'px';inn.style.transform='scale('+sc+')';box.appendChild(inn);
- const add=(src,x,y,wd,ht,extra)=>{const i=new Image();i.src='img/'+src;i.style.left=x+'px';i.style.top=y+'px';i.style.width=wd+'px';if(ht)i.style.height=ht+'px';if(extra)i.style.transform=extra;inn.appendChild(i);return i;};
+function dollLayers(p){
+ const m=META.dolls[p.doll],w=m.w;const L=[];
+ const add=(src,x,y,wd,ht,extra)=>{L.push({src,x,y,wd,ht,extra});};
  add(m.f,0,0,w,m.h);
  const W=p.wear||{},cx=m.w/2,F=m.face;
  if(W.shoe!=null){const it=META.shoe[W.shoe];const sw=m.w*0.62,sh=sw*it.h/it.w;add(it.f,cx-sw/2,m.h-sh+6,sw,sh);}
@@ -281,6 +299,12 @@ function dollEl(p,height){
   else if(i===3){const aw=fw*1.05;const ah=aw*it.h/it.w;add(it.f,cx-aw/2,F.top-ah*0.72,aw,ah);}
   else if(i===4){const aw=fw*0.9;const ah=aw*it.h/it.w;add(it.f,F.x0-aw*0.45,F.top-ah*0.55,aw,ah,'rotate(-15deg)');}}
  if(W.bag!=null){const it=META.bag[W.bag];const bw=m.w*0.42,bh=bw*it.h/it.w;add(it.f,m.hr.x-bw*0.5,m.hr.y-bh*0.18,bw,bh);}
+ return L;}
+function dollEl(p,height){
+ const m=META.dolls[p.doll],sc=height/m.h,w=m.w;
+ const box=document.createElement('div');box.className='doll';box.style.width=(w*sc)+'px';box.style.height=height+'px';
+ const inn=document.createElement('div');inn.className='in';inn.style.width=w+'px';inn.style.height=m.h+'px';inn.style.transform='scale('+sc+')';box.appendChild(inn);
+ dollLayers(p).forEach(l=>{const i=new Image();i.src='img/'+l.src;i.style.left=l.x+'px';i.style.top=l.y+'px';i.style.width=l.wd+'px';if(l.ht)i.style.height=l.ht+'px';if(l.extra)i.style.transform=l.extra;inn.appendChild(i);});
  return box;}
 
 /* ---------- setup ---------- */
@@ -424,6 +448,78 @@ function endGame(){show('s-win');const P=S.players.map((p,i)=>({p,i,n:Object.key
   c.style.background=['#f29ab6','#e9b84a','#fff3d6','#c9a7e8','#9fdcc0'][i%5];c.style.animationDuration=(2.5+Math.random()*2.5)+'s';c.style.animationDelay=(Math.random()*1.5)+'s';W.appendChild(c);}
  save();}
 $('#again').onclick=()=>{const keep=S.players.map(p=>({name:p.name,doll:p.doll,score:0,wear:{}}));S=fresh();S.players=keep;S.cur=null;save();renderSetup();$('#resume').style.display='none';show('s-start');};
+
+/* ---------- certificates ---------- */
+const TEACHER_WA='966533340810';
+const IMC={};function loadImg(src){if(!IMC[src])IMC[src]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src;});return IMC[src];}
+function hijri(){try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(new Date());}catch(e){return '';}}
+function rankOf(i){const sc=S.players[i].score;return 1+S.players.filter(p=>p.score>sc).length;}
+const RANKS=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن'];
+async function drawDollCanvas(g,p,cx,bottom,h){const m=META.dolls[p.doll],sc=h/m.h,x0=cx-m.w*sc/2,y0=bottom-h;
+ for(const l of dollLayers(p)){const im=await loadImg('img/'+l.src);if(!im)continue;const wd=l.wd*sc,ht=(l.ht||l.wd*im.naturalHeight/im.naturalWidth)*sc;
+  const x=x0+l.x*sc,y=y0+l.y*sc;g.save();g.translate(x+wd/2,y+ht/2);
+  if(l.extra){const r=/rotate\((-?[\d.]+)deg\)/.exec(l.extra);if(r)g.rotate(+r[1]*Math.PI/180);if(/scaleX\(-1\)/.test(l.extra))g.scale(-1,1);}
+  g.drawImage(im,-wd/2,-ht/2,wd,ht);g.restore();}}
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+function fitFont(g,txt,max,wgt,maxW){let f=max;g.font=wgt+' '+f+'px Almarai';while(g.measureText(txt).width>maxW&&f>20){f-=2;g.font=wgt+' '+f+'px Almarai';}}
+async function makeCert(i){await document.fonts.load('800 40px Almarai');await document.fonts.load('400 40px Almarai');
+ const p=S.players[i],W=1600,H=1131,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ let gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#fff6f1');gr.addColorStop(.5,'#fde8ee');gr.addColorStop(1,'#fff3dc');g.fillStyle=gr;g.fillRect(0,0,W,H);
+ // soft dots
+ const rnd=(k=>()=>{k=(k*9301+49297)%233280;return k/233280;})(7+i);
+ for(let k=0;k<70;k++){g.globalAlpha=.18+rnd()*.2;g.fillStyle=['#f29ab6','#e9b84a','#c9a7e8','#9fdcc0'][k%4];g.beginPath();g.arc(rnd()*W,rnd()*H,3+rnd()*7,0,7);g.fill();}g.globalAlpha=1;
+ // borders
+ g.lineWidth=14;let gb=g.createLinearGradient(0,0,W,0);gb.addColorStop(0,'#c9912e');gb.addColorStop(.5,'#f4d27a');gb.addColorStop(1,'#c9912e');g.strokeStyle=gb;g.strokeRect(30,30,W-60,H-60);
+ g.lineWidth=3;g.strokeStyle='#d96a8f';g.strokeRect(56,56,W-112,H-112);
+ g.fillStyle='#e9b84a';[[56,56],[W-56,56],[56,H-56],[W-56,H-56]].forEach(([x,y])=>{g.save();g.translate(x,y);g.rotate(Math.PI/4);g.fillRect(-16,-16,32,32);g.restore();});
+ // logo + header
+ const logo=await loadImg('img/moe.png');if(logo)g.drawImage(logo,W-300,86,210,160);
+ g.textAlign='right';g.fillStyle='#6b2a3c';g.font='700 26px Almarai';g.direction='rtl';
+ g.fillText('المملكة العربية السعودية',W-320,130);g.fillText('وزارة التعليم',W-320,168);g.font='400 22px Almarai';g.fillText('مادة العلوم — الصف الثالث المتوسط',W-320,204);
+ // doll on left
+ g.save();g.fillStyle='rgba(255,255,255,.55)';rr(g,100,240,330,760,30);g.fill();g.strokeStyle='#e9b84a';g.lineWidth=3;g.stroke();g.restore();
+ await drawDollCanvas(g,p,265,960,680);
+ // title
+ const cx=(450+W-90)/2;g.textAlign='center';
+ let tg=g.createLinearGradient(0,250,0,360);tg.addColorStop(0,'#e9b84a');tg.addColorStop(1,'#a8701c');
+ g.font='800 104px Almarai';g.fillStyle=tg;g.shadowColor='rgba(120,60,20,.25)';g.shadowBlur=8;g.shadowOffsetY=4;g.fillText('شهادة تميّز',cx,350);g.shadowColor='transparent';
+ g.font='700 36px Almarai';g.fillStyle='#8a2d4d';g.fillText('تُمنح هذه الشهادة للطالبة المتألقة',cx,430);
+ fitFont(g,p.name,92,'800',820);g.fillStyle='#d0507c';g.fillText(p.name,cx,535);
+ g.strokeStyle='#e9b84a';g.lineWidth=3;g.beginPath();g.moveTo(cx-300,565);g.lineTo(cx+300,565);g.stroke();
+ g.font='400 30px Almarai';g.fillStyle='#5c2235';g.fillText('لمشاركتها المتميزة في مسابقة «من أسرع إجابة؟»',cx,620);g.fillText('لمراجعة مقرر العلوم، متمنين لها دوام التفوق والنجاح',cx,664);
+ // score badge
+ const tot=S.used.length,sc=p.score,rk=rankOf(i),bx=cx+175,by=800;
+ g.save();g.beginPath();g.arc(bx,by,96,0,7);let bg=g.createRadialGradient(bx,by-30,10,bx,by,96);bg.addColorStop(0,'#fff4d6');bg.addColorStop(1,'#f2c96a');g.fillStyle=bg;g.fill();g.lineWidth=8;g.strokeStyle='#c9912e';g.stroke();g.restore();
+ g.fillStyle='#6b2a3c';g.font='800 80px Almarai';g.fillText(AR(sc),bx,815);g.font='700 22px Almarai';g.fillText('درجتها',bx,850);
+ g.textAlign='right';g.fillStyle='#5c2235';g.font='700 32px Almarai';
+ const tx=cx+50;g.fillText('إجابات صحيحة: '+AR(sc)+' من أصل '+AR(tot)+' سؤالًا',tx,760);
+ g.fillText((rk===1?'🥇 ':rk===2?'🥈 ':rk===3?'🥉 ':'⭐ ')+'المركز '+(RANKS[rk-1]||AR(rk))+' من '+AR(S.players.length)+' طالبات',tx,812);
+ const n=Object.keys(p.wear).length;g.font='400 28px Almarai';g.fillText('👗 أكملت إطلالتها بـ '+AR(n)+' من ٥ قطع',tx,860);
+ // footer
+ g.textAlign='center';g.fillStyle='#6b2a3c';g.font='400 26px Almarai';g.fillText('التاريخ: '+hijri(),cx-330,960);
+ g.font='700 26px Almarai';g.fillText('معلمة العلوم',cx+300,940);g.font='800 38px Almarai';g.fillStyle='#a8486a';g.fillText('د. أفنان الطلحي',cx+300,990);
+ g.font='400 20px Almarai';g.fillStyle='#a07080';g.fillText('صُمّم بحب ♥ د. أفنان الطلحي',W/2,1062);
+ return c;}
+let CERTS=[];
+async function buildCerts(){const G=$('#cgrid');G.innerHTML='<div style="grid-column:1/-1;text-align:center;font-size:30px;color:#6b2a3c;padding:40px">⏳ لحظات… نجهّز الشهادات</div>';
+ CERTS=[];for(let i=0;i<S.players.length;i++){const c=await makeCert(i);const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+  CERTS.push({i,url:c.toDataURL('image/jpeg',.85),file:new File([blob],'شهادة '+S.players[i].name+'.png',{type:'image/png'})});}
+ G.innerHTML='';CERTS.forEach((o,k)=>{const d=document.createElement('div');d.className='ccard';d.innerHTML='<img src="'+o.url+'"><div>'+esc(S.players[o.i].name)+' • '+AR(S.players[o.i].score)+'</div>';d.onclick=()=>openCert(k);G.appendChild(d);});}
+let curCert=0;function openCert(k){curCert=k;$('#cbig').src=CERTS[k].url;$('#cview').style.display='flex';sTap();}
+function resultsText(){const P=S.players.map((p,i)=>({p,i})).sort((a,b)=>b.p.score-a.p.score);
+ return '🎓 نتائج مسابقة «من أسرع إجابة؟» — علوم ثالث متوسط\n📅 '+hijri()+'\n❓ عدد الأسئلة: '+AR(S.used.length)+'\n\n'+P.map((o,k)=>AR(rankOf(o.i))+'- '+o.p.name+': '+AR(o.p.score)+' درجة').join('\n')+'\n\nد. أفنان الطلحي';}
+function waText(){window.open('https://wa.me/'+TEACHER_WA+'?text='+encodeURIComponent(resultsText()),'_blank');}
+async function shareFiles(files,title){
+ if(navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,title,text:title});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+ files.forEach(f=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();});
+ toast('حُفظت الشهادات في جهازك — نرسلها الآن عبر واتساب');setTimeout(waText,900);}
+$('#certbtn').onclick=()=>{sTap();$('#certs').style.display='flex';$('#cview').style.display='none';buildCerts();};
+$('#cclose').onclick=()=>{$('#certs').style.display='none';};
+$('#cback').onclick=()=>{$('#cview').style.display='none';};
+$('#csendall').onclick=()=>{if(!CERTS.length)return toast('لحظات… الشهادات تُجهَّز');shareFiles(CERTS.map(o=>o.file),'شهادات مسابقة من أسرع إجابة');};
+$('#csendone').onclick=()=>{const o=CERTS[curCert];shareFiles([o.file],'شهادة '+S.players[o.i].name);};
+$('#cdl').onclick=()=>{const o=CERTS[curCert];const a=document.createElement('a');a.href=URL.createObjectURL(o.file);a.download=o.file.name;a.click();};
+$('#ctext').onclick=waText;
 $('#wback').onclick=()=>{if(S.cur!=null)showQ();};
 
 /* ---------- init ---------- */
