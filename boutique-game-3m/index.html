@@ -463,42 +463,72 @@ async function drawDollCanvas(g,p,cx,bottom,h){const m=META.dolls[p.doll],sc=h/m
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
 function fitFont(g,txt,max,wgt,maxW){let f=max;g.font=wgt+' '+f+'px Almarai';while(g.measureText(txt).width>maxW&&f>20){f-=2;g.font=wgt+' '+f+'px Almarai';}}
 async function makeCert(i){await document.fonts.load('800 40px Almarai');await document.fonts.load('400 40px Almarai');
- const p=S.players[i],W=1600,H=1131,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
- let gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#fff6f1');gr.addColorStop(.5,'#fde8ee');gr.addColorStop(1,'#fff3dc');g.fillStyle=gr;g.fillRect(0,0,W,H);
- // soft dots
- const rnd=(k=>()=>{k=(k*9301+49297)%233280;return k/233280;})(7+i);
- for(let k=0;k<70;k++){g.globalAlpha=.18+rnd()*.2;g.fillStyle=['#f29ab6','#e9b84a','#c9a7e8','#9fdcc0'][k%4];g.beginPath();g.arc(rnd()*W,rnd()*H,3+rnd()*7,0,7);g.fill();}g.globalAlpha=1;
- // borders
- g.lineWidth=14;let gb=g.createLinearGradient(0,0,W,0);gb.addColorStop(0,'#c9912e');gb.addColorStop(.5,'#f4d27a');gb.addColorStop(1,'#c9912e');g.strokeStyle=gb;g.strokeRect(30,30,W-60,H-60);
- g.lineWidth=3;g.strokeStyle='#d96a8f';g.strokeRect(56,56,W-112,H-112);
- g.fillStyle='#e9b84a';[[56,56],[W-56,56],[56,H-56],[W-56,H-56]].forEach(([x,y])=>{g.save();g.translate(x,y);g.rotate(Math.PI/4);g.fillRect(-16,-16,32,32);g.restore();});
+ const p=S.players[i],W=1600,H=1131,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.direction='rtl';
+ const rnd=(k=>()=>{k=(k*9301+49297)%233280;return k/233280;})(11+i);
+ const gold=(x0,y0,x1,y1)=>{const q=g.createLinearGradient(x0,y0,x1,y1);q.addColorStop(0,'#a8701c');q.addColorStop(.25,'#f7e08f');q.addColorStop(.5,'#c9912e');q.addColorStop(.75,'#fff0b8');q.addColorStop(1,'#a8701c');return q;};
+ const spark=(x,y,r,a)=>{g.save();g.globalAlpha=a;g.translate(x,y);g.fillStyle='#fff3c4';g.beginPath();for(let k=0;k<8;k++){const rr2=k%2?r*.22:r;const an=k*Math.PI/4;g.lineTo(Math.cos(an)*rr2,Math.sin(an)*rr2);}g.closePath();g.shadowColor='#ffd76a';g.shadowBlur=r;g.fill();g.restore();};
+ // velvet background
+ let bg=g.createRadialGradient(W/2,H/2,100,W/2,H/2,950);bg.addColorStop(0,'#a3355c');bg.addColorStop(.6,'#6e1a38');bg.addColorStop(1,'#3a0a1d');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ g.save();g.globalAlpha=.07;g.strokeStyle='#ffd9e6';g.lineWidth=2;for(let x=-H;x<W;x+=46){g.beginPath();g.moveTo(x,0);g.lineTo(x+H,H);g.stroke();g.beginPath();g.moveTo(x+H,0);g.lineTo(x,H);g.stroke();}g.restore();
+ for(let k=0;k<26;k++)spark(rnd()*W,rnd()<.5?rnd()*60+8:H-8-rnd()*60,6+rnd()*10,.5+rnd()*.5);
+ // gold frame
+ g.lineWidth=18;g.strokeStyle=gold(0,0,W,H);g.strokeRect(40,40,W-80,H-80);
+ g.lineWidth=3;g.strokeRect(22,22,W-44,H-44);
+ // cream card
+ let cg=g.createLinearGradient(0,60,0,H-60);cg.addColorStop(0,'#fffaf2');cg.addColorStop(.6,'#fff1f4');cg.addColorStop(1,'#fdf0de');g.fillStyle=cg;g.fillRect(58,58,W-116,H-116);
+ g.lineWidth=2;g.strokeStyle='#d6a84a';g.strokeRect(76,76,W-152,H-152);
+ for(let k=0;k<40;k++){g.globalAlpha=.10+rnd()*.12;g.fillStyle=['#f29ab6','#e9b84a','#c9a7e8'][k%3];g.beginPath();g.arc(470+rnd()*(W-560),90+rnd()*(H-180),3+rnd()*9,0,7);g.fill();}g.globalAlpha=1;
+ // corner flourishes
+ const corner=(x,y,sx,sy)=>{g.save();g.translate(x,y);g.scale(sx,sy);g.strokeStyle=gold(0,0,140,140);g.lineWidth=5;g.lineCap='round';
+  g.beginPath();g.moveTo(0,120);g.bezierCurveTo(0,40,40,0,120,0);g.stroke();g.lineWidth=3;
+  g.beginPath();g.moveTo(22,95);g.bezierCurveTo(25,50,50,25,95,22);g.stroke();
+  g.beginPath();g.moveTo(120,0);g.bezierCurveTo(150,0,160,25,140,35);g.stroke();g.beginPath();g.moveTo(0,120);g.bezierCurveTo(0,150,25,160,35,140);g.stroke();
+  g.fillStyle=gold(0,0,40,40);g.beginPath();g.arc(30,30,11,0,7);g.fill();g.fillStyle='#d0507c';g.beginPath();g.arc(30,30,5,0,7);g.fill();g.restore();};
+ corner(86,86,.72,.72);corner(W-86,86,-.72,.72);corner(86,H-86,.72,-.72);corner(W-86,H-86,-.72,-.72);
+ // doll stage
+ const sx=120,sy=150,sw=320,sh=840;g.save();rr(g,sx,sy,sw,sh,26);g.clip();
+ let st=g.createLinearGradient(sx,0,sx+sw,0);st.addColorStop(0,'#7a1f3d');st.addColorStop(.5,'#c2557d');st.addColorStop(1,'#7a1f3d');g.fillStyle=st;g.fillRect(sx,sy,sw,sh);
+ g.globalAlpha=.18;g.fillStyle='#3a0a1d';for(let x=sx;x<sx+sw;x+=32){g.fillRect(x,sy,12,sh);}g.globalAlpha=1;
+ let sp=g.createRadialGradient(sx+sw/2,sy+330,20,sx+sw/2,sy+360,360);sp.addColorStop(0,'rgba(255,240,200,.85)');sp.addColorStop(1,'rgba(255,240,200,0)');g.fillStyle=sp;g.fillRect(sx,sy,sw,sh);
+ g.fillStyle=gold(sx,0,sx+sw,0);g.beginPath();g.ellipse(sx+sw/2,sy+sh-58,140,26,0,0,7);g.fill();g.fillStyle='rgba(255,250,230,.6)';g.beginPath();g.ellipse(sx+sw/2,sy+sh-62,112,16,0,0,7);g.fill();
+ g.restore();g.lineWidth=6;g.strokeStyle=gold(sx,sy,sx+sw,sy+sh);rr(g,sx,sy,sw,sh,26);g.stroke();
+ await drawDollCanvas(g,p,sx+sw/2,sy+sh-50,690);
+ for(let k=0;k<7;k++)spark(sx+20+rnd()*(sw-40),sy+20+rnd()*300,7+rnd()*9,.9);
  // logo + header
- const logo=await loadImg('img/moe.png');if(logo)g.drawImage(logo,W-300,86,210,160);
- g.textAlign='right';g.fillStyle='#6b2a3c';g.font='700 26px Almarai';g.direction='rtl';
- g.fillText('المملكة العربية السعودية',W-320,130);g.fillText('وزارة التعليم',W-320,168);g.font='400 22px Almarai';g.fillText('مادة العلوم — الصف الثالث المتوسط',W-320,204);
- // doll on left
- g.save();g.fillStyle='rgba(255,255,255,.55)';rr(g,100,240,330,760,30);g.fill();g.strokeStyle='#e9b84a';g.lineWidth=3;g.stroke();g.restore();
- await drawDollCanvas(g,p,265,960,680);
- // title
- const cx=(450+W-90)/2;g.textAlign='center';
- let tg=g.createLinearGradient(0,250,0,360);tg.addColorStop(0,'#e9b84a');tg.addColorStop(1,'#a8701c');
- g.font='800 104px Almarai';g.fillStyle=tg;g.shadowColor='rgba(120,60,20,.25)';g.shadowBlur=8;g.shadowOffsetY=4;g.fillText('شهادة تميّز',cx,350);g.shadowColor='transparent';
- g.font='700 36px Almarai';g.fillStyle='#8a2d4d';g.fillText('تُمنح هذه الشهادة للطالبة المتألقة',cx,430);
- fitFont(g,p.name,92,'800',820);g.fillStyle='#d0507c';g.fillText(p.name,cx,535);
- g.strokeStyle='#e9b84a';g.lineWidth=3;g.beginPath();g.moveTo(cx-300,565);g.lineTo(cx+300,565);g.stroke();
- g.font='400 30px Almarai';g.fillStyle='#5c2235';g.fillText('لمشاركتها المتميزة في مسابقة «من أسرع إجابة؟»',cx,620);g.fillText('لمراجعة مقرر العلوم، متمنين لها دوام التفوق والنجاح',cx,664);
- // score badge
- const tot=S.used.length,sc=p.score,rk=rankOf(i),bx=cx+175,by=800;
- g.save();g.beginPath();g.arc(bx,by,96,0,7);let bg=g.createRadialGradient(bx,by-30,10,bx,by,96);bg.addColorStop(0,'#fff4d6');bg.addColorStop(1,'#f2c96a');g.fillStyle=bg;g.fill();g.lineWidth=8;g.strokeStyle='#c9912e';g.stroke();g.restore();
- g.fillStyle='#6b2a3c';g.font='800 80px Almarai';g.fillText(AR(sc),bx,815);g.font='700 22px Almarai';g.fillText('درجتها',bx,850);
- g.textAlign='right';g.fillStyle='#5c2235';g.font='700 32px Almarai';
- const tx=cx+50;g.fillText('إجابات صحيحة: '+AR(sc)+' من أصل '+AR(tot)+' سؤالًا',tx,760);
- g.fillText((rk===1?'🥇 ':rk===2?'🥈 ':rk===3?'🥉 ':'⭐ ')+'المركز '+(RANKS[rk-1]||AR(rk))+' من '+AR(S.players.length)+' طالبات',tx,812);
- const n=Object.keys(p.wear).length;g.font='400 28px Almarai';g.fillText('👗 أكملت إطلالتها بـ '+AR(n)+' من ٥ قطع',tx,860);
+ const logo=await loadImg('img/moe.png');if(logo)g.drawImage(logo,W-320,104,180,137);
+ g.textAlign='right';g.fillStyle='#6b2a3c';g.font='700 26px Almarai';
+ g.fillText('المملكة العربية السعودية',W-345,140);g.fillText('وزارة التعليم',W-345,177);g.font='400 22px Almarai';g.fillText('مادة العلوم — الصف الثالث المتوسط',W-345,212);
+ const cx=(470+W-110)/2;g.textAlign='center';
+ // ribbon title
+ const rw=640,rh=118,rx=cx-rw/2,ry=258;
+ g.fillStyle='#a8486a';[[-1,rx],[1,rx+rw]].forEach(([d,x])=>{g.beginPath();g.moveTo(x,ry+22);g.lineTo(x+d*70,ry+22);g.lineTo(x+d*44,ry+22+rh/2);g.lineTo(x+d*70,ry+22+rh);g.lineTo(x,ry+22+rh);g.closePath();g.fill();});
+ g.fillStyle='#6e1a38';[[-1,rx],[1,rx+rw]].forEach(([d,x])=>{g.beginPath();g.moveTo(x,ry+rh);g.lineTo(x,ry+rh+22);g.lineTo(x-d*22,ry+rh);g.closePath();g.fill();});
+ g.save();g.shadowColor='rgba(90,20,40,.35)';g.shadowBlur=16;g.shadowOffsetY=6;g.fillStyle=gold(rx,ry,rx+rw,ry+rh);g.fillRect(rx,ry,rw,rh);g.restore();
+ g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=2;g.strokeRect(rx+8,ry+8,rw-16,rh-16);
+ g.font='800 84px Almarai';g.fillStyle='#fff6dc';g.fillText('شهادة تميّز',cx,ry+92);g.fillStyle='#5a1530';g.fillText('شهادة تميّز',cx,ry+89);
+ g.font='700 34px Almarai';g.fillStyle='#8a2d4d';g.fillText('تُمنح هذه الشهادة للطالبة المتألقة',cx,440);
+ fitFont(g,p.name,96,'800',800);g.save();g.shadowColor='rgba(208,80,124,.35)';g.shadowBlur=14;let ng=g.createLinearGradient(0,470,0,545);ng.addColorStop(0,'#e0608d');ng.addColorStop(1,'#9c2550');g.fillStyle=ng;g.fillText(p.name,cx,540);g.restore();
+ // flourish under name
+ g.strokeStyle=gold(cx-320,0,cx+320,0);g.lineWidth=3;g.beginPath();g.moveTo(cx-320,572);g.quadraticCurveTo(cx-160,556,cx-22,572);g.moveTo(cx+22,572);g.quadraticCurveTo(cx+160,556,cx+320,572);g.stroke();
+ g.save();g.translate(cx,572);g.rotate(Math.PI/4);g.fillStyle=gold(-10,-10,10,10);g.fillRect(-10,-10,20,20);g.restore();
+ g.font='400 30px Almarai';g.fillStyle='#5c2235';g.fillText('لمشاركتها المتميزة في مسابقة «من أسرع إجابة؟»',cx,625);g.fillText('لمراجعة مقرر العلوم، متمنين لها دوام التفوق والنجاح',cx,668);
+ // rosette seal
+ const tot=S.used.length,sc=p.score,rk=rankOf(i),bx=cx+215,by=785;
+ g.fillStyle='#d0507c';[[-1],[1]].forEach(([d])=>{g.beginPath();g.moveTo(bx+d*20,by+60);g.lineTo(bx+d*50,by+128);g.lineTo(bx+d*34,by+116);g.lineTo(bx+d*22,by+134);g.lineTo(bx+d*-8,by+70);g.closePath();g.fill();});
+ g.beginPath();for(let k=0;k<48;k++){const r=k%2?96:110,an=k*Math.PI/24;g.lineTo(bx+Math.cos(an)*r,by+Math.sin(an)*r);}g.closePath();g.fillStyle=gold(bx-110,by-110,bx+110,by+110);g.save();g.shadowColor='rgba(90,20,40,.4)';g.shadowBlur=14;g.fill();g.restore();
+ let rg=g.createRadialGradient(bx,by-25,8,bx,by,82);rg.addColorStop(0,'#a3355c');rg.addColorStop(1,'#5a1530');g.fillStyle=rg;g.beginPath();g.arc(bx,by,80,0,7);g.fill();
+ g.lineWidth=3;g.strokeStyle='#f7e08f';g.beginPath();g.arc(bx,by,70,0,7);g.stroke();
+ g.fillStyle=gold(bx,by-60,bx,by+20);g.font='800 74px Almarai';g.fillText(AR(sc),bx,by+18);g.font='700 20px Almarai';g.fillStyle='#fff0b8';g.fillText('درجتها',bx,by+50);
+ // stats
+ g.textAlign='right';const tx=cx+75;g.fillStyle='#5c2235';g.font='700 31px Almarai';
+ g.fillText('✅ إجابات صحيحة: '+AR(sc)+' من أصل '+AR(tot)+' سؤالًا',tx,752);
+ g.fillText((rk===1?'🥇':rk===2?'🥈':rk===3?'🥉':'⭐')+' المركز '+(RANKS[rk-1]||AR(rk))+' من '+AR(S.players.length)+' طالبات',tx,806);
+ const n=Object.keys(p.wear).length;g.font='400 28px Almarai';g.fillText('👗 أكملت إطلالتها بـ '+AR(n)+' من ٥ قطع',tx,858);
  // footer
- g.textAlign='center';g.fillStyle='#6b2a3c';g.font='400 26px Almarai';g.fillText('التاريخ: '+hijri(),cx-330,960);
- g.font='700 26px Almarai';g.fillText('معلمة العلوم',cx+300,940);g.font='800 38px Almarai';g.fillStyle='#a8486a';g.fillText('د. أفنان الطلحي',cx+300,990);
- g.font='400 20px Almarai';g.fillStyle='#a07080';g.fillText('صُمّم بحب ♥ د. أفنان الطلحي',W/2,1062);
+ g.textAlign='center';g.fillStyle='#6b2a3c';g.font='400 26px Almarai';g.fillText('التاريخ: '+hijri(),cx-300,985);
+ g.strokeStyle=gold(cx+170,0,cx+430,0);g.lineWidth=2;g.beginPath();g.moveTo(cx+170,942);g.lineTo(cx+430,942);g.stroke();
+ g.font='700 25px Almarai';g.fillText('معلمة العلوم',cx+300,975);g.font='800 38px Almarai';g.fillStyle='#9c2550';g.fillText('د. أفنان الطلحي',cx+300,1018);
+ g.font='400 20px Almarai';g.fillStyle='#a07080';g.fillText('صُمّم بحب ♥ د. أفنان الطلحي',cx-300,1025);
  return c;}
 let CERTS=[];
 async function buildCerts(){const G=$('#cgrid');G.innerHTML='<div style="grid-column:1/-1;text-align:center;font-size:30px;color:#6b2a3c;padding:40px">⏳ لحظات… نجهّز الشهادات</div>';
