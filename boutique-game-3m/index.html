@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>من أسرع إجابة؟ — بوتيك العلوم</title>
+<title>من أعلى درجة؟ — بوتيك العلوم</title>
 <meta name="claude:search" content="لعبة مراجعة صفية للعلوم بعنوان من أسرع إجابة، تدور في بوتيك وردي أنيق. تضغط الطالبة الجرس وتجيب، وكل إجابة صحيحة تتيح لها اختيار قطعة من فساتين أو إكسسوارات أو حلقات أو شنط أو كعب لتلبسها دميتها. تشبه ألعاب التلبيس ومسابقات الجرس، وتنتهي بمنصة الفائزة.">
 <style>
 @font-face{font-family:Almarai;src:url('fonts/Almarai-Regular.ttf') format('truetype');font-weight:400}
@@ -171,7 +171,7 @@ u.ul{text-decoration-thickness:3px;text-underline-offset:6px;color:#b0306a}
 
 <!-- START / SETUP -->
 <div class="screen on" id="s-start" style="background-image:url(img/start.webp)">
-  <div class="abs plaque-text title">من أسرع إجابة؟</div>
+  <div class="abs plaque-text title" id="gtitle">من أعلى درجة؟</div>
   <div class="abs glass" id="setup">
     <div class="row" id="moderow" style="margin:0 0 8px"><div class="seg" id="modeset"><button data-v="solo">👤 تحدٍّ فردي</button><button data-v="group">👥 تحدٍّ جماعي</button></div><span id="cntlbl">عدد الأسئلة:</span><div class="seg" id="cntset"><button data-v="10">١٠</button><button data-v="20">٢٠</button><button data-v="30">٣٠</button></div></div>
     <h2 id="sh2">لنكتب أسماء اللاعبات ونختر الدمى</h2>
@@ -325,7 +325,7 @@ function setMode(v){if(S.solo)S.me=S.players[0]||S.me;else S.group=S.players;S.s
 function renderSetup(){const L=$('#plist');L.innerHTML='';
  $$('#modeset button').forEach(b=>b.classList.toggle('on',(b.dataset.v==='solo')===!!S.solo));$$('#cntset button').forEach(b=>b.classList.toggle('on',+b.dataset.v===S.limit));
  $('#cntset').style.display=$('#cntlbl').style.display=S.solo?'':'none';$('#addp').style.display=S.solo?'none':'';
- $('#sh2').textContent=S.solo?'لنكتب اسمنا ونختر شخصيتنا':'لنكتب أسماء اللاعبات ونختر الدمى';
+ $('#gtitle').textContent=S.solo?'من أعلى درجة؟':'من أسرع إجابة؟';document.title=$('#gtitle').textContent+' — بوتيك العلوم';$('#sh2').textContent=S.solo?'لنكتب اسمنا ونختر شخصيتنا':'لنكتب أسماء اللاعبات ونختر الدمى';
  L.style.gridTemplateColumns='repeat('+Math.max(S.players.length,4)+',1fr)';
  S.players.forEach((p,i)=>{const c=document.createElement('div');c.className='pcard';
   if(S.solo)c.className='pcard solo';
@@ -541,7 +541,7 @@ async function makeCert(i){await document.fonts.load('800 40px Almarai');await d
  // flourish under name
  g.strokeStyle=gold(cx-320,0,cx+320,0);g.lineWidth=3;g.beginPath();g.moveTo(cx-320,572);g.quadraticCurveTo(cx-160,556,cx-22,572);g.moveTo(cx+22,572);g.quadraticCurveTo(cx+160,556,cx+320,572);g.stroke();
  g.save();g.translate(cx,572);g.rotate(Math.PI/4);g.fillStyle=gold(-10,-10,10,10);g.fillRect(-10,-10,20,20);g.restore();
- g.font='400 30px Almarai';g.fillStyle='#5c2235';g.fillText(S.solo?'لإنجازها المتميز في تحدي «من أسرع إجابة؟»':'لمشاركتها المتميزة في مسابقة «من أسرع إجابة؟»',cx,625);g.fillText('لمراجعة مقرر العلوم، متمنين لها دوام التفوق والنجاح',cx,668);
+ g.font='400 30px Almarai';g.fillStyle='#5c2235';g.fillText(S.solo?'لإنجازها المتميز في تحدي «من أعلى درجة؟»':'لمشاركتها المتميزة في مسابقة «من أسرع إجابة؟»',cx,625);g.fillText('لمراجعة مقرر العلوم، متمنين لها دوام التفوق والنجاح',cx,668);
  // rosette seal
  const tot=S.used.length,sc=p.score,rk=rankOf(i),bx=cx+215,by=785;
  g.fillStyle='#d0507c';[[-1],[1]].forEach(([d])=>{g.beginPath();g.moveTo(bx+d*20,by+60);g.lineTo(bx+d*50,by+128);g.lineTo(bx+d*34,by+116);g.lineTo(bx+d*22,by+134);g.lineTo(bx+d*-8,by+70);g.closePath();g.fill();});
@@ -568,7 +568,7 @@ async function buildCerts(){const G=$('#cgrid');G.innerHTML='<div style="grid-co
  G.innerHTML='';CERTS.forEach((o,k)=>{const d=document.createElement('div');d.className='ccard';d.innerHTML='<img src="'+o.url+'"><div>'+esc(S.players[o.i].name)+' • '+AR(S.players[o.i].score)+'</div>';d.onclick=()=>openCert(k);G.appendChild(d);});}
 let curCert=0;function openCert(k){curCert=k;$('#cbig').src=CERTS[k].url;$('#cview').style.display='flex';sTap();}
 function resultsText(){if(S.solo){const p=S.players[0],t=S.used.length,pc=t?Math.round(p.score*100/t):0;
- return '🎓 نتيجة تحدي «من أسرع إجابة؟» — علوم ثالث متوسط\n👤 الطالبة: '+p.name+'\n✅ الدرجة: '+AR(p.score)+' من '+AR(t)+' ('+AR(pc)+'٪)\n📅 '+hijri()+'\n\nد. أفنان الطلحي';}
+ return '🎓 نتيجة تحدي «من أعلى درجة؟» — علوم ثالث متوسط\n👤 الطالبة: '+p.name+'\n✅ الدرجة: '+AR(p.score)+' من '+AR(t)+' ('+AR(pc)+'٪)\n📅 '+hijri()+'\n\nد. أفنان الطلحي';}
  const P=S.players.map((p,i)=>({p,i})).sort((a,b)=>b.p.score-a.p.score);
  return '🎓 نتائج مسابقة «من أسرع إجابة؟» — علوم ثالث متوسط\n📅 '+hijri()+'\n❓ عدد الأسئلة: '+AR(S.used.length)+'\n\n'+P.map((o,k)=>AR(rankOf(o.i))+'- '+o.p.name+': '+AR(o.p.score)+' درجة').join('\n')+'\n\nد. أفنان الطلحي';}
 function waText(){window.open('https://wa.me/'+TEACHER_WA+'?text='+encodeURIComponent(resultsText()),'_blank');}
