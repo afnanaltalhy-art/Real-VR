@@ -42,6 +42,16 @@ body.notest .screen.on{animation:none}
 .pcard input{width:100%;font-family:inherit;font-size:24px;font-weight:700;text-align:center;border:2px solid #f0c9d4;border-radius:12px;padding:6px 2px;color:#6b2a3c;user-select:text;-webkit-user-select:text}
 .pcard .x{position:absolute;top:4px;left:6px;width:30px;height:30px;border-radius:50%;border:none;background:#f3d3dc;color:#8a2d4d;font-size:20px;font-weight:800;cursor:pointer}
 .pcard .hint{font-size:16px;color:#a5788a;margin-top:4px}
+#pick{position:absolute;inset:0;background:rgba(60,20,35,.5);display:none;align-items:center;justify-content:center;z-index:65}
+.pkpanel{width:1480px;padding:22px 20px;text-align:center}
+.pkt{font-size:40px;font-weight:800;color:#6b2a3c;margin-bottom:12px}
+#pkrow{display:flex;justify-content:center;align-items:flex-end;gap:10px}
+.pk{position:relative;width:196px;height:520px;border-radius:22px;background:linear-gradient(180deg,#fff,#fde3ec);border:3px solid #f0c9d4;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:8px;transition:transform .15s}
+.pk:hover{transform:translateY(-6px)}.pk.me{border-color:#e9b84a;box-shadow:0 0 0 4px #f7e08f,0 8px 22px rgba(201,145,46,.45)}
+.pk img{height:440px;max-width:180px;object-fit:contain}
+.pk .own{margin-top:6px;min-height:30px;font-size:20px;font-weight:800;color:#8a2d4d;background:#fff4d6;border:2px solid #e9b84a;border-radius:14px;padding:1px 12px}
+.pk .own:empty{visibility:hidden}
+.pk.taken img{opacity:.55}
 #setup .row{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:18px;font-size:26px;color:#6b2a3c;font-weight:700}
 .seg{display:flex;border:3px solid #d9a848;border-radius:30px;overflow:hidden}
 .seg button{font-family:inherit;font-size:24px;font-weight:700;border:none;background:#fff;color:#8a2d4d;padding:8px 22px;cursor:pointer}
@@ -228,6 +238,7 @@ u.ul{text-decoration-thickness:3px;text-underline-offset:6px;color:#b0306a}
   </div></div>
 </div>
 
+<div id="pick"><div class="glass pkpanel"><div class="pkt" id="pkt"></div><div id="pkrow"></div><button class="btn small pink" id="pkclose" style="position:static;margin-top:14px">✕ إغلاق</button></div></div>
 <div class="toast" id="toast"></div>
 <div id="modal" style="position:absolute;inset:0;background:rgba(60,20,35,.45);display:none;align-items:center;justify-content:center;z-index:60"><div class="glass" style="width:620px;padding:34px;text-align:center"><div id="mtext" style="font-size:36px;font-weight:800;color:#6b2a3c;margin-bottom:28px">إنهاء اللعبة وإظهار الفائزة؟</div><div style="display:flex;gap:20px;justify-content:center"><button class="btn green" id="myes" style="position:static">نعم</button><button class="btn pink" id="mno" style="position:static">لا</button></div></div></div>
 </div></div>
@@ -311,11 +322,18 @@ function dollEl(p,height){
 function renderSetup(){const L=$('#plist');L.innerHTML='';
  L.style.gridTemplateColumns='repeat('+Math.max(S.players.length,4)+',1fr)';
  S.players.forEach((p,i)=>{const c=document.createElement('div');c.className='pcard';
-  c.innerHTML='<button class="x" title="حذف">×</button><div class="head"><img src="img/head'+p.doll+'.webp"></div><input value="'+p.name.replace(/"/g,'')+'"><div class="hint">انقري الدمية لتغييرها</div>';
-  c.querySelector('.head').onclick=()=>{p.doll=(p.doll+1)%META.dolls.length;sTap();renderSetup();};
+  c.innerHTML='<button class="x" title="حذف">×</button><div class="head"><img src="img/head'+p.doll+'.webp"></div><input value="'+p.name.replace(/"/g,'')+'"><div class="hint">لننقر الدمية لنختار الشخصية</div>';
+  c.querySelector('.head').onclick=()=>openPick(i);
   c.querySelector('input').oninput=e=>{p.name=e.target.value;save();};
   c.querySelector('.x').onclick=()=>{if(S.players.length<=2)return toast('أقل عدد لاعبتان');S.players.splice(i,1);renderSetup();};
   L.appendChild(c);});save();}
+function openPick(i){const p=S.players[i];sTap();$('#pkt').textContent='لتختر '+((p.name||'').trim()||'اللاعبة')+' شخصيتها 👗';
+ const R=$('#pkrow');R.innerHTML='';META.dolls.forEach((m,d)=>{const owners=S.players.filter((q,j)=>j!==i&&q.doll===d).map(q=>q.name);
+  const c=document.createElement('div');c.className='pk'+(p.doll===d?' me':'')+(owners.length?' taken':'');
+  c.innerHTML='<img src="img/doll'+d+'.webp"><div class="own">'+esc(p.doll===d?'✔ '+p.name:owners.join('، '))+'</div>';
+  c.onclick=()=>{const j=S.players.findIndex((q,k)=>k!==i&&q.doll===d);if(j>=0)S.players[j].doll=p.doll;p.doll=d;sBell();$('#pick').style.display='none';renderSetup();};
+  R.appendChild(c);});$('#pick').style.display='flex';}
+$('#pkclose').onclick=()=>{$('#pick').style.display='none';};
 $('#addp').onclick=()=>{if(S.players.length>=8)return toast('أكبر عدد ٨ لاعبات');S.players.push({name:'لاعبة '+AR(S.players.length+1),doll:S.players.length%7,score:0,wear:{}});renderSetup();};
 function setQ(v){S.qset=v;$$('#qset button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));$$('.qsel').forEach(x=>{x.classList.toggle('on',x.value===v);if(x.value!==v)x.value='';});save();}
 $$('#qset button').forEach(b=>b.onclick=()=>setQ(b.dataset.v));$$('.qsel').forEach(x=>x.onchange=()=>setQ(x.value||'all'));
