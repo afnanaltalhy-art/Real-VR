@@ -78,10 +78,13 @@ button{font-family:A;cursor:pointer;border:none}
 .stone.gift{background:radial-gradient(circle at 35% 35%,#fff,#ffe08a);border-color:#e7b23a}
 .stone.done{background:radial-gradient(circle at 35% 35%,#fff,#a5e3b4);border-color:#5cb87a}
 .fin{position:absolute;top:0;bottom:0;width:22px;margin-left:-11px;background:repeating-conic-gradient(#222 0 25%,#fff 0 50%) 0 0/22px 22px;font-size:0;display:flex;align-items:center;justify-content:center}
-.tok{position:absolute;top:50%;width:46px;height:70px;margin:-40px 0 0 -23px;transition:left .55s cubic-bezier(.3,1.6,.5,1);z-index:3}
-.tok img.r{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 3px rgba(0,0,0,.35));animation:bob .45s ease-in-out infinite alternate}
-.tok img.bib{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;border:2px solid #fff;object-fit:cover;object-position:top;background:#fde3ec}
-.tok.hop{animation:hop .55s}
+.tok{position:absolute;top:50%;width:38px;height:78px;margin:-50px 0 0 -19px;transition:left .7s linear;z-index:3}
+.tok img.r{width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 4px 3px rgba(0,0,0,.35));transform-origin:50% 100%;animation:breathe 1.6s ease-in-out infinite alternate}
+.tok.walk img.r{animation:walk .36s ease-in-out infinite}
+.tok.walk::after{content:'';position:absolute;bottom:-2px;left:70%;width:14px;height:8px;border-radius:50%;background:rgba(255,255,255,.75);animation:dust .36s linear infinite}
+.tok.cheer img.r{animation:cheer .5s ease-in-out 3}
+.tok img.bib{display:none}
+
 .tok .crown{position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:30px;display:none}
 .lane.won .tok .crown{display:block}
 .rank{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:34px;display:none}
@@ -107,6 +110,10 @@ button{font-family:A;cursor:pointer;border:none}
 #wbtns{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);display:flex;gap:16px}
 #conf{position:absolute;inset:0;pointer-events:none;z-index:25}
 @keyframes bob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-5px) rotate(3deg)}}
+@keyframes breathe{from{transform:scaleY(1)}to{transform:scaleY(1.025)}}
+@keyframes walk{0%{transform:translateY(0) rotate(-6deg)}25%{transform:translateY(-7px) rotate(0)}50%{transform:translateY(0) rotate(6deg)}75%{transform:translateY(-7px) rotate(0)}100%{transform:translateY(0) rotate(-6deg)}}
+@keyframes dust{from{opacity:.9;transform:translateX(0) scale(.6)}to{opacity:0;transform:translateX(16px) scale(1.4)}}
+@keyframes cheer{50%{transform:translateY(-14px) scale(1.08)}}
 @keyframes hop{0%{transform:translateY(0)}40%{transform:translateY(-34px) scale(1.12)}100%{transform:translateY(0)}}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 @keyframes pulse{50%{transform:scale(1.08)}}
@@ -220,11 +227,15 @@ let Q=null,T=null,tLeft=0,tStart=0,buzz=-1,locked=false,outs=new Set(),running=f
 function startRace(){show('s-race');buildLanes();showQ()}
 function buildLanes(){const L=$('#lanes');L.innerHTML='';S.players.forEach((p,i)=>{const d=document.createElement('div');d.className='lane'+(p.fin?' won':'');d.dataset.i=i;
   let st='';for(let k=1;k<=S.len;k++){st+='<div class="stone'+(S.gifts.includes(k)?' gift':'')+'" data-k="'+k+'" style="left:'+xOf(k)+'%">'+(S.gifts.includes(k)?'🎁':AR(k))+'</div>'}
-  d.innerHTML='<div class="badge"><img src="img/head'+p.h+'.webp"><div><div class="n">'+p.n+'</div><div class="s"><span class="sc"></span> <span class="fire"></span></div></div></div><div class="track">'+st+'<div class="fin" style="left:'+xOf(S.len+1)+'%"></div><div class="tok"><span class="crown">👑</span><img class="r" src="img/runner.webp"><img class="bib" src="img/head'+p.h+'.webp"></div></div><div class="rank"></div>';
+  d.innerHTML='<div class="badge"><img src="img/head'+p.h+'.webp"><div><div class="n">'+p.n+'</div><div class="s"><span class="sc"></span> <span class="fire"></span></div></div></div><div class="track">'+st+'<div class="fin" style="left:'+xOf(S.len+1)+'%"></div><div class="tok"><span class="crown">👑</span><img class="r" src="img/char'+p.h+'.webp"><img class="bib" src="img/head'+p.h+'.webp"></div></div><div class="rank"></div>';
   d.querySelector('.badge').onclick=()=>doBuzz(i);L.appendChild(d)});
   S.players.forEach((p,i)=>place(i,false))}
 function xOf(k){return 96-(k/(S.len+1))*92}
-function place(i,anim){const p=S.players[i],ln=$$('.lane')[i],tk=ln.querySelector('.tok');tk.style.left=xOf(Math.min(p.pos,S.len+1))+'%';if(anim){tk.classList.remove('hop');void tk.offsetWidth;tk.classList.add('hop')}
+function stepSnd(){try{const c=AC||null;if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=140+Math.random()*40;g.gain.setValueAtTime(.12,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.08);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.09);}catch(e){}}
+function place(i,anim){const p=S.players[i],ln=$$('.lane')[i],tk=ln.querySelector('.tok');const to=Math.min(p.pos,S.len+1),from=+(tk.dataset.p||0);tk.dataset.p=to;
+  const steps=Math.max(1,Math.abs(to-from)),dur=anim?0.7*steps:0;tk.style.transitionDuration=dur+'s';tk.style.left=xOf(to)+'%';
+  if(anim&&to!==from){clearTimeout(tk._w);tk.classList.remove('cheer');tk.classList.add('walk');let n=0;clearInterval(tk._s);tk._s=setInterval(()=>{stepSnd();if(++n>=steps*2)clearInterval(tk._s)},350);
+    tk._w=setTimeout(()=>{tk.classList.remove('walk');if(p.fin)tk.classList.add('cheer')},dur*1000)}
   ln.querySelectorAll('.stone').forEach(s=>s.classList.toggle('done',+s.dataset.k<=p.pos));
   ln.querySelector('.sc').textContent='✓ '+AR(p.ok);ln.querySelector('.fire').textContent=p.streak>=2?'🔥'.repeat(Math.min(p.streak,3)):'';
   ln.classList.toggle('won',!!p.fin);ln.querySelector('.rank').textContent=p.fin?['🥇','🥈','🥉'][p.fin-1]||'🏅':''}
@@ -282,7 +293,7 @@ $('#fsbtn').onclick=()=>{const d=document.documentElement;if(!document.fullscree
 function ranking(){return S.players.map((p,i)=>({...p,i})).sort((a,b)=>(a.fin&&b.fin)?a.fin-b.fin:a.fin?-1:b.fin?1:(b.pos-a.pos)||(b.ok-a.ok))}
 function endGame(){clearInterval(T);const R=ranking();show('s-win');S.done=1;save();
   const P=$('#pods');P.innerHTML='';const spots=[[800,200,'#e2a52a','🥇','الأول'],[540,150,'#9aa7b8','🥈','الثاني'],[1060,115,'#c77b3c','🥉','الثالث']];
-  R.slice(0,3).forEach((p,k)=>{const [x,h,c,m,t]=spots[k];const d=document.createElement('div');d.className='pod';d.style.left=x+'px';d.innerHTML='<img class="d" src="img/runner.webp" style="height:'+(k?220:260)+'px"><img src="img/head'+p.h+'.webp" style="width:70px;height:70px;border-radius:50%;border:4px solid #fff;object-fit:cover;object-position:top;margin:-40px auto 0;display:block;background:#fde3ec;position:relative"><div class="pl" style="height:'+h+'px;background:'+c+'"><span>'+m+'</span><b>'+p.n+'</b><div style="font-size:18px">'+t+' • ✓ '+AR(p.ok)+'</div></div>';P.appendChild(d)});
+  R.slice(0,3).forEach((p,k)=>{const [x,h,c,m,t]=spots[k];const d=document.createElement('div');d.className='pod';d.style.left=x+'px';d.innerHTML='<img class="d" src="img/char'+p.h+'.webp" style="height:'+(k?220:260)+'px"><img src="img/head'+p.h+'.webp" style="width:70px;height:70px;border-radius:50%;border:4px solid #fff;object-fit:cover;object-position:top;margin:-40px auto 0;display:block;background:#fde3ec;position:relative"><div class="pl" style="height:'+h+'px;background:'+c+'"><span>'+m+'</span><b>'+p.n+'</b><div style="font-size:18px">'+t+' • ✓ '+AR(p.ok)+'</div></div>';P.appendChild(d)});
   $('#wlist').innerHTML='<div style="color:#8a2d55;font-size:24px">الترتيب النهائي</div>'+R.map((p,k)=>AR(k+1)+'. '+p.n+' — ✓ '+AR(p.ok)).join('<br>');
   sOk();confetti()}
 $('#again').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}S=null;show('s-start')};
